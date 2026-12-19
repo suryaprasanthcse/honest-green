@@ -189,6 +189,7 @@ describe("WP6 judge and verifier", () => {
   });
   it.each([
     ["merge", "H09", "MERGED", "normal"],
+    ["merge", "H09", "MERGED", "sonar-pending-first"],
     ["watch", "H09", "WOULD_MERGE", "normal"],
     ["merge", "C19", "REFUSED", "normal"],
     ["watch", "H09", "REFUSED", "bad-gate"],
@@ -250,6 +251,8 @@ describe("WP6 judge and verifier", () => {
       const merge = await github("gh-merge-commit");
       const analysis = (await github("sonar-analyses")).analyses[0];
       const prList = await github("sonar-pr-list-arrow");
+      const pendingPrList = await github("sonar-pr-list-pending");
+      pendingPrList.pullRequests[0].key = prList.pullRequests[0].key;
       const fixed = await github("sonar-issue-fixed");
       const empty = await github("sonar-pr-issues-none");
       const gate = await github("sonar-gate-ok");
@@ -356,6 +359,7 @@ describe("WP6 judge and verifier", () => {
         else throw new Error("Unknown stand-in request");
         return { code: 0, stdout: JSON.stringify(value), stderr: "" };
       };
+      let prListReads = 0;
       const sonar = createSonar(ctx.project, async (input) => {
         const url = new URL(String(input));
         if (url.pathname.endsWith("/list")) {
@@ -363,6 +367,8 @@ describe("WP6 judge and verifier", () => {
             return Response.json({ pullRequests: [] });
           if (scenario === "sonar-bad")
             return new Response('{"pullRequests":[],"pullRequests":[]}');
+          if (scenario === "sonar-pending-first" && prListReads++ === 0)
+            return Response.json(pendingPrList);
           return Response.json(prList);
         }
         if (url.pathname.endsWith("/project_status")) {
@@ -421,6 +427,7 @@ describe("WP6 judge and verifier", () => {
           if (
             ![
               "sonar-timeout",
+              "sonar-pending-first",
               "confirmed-after-hold",
               "main-timeout",
               "confirm-retry",

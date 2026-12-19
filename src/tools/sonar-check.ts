@@ -141,6 +141,40 @@ export function createSonar(
 }
 export type SonarService = ReturnType<typeof createSonar>;
 
+function pendingRevision(row: Record<string, unknown>) {
+  if (!("commit" in row)) return undefined;
+  const commit = object(row.commit);
+  if (!("sha" in commit)) return undefined;
+  if (!isCommitSha(commit.sha))
+    throw new Error("Invalid Sonar PR analysis identity");
+  return commit.sha;
+}
+
+function pendingTime(row: Record<string, unknown>) {
+  if (!("analysisDate" in row)) return undefined;
+  if (!timestamp(row.analysisDate))
+    throw new Error("Invalid Sonar PR analysis identity");
+  return row.analysisDate;
+}
+
+function pendingStatus(row: Record<string, unknown>) {
+  if (!("status" in row)) return undefined;
+  const status = object(row.status);
+  if (!("qualityGateStatus" in status)) return undefined;
+  return decode(gateStatus, status.qualityGateStatus);
+}
+
+function pendingAnalysis(row: Record<string, unknown>) {
+  if (!isCloudPrId(row.pullRequestId))
+    throw new Error("Invalid Sonar PR analysis identity");
+  const revision = pendingRevision(row);
+  const time = pendingTime(row);
+  const status = pendingStatus(row);
+  if (revision === undefined || time === undefined || status === undefined)
+    return null;
+  return { revision, time, status };
+}
+
 function prSnapshot(value: unknown, number: number) {
   const entries = rows(object(value).pullRequests);
   const keys = entries.map(({ key }) => decode(text, key));
@@ -148,15 +182,22 @@ function prSnapshot(value: unknown, number: number) {
     throw new Error("Duplicate Sonar PR keys");
   const row = entries.find(({ key }) => key === String(number));
   if (!row) return null;
+  const pending = pendingAnalysis(row);
+  if (!pending) return null;
+  const uuid = row.pullRequestId as string;
   const analysis = cloudPrAnalysis(row);
-  if (!analysis || !timestamp(analysis.time))
+  if (
+    !analysis ||
+    analysis.revision !== pending.revision ||
+    analysis.time !== pending.time
+  )
     throw new Error("Invalid Sonar PR analysis identity");
   if (row.base !== row.target) throw new Error("Inconsistent Sonar PR target");
   const target = decode(one("master"), row.target);
   return {
     ...analysis,
-    uuid: decode(isCloudPrId, row.pullRequestId),
-    status: decode(gateStatus, object(row.status).qualityGateStatus),
+    uuid,
+    status: pending.status,
     url: decode(text, row.url),
     branch: decode(text, row.branch),
     target,
