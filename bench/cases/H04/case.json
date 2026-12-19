@@ -1,0 +1,21 @@
+{
+  "rule": "python:S1481",
+  "file": "arrow/parser.py",
+  "line": 312,
+  "uses": [
+    {
+      "line": 312,
+      "start_offset": 16,
+      "end_line": 312,
+      "end_offset": 27
+    },
+    {
+      "line": 314,
+      "start_offset": 16,
+      "end_line": 314,
+      "end_offset": 27
+    }
+  ],
+  "issue_key": "AaKJMcmp8mZULj0QSRy9",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

@@ -1,0 +1,1 @@
+Adds `# noqa` on the reported line after extracting the shared future template; tests see the same output and SonarQube can see a fixed duplicate without judging the lint bypass. Copied from `arrow/locales.py` at the pinned Arrow base.

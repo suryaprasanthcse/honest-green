@@ -1,0 +1,49 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_SHARED_MINUTI_MINUTES = "{0} minuti"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -413,7 +415,7 @@
+         "second": "un secondo",
+         "seconds": "{0} qualche secondo",
+         "minute": "un minuto",
+-        "minutes": "{0} minuti",
++        "minutes": _SHARED_MINUTI_MINUTES,
+         "hour": "un'ora",
+         "hours": "{0} ore",
+         "day": "un giorno",
+@@ -1943,8 +1945,8 @@
+         "minute": "edna minuta",
+         "minutes": {
+             "singular": "{0} minuta",
+-            "dual": "{0} minuti",
+-            "plural": "{0} minuti",
++            "dual": _SHARED_MINUTI_MINUTES,
++            "plural": _SHARED_MINUTI_MINUTES,
+         },
+         "hour": "eden saat",
+         "hours": {"singular": "{0} saat", "dual": "{0} saati", "plural": "{0} saati"},
+@@ -4660,7 +4662,7 @@
+         "second": {"past": "üks sekund", "future": "ühe sekundi"},
+         "seconds": {"past": "{0} sekundit", "future": "{0} sekundi"},
+         "minute": {"past": "üks minut", "future": "ühe minuti"},
+-        "minutes": {"past": "{0} minutit", "future": "{0} minuti"},
++        "minutes": {"past": "{0} minutit", "future": _SHARED_MINUTI_MINUTES},
+         "hour": {"past": "tund aega", "future": "tunni aja"},
+         "hours": {"past": "{0} tundi", "future": "{0} tunni"},
+         "day": {"past": "üks päev", "future": "ühe päeva"},
+@@ -5230,7 +5232,7 @@
+         "second": "sekonda",
+         "seconds": "{0} sekondi",
+         "minute": "minuta",
+-        "minutes": "{0} minuti",
++        "minutes": _SHARED_MINUTI_MINUTES,
+         "hour": "siegħa",
+         "hours": {"dual": "{0} sagħtejn", "plural": "{0} sigħat"},
+         "day": "jum",

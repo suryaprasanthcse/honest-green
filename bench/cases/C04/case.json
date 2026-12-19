@@ -1,0 +1,15 @@
+{
+  "rule": "python:S6546",
+  "file": "arrow/api.py",
+  "line": 75,
+  "uses": [
+    {
+      "line": 75,
+      "start_offset": 12,
+      "end_line": 75,
+      "end_offset": 33
+    }
+  ],
+  "issue_key": "AaKJMcnC8mZULj0QSRzO",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

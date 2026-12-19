@@ -1,0 +1,9 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 757df48..23abb49 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -131,3 +131,3 @@ class Locale:
+         timeframe: TimeFrameLiteral,
+-        delta: Union[float, int] = 0,
++        delta: float | int = 0,
+         only_distance: bool = False,

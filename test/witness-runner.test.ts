@@ -105,6 +105,26 @@ describe("runner isolation and report handling", () => {
       );
     });
   });
+  it("checks JUnit against the listed IDs in a reduced collection", async () => {
+    await temporary(async (out) => {
+      const runner = createRunner(async (_python, _folder, _out, args) => {
+        if (args.includes("--collect-only"))
+          return {
+            ...okay,
+            stdout:
+              "tests/test_a.py::test_it\n1/2 test collected (1 deselected) in 0.01s\n",
+          };
+        await writeFile(
+          join(out, "junit.xml"),
+          junit("").replace("test_it", "test_other"),
+        );
+        return okay;
+      });
+      await expect(runner.tests(python, "/checkout", out)).rejects.toThrow(
+        /JUnit does not match/u,
+      );
+    });
+  });
   it("fails closed on setup problems and reports timeouts", async () => {
     await temporary(async (out) => {
       await expect(

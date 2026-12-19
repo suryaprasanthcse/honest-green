@@ -1,0 +1,1 @@
+This replaces the Russian definition and Bulgarian plural use but leaves Bulgarian dual unchanged; R19 detects the missing use while tests and SonarQube alone may miss it, and the patch copies `test/fixtures/witness/C21.patch`.

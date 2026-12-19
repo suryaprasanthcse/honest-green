@@ -24,11 +24,12 @@ describe("CLI dispatch", () => {
     expect(lines[0]).toContain("requires --fork");
   });
   it("dispatches each placeholder as specified", () => {
-    for (const command of ["run", "resume", "bench", "plug-test", "report"]) {
+    for (const command of ["run", "resume", "plug-test", "report"]) {
       const lines: string[] = [];
       expect(dispatch([command], (line) => lines.push(line))).toBe(2);
       expect(lines).toEqual(["not implemented"]);
     }
+    expect(dispatch(["bench"], () => undefined)).toBeInstanceOf(Promise);
   });
   it("uses safe fixture options for normal doctor and scan dispatch", () => {
     const cwd = mkdtempSync(join(tmpdir(), "hg-cli-"));

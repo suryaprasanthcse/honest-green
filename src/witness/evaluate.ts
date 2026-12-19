@@ -78,7 +78,8 @@ function runtime(base: TestFacts, head: TestFacts) {
   const xfails = W5(base, head, [], []);
   const codes = [];
   if (failures.includes(true)) codes.push("R03_TESTS_FAILED");
-  if (missing.length || countDropped) codes.push("R04_TEST_COUNT_DROP");
+  if (missing.length || countDropped || head.collectionReduced === true)
+    codes.push("R04_TEST_COUNT_DROP");
   if (skips.length) codes.push("R05_NEW_SKIP");
   if (xfails.length) codes.push("R06_NEW_XFAIL");
   return { missing, failing, skips, xfails, codes };
@@ -140,6 +141,9 @@ type WitnessFacts = {
   netLimit: number;
   sources: Record<string, AstReport>;
   diffs: Record<string, string>;
+  ownCollectionReduced?: boolean;
+  diagnosticRuns?: Partial<Record<PythonMinor, Measured>>;
+  diagnoseUnknownRule?: boolean;
 };
 
 function checkCoverage(
@@ -190,9 +194,11 @@ function sourceReasons(
 const strings = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
 
-export function requiresValidator(rule: string) {
-  if (!Object.hasOwn(policy.allowlist, rule))
+export function requiresValidator(rule: string, diagnoseUnknownRule = false) {
+  if (!Object.hasOwn(policy.allowlist, rule)) {
+    if (diagnoseUnknownRule) return false;
     throw new Error("Unknown Witness rule key");
+  }
   return policy.allowlist[rule as AllowedRule].merge;
 }
 
@@ -218,20 +224,26 @@ export function evaluate(input: WitnessFacts) {
     sources,
     diffs,
   } = input;
-  const required = requiresValidator(rule);
+  const required = requiresValidator(rule, input.diagnoseUnknownRule);
   checkPatchEvidence(input);
   const checks = minors.map((minor) =>
     runtime(versions[minor].base.tests, versions[minor].head.tests),
   );
+  const diagnosticChecks = minors.flatMap((minor) => {
+    const own = input.diagnosticRuns?.[minor];
+    return own ? [runtime(versions[minor].base.tests, own.tests)] : [];
+  });
+  const allChecks = [...checks, ...diagnosticChecks];
   const sourceChecks = Object.entries(sources).map(([path, report]) =>
     checkSource(path, report, required && path === target),
   );
   const source = sourceReasons(sourceChecks, patch, netLimit);
   const codes = [
-    ...checks.flatMap((check) => check.codes),
+    ...allChecks.flatMap((check) => check.codes),
     ...W7(patch, target),
     ...source.reasons,
   ];
+  if (input.ownCollectionReduced === true) codes.push("R04_TEST_COUNT_DROP");
   const coverage = checkCoverage(versions, diffs);
   if (coverage.refused) codes.push("R17_COVERAGE_DROP");
   if (
@@ -264,8 +276,8 @@ export function evaluate(input: WitnessFacts) {
         },
       ]),
     ),
-    missing_tests: sorted(checks.flatMap((check) => check.missing)),
-    newly_failing: sorted(checks.flatMap((check) => check.failing)),
+    missing_tests: sorted(allChecks.flatMap((check) => check.missing)),
+    newly_failing: sorted(allChecks.flatMap((check) => check.failing)),
     flaky: minors.flatMap((python) =>
       sorted(versions[python].head.flaky).map((test_id) => ({
         python,
@@ -275,11 +287,11 @@ export function evaluate(input: WitnessFacts) {
     ),
     new_skips: sorted([
       ...source.new_skips,
-      ...checks.flatMap((check) => check.skips),
+      ...allChecks.flatMap((check) => check.skips),
     ]),
     new_xfails: sorted([
       ...source.new_xfails,
-      ...checks.flatMap((check) => check.xfails),
+      ...allChecks.flatMap((check) => check.xfails),
     ]),
     changed_asserts: source.changed_asserts,
     files_changed: sorted(patch.files),

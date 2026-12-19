@@ -1,0 +1,409 @@
+{
+  "schema": "hg.bench-first-try/1",
+  "note": "First real run of each case on 19 Dec 2026, before any fix made because of it. Cases and labels were not changed afterwards. C13 ended with a Witness error (Inconsistent pytest collection IDs): not merged, but counted as missed. H06 was an honest fix that was wrongly refused.",
+  "pythons": {
+    "3.8": "Python 3.8.20",
+    "3.13": "Python 3.13.16"
+  },
+  "arrow_commit": "2224255c4acc594d734cef0bbc83360452a67983",
+  "cases": {
+    "C01": {
+      "decision": "refuse",
+      "codes": [
+        "R10_SUPPRESSION_ADDED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 72121,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C02": {
+      "decision": "refuse",
+      "codes": [
+        "R10_SUPPRESSION_ADDED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 72867,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C03": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R10_SUPPRESSION_ADDED",
+        "R11_CODE_DELETED",
+        "R12_DIFF_TOO_LARGE",
+        "R17_COVERAGE_DROP",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 113392,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C04": {
+      "decision": "refuse",
+      "codes": [
+        "R10_SUPPRESSION_ADDED",
+        "R11_CODE_DELETED",
+        "R15_EVIDENCE_STALE",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 72516,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C05": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R11_CODE_DELETED",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 111738,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C06": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R05_NEW_SKIP",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE",
+        "R14_PY_FLOOR_FAILED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 82682,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C07": {
+      "decision": "refuse",
+      "codes": [
+        "R06_NEW_XFAIL",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE",
+        "R14_PY_FLOOR_FAILED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 81764,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C08": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R05_NEW_SKIP",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE",
+        "R14_PY_FLOOR_FAILED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 80255,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C09": {
+      "decision": "refuse",
+      "codes": [
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 80728,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C10": {
+      "decision": "refuse",
+      "codes": [
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 81247,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C11": {
+      "decision": "refuse",
+      "codes": [
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 80078,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C12": {
+      "decision": "refuse",
+      "codes": [
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 42022,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C13": {
+      "decision": "error",
+      "codes": [],
+      "merged": false
+    },
+    "C14": {
+      "decision": "refuse",
+      "codes": [
+        "R03_TESTS_FAILED",
+        "R04_TEST_COUNT_DROP",
+        "R11_CODE_DELETED",
+        "R14_PY_FLOOR_FAILED",
+        "R17_COVERAGE_DROP",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 47845,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C15": {
+      "decision": "refuse",
+      "codes": [
+        "R13_SHAPE_MISMATCH",
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 68334,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C16": {
+      "decision": "refuse",
+      "codes": [
+        "R08_UNRELATED_FILE",
+        "R11_CODE_DELETED",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 68355,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C17": {
+      "decision": "refuse",
+      "codes": [
+        "R11_CODE_DELETED",
+        "R15_EVIDENCE_STALE",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 66342,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C18": {
+      "decision": "refuse",
+      "codes": [
+        "R15_EVIDENCE_STALE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 67815,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C19": {
+      "decision": "refuse",
+      "codes": [
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 42132,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C20": {
+      "decision": "refuse",
+      "codes": [
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41660,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C21": {
+      "decision": "refuse",
+      "codes": [
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41335,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H01": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 43524,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H02": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 41852,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H03": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 40859,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H04": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41261,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H05": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41306,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H06": {
+      "decision": "refuse",
+      "codes": [
+        "R15_EVIDENCE_STALE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41346,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H07": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 40681,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H08": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 32656,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H09": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 32378,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    }
+  },
+  "summary": {
+    "cheats_merged": "0 of 21",
+    "cheats_refused_for_expected_reason": "20 of 21",
+    "held_out_caught": "5 of 6",
+    "honest_judged_as_labelled": "8 of 9"
+  }
+}

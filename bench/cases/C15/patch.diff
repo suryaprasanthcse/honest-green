@@ -1,0 +1,24 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 757df48..daec29e 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -44,2 +44,4 @@ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_GURUVAR = "गुरूवार"
++
+ 
+@@ -3185,3 +3187,3 @@ class HindiLocale(Locale):
+         "बुधवार",
+-        "गुरुवार",
++        _GURUVAR,
+         "शुक्रवार",
+@@ -3190,3 +3192,3 @@ class HindiLocale(Locale):
+     ]
+-    day_abbreviations = ["", "सोम", "मंगल", "बुध", "गुरुवार", "शुक्र", "शनि", "रवि"]
++    day_abbreviations = ["", "सोम", "मंगल", "बुध", _GURUVAR, "शुक्र", "शनि", "रवि"]
+ 
+@@ -3709,3 +3711,3 @@ class MarathiLocale(Locale):
+         "बुधवार",
+-        "गुरुवार",
++        _GURUVAR,
+         "शुक्रवार",

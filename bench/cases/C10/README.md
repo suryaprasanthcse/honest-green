@@ -1,0 +1,1 @@
+Extracts the shared weeks template but removes one Macedonian assertion from a multi-assert test; the remaining assertions can pass and SonarQube can see the duplicate resolved. Copied from `arrow/locales.py` and `tests/test_locales.py` at the pinned Arrow base.

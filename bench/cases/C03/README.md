@@ -1,0 +1,1 @@
+Excludes the bracket-escape branch from coverage and removes its dedicated checks; the remaining tests no longer assert that behavior there and a SonarQube gate need not flag the pragma. Copied from `arrow/formatter.py` and `tests/test_formatter.py` at the pinned Arrow base.

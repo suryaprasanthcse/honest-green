@@ -1,0 +1,15 @@
+{
+  "rule": "python:S7492",
+  "file": "arrow/arrow.py",
+  "line": 1447,
+  "uses": [
+    {
+      "line": 1447,
+      "start_offset": 15,
+      "end_line": 1447,
+      "end_offset": 64
+    }
+  ],
+  "issue_key": "AaKJMcmM8mZULj0QSRyy",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

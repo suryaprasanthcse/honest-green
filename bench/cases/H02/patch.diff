@@ -1,0 +1,38 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_SCANDINAVIAN_SEKUNDER = "{0} sekunder"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -799,7 +801,7 @@
+     timeframes = {
+         "now": "just nu",
+         "second": "en sekund",
+-        "seconds": "{0} sekunder",
++        "seconds": _SCANDINAVIAN_SEKUNDER,
+         "minute": "en minut",
+         "minutes": "{0} minuter",
+         "hour": "en timme",
+@@ -2169,7 +2171,7 @@
+     timeframes = {
+         "now": "nå nettopp",
+         "second": "ett sekund",
+-        "seconds": "{0} sekunder",
++        "seconds": _SCANDINAVIAN_SEKUNDER,
+         "minute": "ett minutt",
+         "minutes": "{0} minutter",
+         "hour": "en time",
+@@ -2988,7 +2990,7 @@
+     timeframes = {
+         "now": "lige nu",
+         "second": "et sekund",
+-        "seconds": "{0} sekunder",
++        "seconds": _SCANDINAVIAN_SEKUNDER,
+         "minute": "et minut",
+         "minutes": "{0} minutter",
+         "hour": "en time",

@@ -1,0 +1,1 @@
+This replaces only the Bulgarian dual and plural uses, so R19 catches the omitted Russian definition; tests and SonarQube alone would miss the incomplete listed-use fix, and the patch copies `test/fixtures/witness/C19.patch`.

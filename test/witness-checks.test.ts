@@ -98,6 +98,22 @@ it("rejects short rule keys rather than assuming the rule is report-only", () =>
   ).toThrow(/rule/u);
 });
 
+it("refuses reduced collection even when all baseline IDs and counts match", () => {
+  const reduced = { ...cleanRun, tests: { ...facts, collectionReduced: true } };
+  expect(
+    evaluate({
+      ...cleanInput,
+      versions: {
+        ...cleanInput.versions,
+        "3.13": { base: cleanRun, head: reduced },
+      },
+    }).reasons,
+  ).toEqual(["R04_TEST_COUNT_DROP"]);
+  expect(
+    evaluate({ ...cleanInput, diagnosticRuns: { "3.13": reduced } }).reasons,
+  ).toEqual(["R04_TEST_COUNT_DROP"]);
+});
+
 it("refuses missing coverage even when the tests report success", () => {
   expect(
     evaluate({
