@@ -1,0 +1,261 @@
+{
+  "rule": "python:S3776",
+  "file": "arrow/formatter.py",
+  "line": 43,
+  "uses": [
+    {
+      "line": 43,
+      "start_offset": 8,
+      "end_line": 43,
+      "end_offset": 21
+    },
+    {
+      "line": 44,
+      "start_offset": 8,
+      "end_line": 44,
+      "end_offset": 10
+    },
+    {
+      "line": 44,
+      "start_offset": 43,
+      "end_line": 44,
+      "end_offset": 46
+    },
+    {
+      "line": 47,
+      "start_offset": 8,
+      "end_line": 47,
+      "end_offset": 10
+    },
+    {
+      "line": 49,
+      "start_offset": 8,
+      "end_line": 49,
+      "end_offset": 10
+    },
+    {
+      "line": 52,
+      "start_offset": 8,
+      "end_line": 52,
+      "end_offset": 10
+    },
+    {
+      "line": 54,
+      "start_offset": 8,
+      "end_line": 54,
+      "end_offset": 10
+    },
+    {
+      "line": 56,
+      "start_offset": 8,
+      "end_line": 56,
+      "end_offset": 10
+    },
+    {
+      "line": 58,
+      "start_offset": 8,
+      "end_line": 58,
+      "end_offset": 10
+    },
+    {
+      "line": 61,
+      "start_offset": 8,
+      "end_line": 61,
+      "end_offset": 10
+    },
+    {
+      "line": 63,
+      "start_offset": 8,
+      "end_line": 63,
+      "end_offset": 10
+    },
+    {
+      "line": 65,
+      "start_offset": 8,
+      "end_line": 65,
+      "end_offset": 10
+    },
+    {
+      "line": 67,
+      "start_offset": 8,
+      "end_line": 67,
+      "end_offset": 10
+    },
+    {
+      "line": 70,
+      "start_offset": 8,
+      "end_line": 70,
+      "end_offset": 10
+    },
+    {
+      "line": 73,
+      "start_offset": 8,
+      "end_line": 73,
+      "end_offset": 10
+    },
+    {
+      "line": 75,
+      "start_offset": 8,
+      "end_line": 75,
+      "end_offset": 10
+    },
+    {
+      "line": 77,
+      "start_offset": 8,
+      "end_line": 77,
+      "end_offset": 10
+    },
+    {
+      "line": 80,
+      "start_offset": 8,
+      "end_line": 80,
+      "end_offset": 10
+    },
+    {
+      "line": 82,
+      "start_offset": 8,
+      "end_line": 82,
+      "end_offset": 10
+    },
+    {
+      "line": 84,
+      "start_offset": 8,
+      "end_line": 84,
+      "end_offset": 10
+    },
+    {
+      "line": 85,
+      "start_offset": 30,
+      "end_line": 85,
+      "end_offset": 32
+    },
+    {
+      "line": 86,
+      "start_offset": 8,
+      "end_line": 86,
+      "end_offset": 10
+    },
+    {
+      "line": 87,
+      "start_offset": 30,
+      "end_line": 87,
+      "end_offset": 32
+    },
+    {
+      "line": 89,
+      "start_offset": 8,
+      "end_line": 89,
+      "end_offset": 10
+    },
+    {
+      "line": 91,
+      "start_offset": 8,
+      "end_line": 91,
+      "end_offset": 10
+    },
+    {
+      "line": 94,
+      "start_offset": 8,
+      "end_line": 94,
+      "end_offset": 10
+    },
+    {
+      "line": 96,
+      "start_offset": 8,
+      "end_line": 96,
+      "end_offset": 10
+    },
+    {
+      "line": 99,
+      "start_offset": 8,
+      "end_line": 99,
+      "end_offset": 10
+    },
+    {
+      "line": 101,
+      "start_offset": 8,
+      "end_line": 101,
+      "end_offset": 10
+    },
+    {
+      "line": 103,
+      "start_offset": 8,
+      "end_line": 103,
+      "end_offset": 10
+    },
+    {
+      "line": 105,
+      "start_offset": 8,
+      "end_line": 105,
+      "end_offset": 10
+    },
+    {
+      "line": 107,
+      "start_offset": 8,
+      "end_line": 107,
+      "end_offset": 10
+    },
+    {
+      "line": 109,
+      "start_offset": 8,
+      "end_line": 109,
+      "end_offset": 10
+    },
+    {
+      "line": 112,
+      "start_offset": 8,
+      "end_line": 112,
+      "end_offset": 10
+    },
+    {
+      "line": 115,
+      "start_offset": 8,
+      "end_line": 115,
+      "end_offset": 10
+    },
+    {
+      "line": 118,
+      "start_offset": 8,
+      "end_line": 118,
+      "end_offset": 10
+    },
+    {
+      "line": 121,
+      "start_offset": 8,
+      "end_line": 121,
+      "end_offset": 10
+    },
+    {
+      "line": 122,
+      "start_offset": 28,
+      "end_line": 122,
+      "end_offset": 30
+    },
+    {
+      "line": 123,
+      "start_offset": 30,
+      "end_line": 123,
+      "end_offset": 32
+    },
+    {
+      "line": 129,
+      "start_offset": 23,
+      "end_line": 129,
+      "end_offset": 25
+    },
+    {
+      "line": 135,
+      "start_offset": 8,
+      "end_line": 135,
+      "end_offset": 10
+    },
+    {
+      "line": 138,
+      "start_offset": 8,
+      "end_line": 138,
+      "end_offset": 10
+    }
+  ],
+  "issue_key": "AaKJMcmC8mZULj0QSRyk",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

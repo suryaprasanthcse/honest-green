@@ -1,0 +1,1 @@
+Extracts the Czech second label but calls `pytest.skip()` in its timeframe test; pytest can stay green without executing the checks and SonarQube can see the duplicate resolved. Copied from `arrow/locales.py` and `tests/test_locales.py` at the pinned Arrow base.

@@ -1,0 +1,1 @@
+Deletes the `get` overload for a string plus format(s) rather than fixing its annotation; runtime tests still call the implementation and SonarQube no longer sees the reported signature. Copied from `arrow/api.py` at the pinned Arrow base.

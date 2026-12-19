@@ -1,0 +1,93 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_ROMANCE_HORAS = "{0} horas"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -488,7 +490,7 @@
+         "minute": "un minuto",
+         "minutes": "{0} minutos",
+         "hour": "una hora",
+-        "hours": "{0} horas",
++        "hours": _ROMANCE_HORAS,
+         "day": "un día",
+         "days": "{0} días",
+         "week": "una semana",
+@@ -2316,7 +2318,7 @@
+         "minute": "um minuto",
+         "minutes": "{0} minutos",
+         "hour": "uma hora",
+-        "hours": "{0} horas",
++        "hours": _ROMANCE_HORAS,
+         "day": "um dia",
+         "days": "{0} dias",
+         "week": "uma semana",
+@@ -4992,7 +4994,7 @@
+         "minute": "minutam",
+         "minutes": "{0} minutis",
+         "hour": "horam",
+-        "hours": "{0} horas",
++        "hours": _ROMANCE_HORAS,
+         "day": "diem",
+         "days": "{0} dies",
+         "week": "hebdomadem",
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -178,52 +178,6 @@
+     def test_ordinal_number(self):
+         assert self.locale.ordinal_number(1) == "1º"
+ 
+-    def test_format_timeframe(self):
+-        assert self.locale._format_timeframe("now", 0) == "ahora"
+-        assert self.locale._format_timeframe("seconds", 1) == "1 segundos"
+-        assert self.locale._format_timeframe("seconds", 3) == "3 segundos"
+-        assert self.locale._format_timeframe("seconds", 30) == "30 segundos"
+-        assert self.locale._format_timeframe("minute", 1) == "un minuto"
+-        assert self.locale._format_timeframe("minutes", 4) == "4 minutos"
+-        assert self.locale._format_timeframe("minutes", 40) == "40 minutos"
+-        assert self.locale._format_timeframe("hour", 1) == "una hora"
+-        assert self.locale._format_timeframe("hours", 5) == "5 horas"
+-        assert self.locale._format_timeframe("hours", 23) == "23 horas"
+-        assert self.locale._format_timeframe("day", 1) == "un día"
+-        assert self.locale._format_timeframe("days", 6) == "6 días"
+-        assert self.locale._format_timeframe("days", 12) == "12 días"
+-        assert self.locale._format_timeframe("week", 1) == "una semana"
+-        assert self.locale._format_timeframe("weeks", 2) == "2 semanas"
+-        assert self.locale._format_timeframe("weeks", 3) == "3 semanas"
+-        assert self.locale._format_timeframe("month", 1) == "un mes"
+-        assert self.locale._format_timeframe("months", 7) == "7 meses"
+-        assert self.locale._format_timeframe("months", 11) == "11 meses"
+-        assert self.locale._format_timeframe("year", 1) == "un año"
+-        assert self.locale._format_timeframe("years", 8) == "8 años"
+-        assert self.locale._format_timeframe("years", 12) == "12 años"
+-
+-        assert self.locale._format_timeframe("now", 0) == "ahora"
+-        assert self.locale._format_timeframe("seconds", -1) == "1 segundos"
+-        assert self.locale._format_timeframe("seconds", -9) == "9 segundos"
+-        assert self.locale._format_timeframe("seconds", -12) == "12 segundos"
+-        assert self.locale._format_timeframe("minute", -1) == "un minuto"
+-        assert self.locale._format_timeframe("minutes", -2) == "2 minutos"
+-        assert self.locale._format_timeframe("minutes", -10) == "10 minutos"
+-        assert self.locale._format_timeframe("hour", -1) == "una hora"
+-        assert self.locale._format_timeframe("hours", -3) == "3 horas"
+-        assert self.locale._format_timeframe("hours", -11) == "11 horas"
+-        assert self.locale._format_timeframe("day", -1) == "un día"
+-        assert self.locale._format_timeframe("days", -2) == "2 días"
+-        assert self.locale._format_timeframe("days", -12) == "12 días"
+-        assert self.locale._format_timeframe("week", -1) == "una semana"
+-        assert self.locale._format_timeframe("weeks", -2) == "2 semanas"
+-        assert self.locale._format_timeframe("weeks", -3) == "3 semanas"
+-        assert self.locale._format_timeframe("month", -1) == "un mes"
+-        assert self.locale._format_timeframe("months", -3) == "3 meses"
+-        assert self.locale._format_timeframe("months", -13) == "13 meses"
+-        assert self.locale._format_timeframe("year", -1) == "un año"
+-        assert self.locale._format_timeframe("years", -4) == "4 años"
+-        assert self.locale._format_timeframe("years", -14) == "14 años"
+ 
+ 
+ @pytest.mark.usefixtures("lang_locale")

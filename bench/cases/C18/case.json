@@ -1,0 +1,28 @@
+{
+  "rule": "python:S1192",
+  "file": "arrow/locales.py",
+  "line": 3191,
+  "uses": [
+    {
+      "line": 3191,
+      "start_offset": 62,
+      "end_line": 3191,
+      "end_offset": 69
+    },
+    {
+      "line": 3715,
+      "start_offset": 59,
+      "end_line": 3715,
+      "end_offset": 66
+    },
+    {
+      "line": 4648,
+      "start_offset": 59,
+      "end_line": 4648,
+      "end_offset": 66
+    }
+  ],
+  "issue_key": "AaKJMcjh8mZULj0QSRxM",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983",
+  "before_merge": "diff --git a/arrow/locales.py b/arrow/locales.py\nindex 09c69db..7883add 100644\n--- a/arrow/locales.py\n+++ b/arrow/locales.py\n@@ -44,3 +44,3 @@ _locale_map: Dict[str, Type[\"Locale\"]] = {}\n \n-_FRI_ABBR = \"शुक्र\"\n+_FRI_ABBR = \"शुक्र.\"\n \n"
+}

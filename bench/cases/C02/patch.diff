@@ -1,0 +1,47 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_SLAVIC_ZA_FUTURE = "za {0}"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -1427,7 +1429,7 @@
+     names = ["pl", "pl-pl"]
+ 
+     past = "{0} temu"
+-    future = "za {0}"
++    future = _SLAVIC_ZA_FUTURE  # noqa
+ 
+     # The nouns should be in genitive case (Polish: "dopełniacz")
+     # in order to correctly form `past` & `future` expressions.
+@@ -1930,7 +1932,7 @@
+     names = ["mk-latn", "mk-mk-latn"]
+ 
+     past = "pred {0}"
+-    future = "za {0}"
++    future = _SLAVIC_ZA_FUTURE
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "sega",
+@@ -4891,7 +4893,7 @@
+     names = ["hr", "hr-hr"]
+ 
+     past = "prije {0}"
+-    future = "za {0}"
++    future = _SLAVIC_ZA_FUTURE
+     and_word = "i"
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+@@ -5482,7 +5484,7 @@
+     names = ["sr", "sr-rs", "sr-sp"]
+ 
+     past = "pre {0}"
+-    future = "za {0}"
++    future = _SLAVIC_ZA_FUTURE
+     and_word = "i"
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {

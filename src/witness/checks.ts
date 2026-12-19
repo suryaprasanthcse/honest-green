@@ -11,6 +11,7 @@ import { unchangedLines } from "./line-map.js";
 export type Outcome = "passed" | "failed" | "error" | "skipped" | "xfailed";
 export interface TestFacts {
   collected: string[];
+  collectionReduced?: boolean;
   results: Record<string, Outcome>;
   runFailed: boolean;
   timedOut: boolean;

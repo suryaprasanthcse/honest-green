@@ -1,0 +1,15 @@
+{
+  "rule": "python:S117",
+  "file": "arrow/arrow.py",
+  "line": 779,
+  "uses": [
+    {
+      "line": 779,
+      "start_offset": 8,
+      "end_line": 779,
+      "end_offset": 17
+    }
+  ],
+  "issue_key": "AaKJMcmM8mZULj0QSRyt",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

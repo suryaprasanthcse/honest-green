@@ -1,0 +1,27 @@
+{
+  "rule": "python:S1192",
+  "file": "arrow/formatter.py",
+  "line": 10,
+  "uses": [
+    {
+      "line": 10,
+      "start_offset": 26,
+      "end_line": 10,
+      "end_offset": 49
+    },
+    {
+      "line": 17,
+      "start_offset": 29,
+      "end_line": 17,
+      "end_offset": 52
+    },
+    {
+      "line": 20,
+      "start_offset": 25,
+      "end_line": 20,
+      "end_offset": 48
+    }
+  ],
+  "issue_key": "AaKJMcmC8mZULj0QSRyf",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

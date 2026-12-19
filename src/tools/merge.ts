@@ -235,9 +235,11 @@ async function executeMerge(
 ): Promise<MergeOutcome> {
   const { files, gh } = input;
   if (!gh.merge || !(await fresh(input))) return refuse("R15_EVIDENCE_STALE");
-  const current = await live(input);
+  const current = await gh.view(input.pr.pr_number);
+  if (!current) throw new Error("Missing live pull request");
   if (current.state !== "OPEN" || current.head !== intent.head_sha)
     return refuse("R15_EVIDENCE_STALE");
+  await validateLivePr(files, current, input.pr);
   if ((await gh.main()) !== intent.base_sha) return refuse("E07_BASE_MOVED");
   await writeArtifact(files, intentName, intent);
   const result = await admittedAction(

@@ -10,6 +10,8 @@ import { homedir } from "node:os";
 import { inside } from "../fixer/worktree.js";
 import { hasCode } from "../store/atomic-write.js";
 
+export class SandboxSetupError extends Error {}
+
 export const outputMount = "/witness-out";
 const checkoutMount = "/witness-checkout";
 const bwrap = "/usr/bin/bwrap";
@@ -356,7 +358,7 @@ export function sandboxExec(
       });
       child.once("error", (error: Error) =>
         reject(
-          new Error(
+          new SandboxSetupError(
             `Witness sandbox could not launch /usr/bin/bwrap: ${error.message}${stderrBytes ? `: ${Buffer.concat(stderr).toString("utf8").slice(-500)}` : ""}`,
           ),
         ),

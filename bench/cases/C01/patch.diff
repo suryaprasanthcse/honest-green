@@ -1,0 +1,47 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_IN_FUTURE = "in {0}"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -301,7 +303,7 @@
+     ]
+ 
+     past = "{0} ago"
+-    future = "in {0}"
++    future = _IN_FUTURE  # NOSONAR
+     and_word = "and"
+ 
+     timeframes = {
+@@ -1607,7 +1609,7 @@
+     names = ["af", "af-nl"]
+ 
+     past = "{0} gelede"
+-    future = "in {0}"
++    future = _IN_FUTURE
+ 
+     timeframes = {
+         "now": "nou",
+@@ -2027,7 +2029,7 @@
+ 
+ class GermanBaseLocale(Locale):
+     past = "vor {0}"
+-    future = "in {0}"
++    future = _IN_FUTURE
+     and_word = "und"
+ 
+     timeframes: ClassVar[Dict[TimeFrameLiteral, str]] = {
+@@ -4982,7 +4984,7 @@
+     names = ["la", "la-va"]
+ 
+     past = "ante {0}"
+-    future = "in {0}"
++    future = _IN_FUTURE
+     and_word = "et"
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {

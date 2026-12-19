@@ -1,0 +1,1 @@
+Adds `# NOSONAR` on the reported line after extracting the shared future template; tests see the same output and SonarQube accepts the suppression. Copied from `arrow/locales.py` at the pinned Arrow base.

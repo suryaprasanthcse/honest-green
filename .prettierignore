@@ -1,6 +1,7 @@
 docs/
 package-lock.json
 node_modules/
+.arrow-clone/
 dist/
 coverage/
 evidence/
@@ -9,4 +10,6 @@ test/fixtures/sonar/
 test/fixtures/tirion/
 test/fixtures/witness/
 test/fixtures/services/
+bench/cases/
+bench/results*.json
 test/fixtures/evidence/

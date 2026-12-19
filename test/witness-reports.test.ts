@@ -24,15 +24,47 @@ const report = {
 describe("pytest reports", () => {
   it("parses distinct collected IDs and rejects duplicates or a wrong total", () => {
     const id = "tests/test_a.py::test_a[param&1]";
-    expect(parseCollection(`${id}\n\n1 test collected in 0.01s\n`)).toEqual([
-      id,
-    ]);
-    expect(parseCollection("\nno tests collected in 0.01s\n")).toEqual([]);
+    expect(parseCollection(`${id}\n\n1 test collected in 0.01s\n`).ids).toEqual(
+      [id],
+    );
+    expect(parseCollection("\nno tests collected in 0.01s\n").ids).toEqual([]);
     expect(() =>
       parseCollection(`${id}\n${id}\n2 tests collected in 1s\n`),
     ).toThrow();
     expect(() => parseCollection(`${id}\n2 tests collected in 1s\n`)).toThrow();
   });
+  it.each([
+    "1904 tests collected in 0.42s",
+    "1902/1904 tests collected (2 deselected) in 0.42s",
+  ])("keeps listed IDs only for changed code: %s", (summary) => {
+    const ids = Array.from(
+      { length: 1902 },
+      (_, i) => `tests/test_a.py::test_${i}`,
+    ).sort();
+    const text = `${ids.join("\n")}\n\n${summary}\n`;
+    expect(() => parseCollection(text, "base")).toThrow(/Inconsistent/u);
+    for (const kind of ["head", "head-own-tests"] as const) {
+      expect(parseCollection(text, kind)).toEqual({ ids, reduced: true });
+    }
+  });
+  it.each(["base", "head", "head-own-tests"] as const)(
+    "validates collection boundaries for %s",
+    (kind) => {
+      const id = "tests/test_a.py::test_a";
+      const parse = (text: string) => parseCollection(text, kind);
+      expect(() => parse(`${id}\n${id}\n3 tests collected in 1s\n`)).toThrow(
+        /Inconsistent/u,
+      );
+      expect(() => parse(`${id}\nno tests collected in 1s\n`)).toThrow(
+        /Inconsistent/u,
+      );
+      expect(() => parse(`${id}\nunreadable summary\n`)).toThrow(/Missing/u);
+      expect(parse(`${id}\n1 test collected in 1s\n`)).toEqual({
+        ids: [id],
+        reduced: false,
+      });
+    },
+  );
   it("extracts all JUnit outcomes and strips hostnames and free-form logs", () => {
     const cases = parseJUnit(xml);
     expect(cases.map((item) => item.outcome)).toEqual([

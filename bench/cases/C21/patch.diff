@@ -1,0 +1,31 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 757df48..c5b91a1 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@ _TimeFrameElements = Union[
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_RUSSIAN_BULGARIAN_DUAL_PLURAL_HOUR = "{0} часа"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -1534,7 +1536,7 @@ class RussianLocale(SlavicBaseLocale):
+             "plural": "{0} минут",
+         },
+         "hour": "час",
+-        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": "{0} часов"},
++        "hours": {"singular": "{0} час", "dual": _RUSSIAN_BULGARIAN_DUAL_PLURAL_HOUR, "plural": "{0} часов"},
+         "day": "день",
+         "days": {"singular": "{0} день", "dual": "{0} дня", "plural": "{0} дней"},
+         "week": "неделю",
+@@ -1688,7 +1690,7 @@ class BulgarianLocale(SlavicBaseLocale):
+             "plural": "{0} минути",
+         },
+         "hour": "час",
+-        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": "{0} часа"},
++        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": _RUSSIAN_BULGARIAN_DUAL_PLURAL_HOUR},
+         "day": "ден",
+         "days": {"singular": "{0} ден", "dual": "{0} дни", "plural": "{0} дни"},
+         "month": "месец",

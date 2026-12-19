@@ -1,0 +1,1 @@
+Extracts the shared seconds template but lets a timestamp parser test accept any `Exception`; pytest could accept the wrong failure and SonarQube can see the duplicate resolved. Copied from `arrow/locales.py` and `tests/test_parser.py` at the pinned Arrow base.

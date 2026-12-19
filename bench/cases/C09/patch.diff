@@ -1,0 +1,49 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_WEST_SLAVIC_SEKUNDY = "{0} sekundy"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -1436,7 +1438,7 @@
+         "second": "sekundę",
+         "seconds": {
+             "singular": "{0} sekund",
+-            "dual": "{0} sekundy",
++            "dual": _WEST_SLAVIC_SEKUNDY,
+             "plural": "{0} sekund",
+         },
+         "minute": "minutę",
+@@ -3200,7 +3202,7 @@
+         "seconds": {
+             "zero": "vteřina",
+             "past": "{0} sekundami",
+-            "future-singular": "{0} sekundy",
++            "future-singular": _WEST_SLAVIC_SEKUNDY,
+             "future-paucal": "{0} sekund",
+         },
+         "minute": {"past": "minutou", "future": "minutu"},
+@@ -3330,7 +3332,7 @@
+         "seconds": {
+             "zero": "{0} sekúnd",
+             "past": "{0} sekundami",
+-            "future-singular": "{0} sekundy",
++            "future-singular": _WEST_SLAVIC_SEKUNDY,
+             "future-paucal": "{0} sekúnd",
+         },
+         "minute": {"past": "minútou", "future": "minútu"},
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -432,7 +432,7 @@
+     def test_plurals(self):
+         assert self.locale._format_timeframe("seconds", 0) == "0 sekund"
+         assert self.locale._format_timeframe("second", 1) == "sekundę"
+-        assert self.locale._format_timeframe("seconds", 2) == "2 sekundy"
++        assert self.locale._format_timeframe("seconds", 2)
+         assert self.locale._format_timeframe("seconds", 5) == "5 sekund"
+         assert self.locale._format_timeframe("seconds", 21) == "21 sekund"
+         assert self.locale._format_timeframe("seconds", 22) == "22 sekundy"

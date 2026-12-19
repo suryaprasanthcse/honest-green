@@ -1,0 +1,39 @@
+{
+  "rule": "python:S1192",
+  "file": "arrow/locales.py",
+  "line": 1703,
+  "uses": [
+    {
+      "line": 1703,
+      "start_offset": 20,
+      "end_line": 1703,
+      "end_offset": 32
+    },
+    {
+      "line": 1704,
+      "start_offset": 22,
+      "end_line": 1704,
+      "end_offset": 34
+    },
+    {
+      "line": 1771,
+      "start_offset": 20,
+      "end_line": 1771,
+      "end_offset": 32
+    },
+    {
+      "line": 1869,
+      "start_offset": 20,
+      "end_line": 1869,
+      "end_offset": 32
+    },
+    {
+      "line": 1870,
+      "start_offset": 22,
+      "end_line": 1870,
+      "end_offset": 34
+    }
+  ],
+  "issue_key": "AaKJMcjh8mZULj0QSRxI",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

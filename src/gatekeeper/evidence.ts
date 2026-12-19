@@ -1,4 +1,5 @@
 import { policy, policySha256, type AllowedRule } from "../config/policy.js";
+import { expectedDeletedNet } from "../config/deleted-net.js";
 import {
   canonicalJson,
   isObject,
@@ -7,13 +8,19 @@ import {
 } from "../store/canonical-json.js";
 import { makeTaskId, type StepId } from "../store/keys.js";
 import { cloudPrSnapshotId } from "../store/sonar-pr-identity.js";
-import { frozen } from "../picker/eligibility.js";
+import { evaluateEligibility, frozen } from "../picker/eligibility.js";
 import { projectPath } from "../witness/coverage.js";
 import { reasonsFor, type Reason } from "./reasons.js";
 import {
   decode,
   envelopeSchema,
   fixSchema,
+  either,
+  list,
+  one,
+  record,
+  positive,
+  timestamp,
   forkName,
   irSchema,
   patchSchema,
@@ -23,6 +30,7 @@ import {
   taskName,
   text,
   witnessSchema,
+  diagnosticWitnessSchema,
   type Check,
   type Ir,
   type Patch,
@@ -53,6 +61,7 @@ export interface GatePolicy {
   project: string;
   mode: unknown;
   tiers: readonly number[];
+  localSimulation?: true;
 }
 export type GateResult = {
   decision: "allow" | "refuse" | "would_merge";
@@ -116,21 +125,50 @@ export function readEnvelope<T>(
   return { ...env, output: decode(check, env.output) };
 }
 
-export function readLocal(files: Evidence, ctx: GatePolicy) {
+export const simulationFixSchema = record({
+  attempt: positive,
+  cannotFix: one(false),
+  finishedAt: timestamp,
+  status: one("accepted"),
+  source: one("benchmark"),
+});
+export const diagnosticPatchSchema = record({
+  kind: one("refused"),
+  codes: list(text),
+  snapshot: patchSchema,
+});
+
+const reportingPatchSchema = either(patchSchema, diagnosticPatchSchema);
+type ReportingPatch =
+  Patch | { kind: "refused"; codes: string[]; snapshot: Patch };
+
+function readLocalWith<W>(
+  files: Evidence,
+  ctx: GatePolicy,
+  patchCheck: Check<ReportingPatch>,
+  witnessCheck: Check<W>,
+) {
   const ir = readEnvelope(files["04-ir.json"], ctx, "P4", irSchema);
-  const fix = readEnvelope(files["06-fix.json"], ctx, "P6", fixSchema);
-  const patch = readEnvelope(files["07-patch.json"], ctx, "P7", patchSchema);
+  const fix = readEnvelope(
+    files["06-fix.json"],
+    ctx,
+    "P6",
+    ctx.localSimulation ? simulationFixSchema : fixSchema,
+  );
+  const patch = readEnvelope(files["07-patch.json"], ctx, "P7", patchCheck);
+  const snapshot =
+    "snapshot" in patch.output ? patch.output.snapshot : patch.output;
   const witness = readEnvelope(
     files["08-witness.json"],
     ctx,
     "P8",
-    witnessSchema,
+    witnessCheck,
   );
   const diff = files["07-patch.diff"];
   if (
     !Buffer.isBuffer(diff) ||
     diff.length === 0 ||
-    sha256(diff) !== patch.output.diff_sha256
+    sha256(diff) !== snapshot.diff_sha256
   )
     throw new Error("Patch bytes do not match P7");
   if (
@@ -144,10 +182,27 @@ export function readLocal(files: Evidence, ctx: GatePolicy) {
   return {
     ir: ir.output,
     fix: fix.output,
-    patch: patch.output,
+    patch: snapshot,
+    patchRefusals: "codes" in patch.output ? patch.output.codes : [],
     witness: witness.output,
     finishedAt: witness.finished_at,
   };
+}
+
+export function readLocal(files: Evidence, ctx: GatePolicy) {
+  return readLocalWith(files, ctx, patchSchema, witnessSchema);
+}
+
+// These facts can create a local diagnostic PR, but can never authorize a merge.
+export function readLocalForDiagnostics(files: Evidence, ctx: GatePolicy) {
+  if (!ctx.localSimulation)
+    throw new Error("Diagnostic evidence is simulation-only");
+  return readLocalWith(
+    files,
+    ctx,
+    reportingPatchSchema,
+    diagnosticWitnessSchema,
+  );
 }
 
 function policyValid(ctx: GatePolicy) {
@@ -206,16 +261,14 @@ function boundPatch(ir: Ir, patch: Patch, witness: Witness) {
 
 function limitsMatch(ir: Ir, patch: Patch) {
   const { limits } = ir;
-  const {
-    s1192ChangedLines,
-    otherChangedLines,
-    s1481DeletedNet,
-    defaultDeletedNet,
-  } = policy.limits;
+  const { s1192ChangedLines, otherChangedLines } = policy.limits;
   const maxLines =
     ir.rule.merge === "yes" ? s1192ChangedLines : otherChangedLines;
-  const maxNet =
-    ir.rule.key === "python:S1481" ? s1481DeletedNet : defaultDeletedNet;
+  const maxNet = expectedDeletedNet(
+    ir.issue.rule,
+    ir.issue.text_range?.start_line,
+    ir.issue.text_range?.end_line,
+  );
   const changed = patch.lines_added + patch.lines_deleted;
   return (
     limits.max_changed_lines === maxLines &&
@@ -303,10 +356,19 @@ function consistentFacts(ir: Ir, w: Witness, attempt: number) {
   );
 }
 
+function outsideAllowlist(ir: Ir, ctx: GatePolicy) {
+  const eligibility = evaluateEligibility(ir.issue, {
+    projectKey: ctx.project,
+    earlierVerdicts: [],
+  });
+  return !eligibility.eligible && eligibility.reason === "R18_RULE_NOT_ALLOWED";
+}
+
 function localReasons(local: ReturnType<typeof readLocal>, ctx: GatePolicy) {
   const { ir, fix, patch, witness } = local;
   const reasons = [...witness.reasons, ...validators(ir, witness)];
-  if (!allowedRule(ir, ctx)) reasons.push("R18_RULE_NOT_ALLOWED");
+  if (outsideAllowlist(ir, ctx) || !allowedRule(ir, ctx))
+    reasons.push("R18_RULE_NOT_ALLOWED");
   const bound =
     boundIr(ir, ctx) &&
     boundPatch(ir, patch, witness) &&
@@ -347,6 +409,25 @@ function extractedReasons(
   }
 }
 
+function diagnosticRefusal(files: Evidence, ctx: GatePolicy) {
+  if (!ctx.localSimulation || !policyValid(ctx)) return null;
+  try {
+    const local = readLocalForDiagnostics(files, ctx);
+    const reasons = reasonsFor([
+      ...local.patchRefusals,
+      ...local.witness.reasons,
+      ...(outsideAllowlist(local.ir, ctx) ? ["R18_RULE_NOT_ALLOWED"] : []),
+    ]);
+    return result(
+      files,
+      reasons.length ? reasons : ["R15_EVIDENCE_STALE"],
+      "refuse",
+    );
+  } catch {
+    return null;
+  }
+}
+
 export function localDecision(files: Evidence, ctx: GatePolicy): GateResult {
   try {
     if (!policyValid(ctx)) throw new Error("Invalid gate policy context");
@@ -358,7 +439,7 @@ export function localDecision(files: Evidence, ctx: GatePolicy): GateResult {
       ...extractedReasons(files, ctx, "07-patch.json", "P7", "codes"),
       ...extractedReasons(files, ctx, "08-witness.json", "P8", "reasons"),
     ]);
-    return result(files, reasons, "refuse");
+    return diagnosticRefusal(files, ctx) ?? result(files, reasons, "refuse");
   }
 }
 

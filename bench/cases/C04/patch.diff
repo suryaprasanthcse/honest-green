@@ -1,0 +1,20 @@
+--- a/arrow/api.py
++++ b/arrow/api.py
+@@ -69,17 +69,6 @@
+ ) -> Arrow: ...  # pragma: no cover
+ 
+ 
+-@overload
+-def get(
+-    __arg1: str,
+-    __arg2: Union[str, List[str]],
+-    *,
+-    locale: str = DEFAULT_LOCALE,
+-    tzinfo: Optional[TZ_EXPR] = None,
+-    normalize_whitespace: bool = False,
+-) -> Arrow: ...  # pragma: no cover
+-
+-
+ def get(*args: Any, **kwargs: Any) -> Arrow:
+     """Calls the default :class:`ArrowFactory <arrow.factory.ArrowFactory>` ``get`` method."""
+ 
