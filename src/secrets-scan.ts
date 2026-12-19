@@ -25,6 +25,7 @@ interface AuthValues {
   failed: number;
 }
 
+const GIT_PATH = "/usr/bin/git";
 const MIN_VALUE_LENGTH = 8;
 const MIN_AUTH_STRING_LENGTH = 16;
 const PROCESS_ENV: NodeJS.ProcessEnv = {
@@ -52,7 +53,7 @@ function walkFiles(path: string, onFailure: () => void): string[] {
 }
 
 function runGit(args: string[], cwd: string, input?: string): Buffer | null {
-  const result = spawnSync("git", args, {
+  const result = spawnSync(GIT_PATH, args, {
     cwd,
     input,
     maxBuffer: 512 * 1024 * 1024,
