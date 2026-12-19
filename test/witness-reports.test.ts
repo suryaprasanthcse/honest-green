@@ -68,6 +68,15 @@ describe("pytest reports", () => {
       ),
     ).toThrow();
   });
+  it("handles tag-scanner quote boundaries and hostile long input", () => {
+    expect(parseJUnit(`<testsuite note='a>b' other="x>y"/>`)).toEqual([]);
+    expect(() =>
+      parseJUnit(`<testsuite note='${"a".repeat(200_000)}<bad'/>`),
+    ).toThrow();
+    expect(() =>
+      parseJUnit(`<testsuite note='${"a".repeat(200_000)}'/>`),
+    ).not.toThrow();
+  });
   it("rejects unsupported, malformed and duplicate JUnit reports", () => {
     expect(() => parseJUnit("<!DOCTYPE testsuite><testsuite/>")).toThrow();
     expect(() =>

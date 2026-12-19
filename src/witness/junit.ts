@@ -116,14 +116,63 @@ class JUnit {
   }
 }
 
+type XmlToken = { token: string; name?: string; body?: string };
+
+function isTagNameChar(char: string) {
+  return /[\w:.-]/u.test(char);
+}
+
+function quotedEnd(source: string, start: number, quote: string) {
+  let index = start + 1;
+  while (
+    index < source.length &&
+    source[index] !== quote &&
+    source[index] !== "<"
+  )
+    index++;
+  return source[index] === quote ? index + 1 : -1;
+}
+
+function tagAt(source: string, start: number): XmlToken | undefined {
+  let index = start + 1;
+  if (source[index] === "/") index++;
+  const nameStart = index;
+  while (index < source.length && isTagNameChar(source[index]!)) index++;
+  if (index === nameStart) return undefined;
+  const name = source.slice(nameStart, index);
+  const bodyStart = index;
+  while (index < source.length && source[index] !== ">") {
+    const char = source[index]!;
+    if (char === "<") return undefined;
+    if (char === '"' || char === "'") {
+      index = quotedEnd(source, index, char);
+      if (index < 0) return undefined;
+    } else index++;
+  }
+  if (source[index] !== ">") return undefined;
+  return {
+    token: source.slice(start, index + 1),
+    name,
+    body: source.slice(bodyStart, index),
+  };
+}
+
+function nextToken(source: string, start: number): XmlToken | undefined {
+  if (source[start] === "<") return tagAt(source, start);
+  let end = start + 1;
+  while (end < source.length && source[end] !== "<") end++;
+  return { token: source.slice(start, end) };
+}
+
 export function parseJUnit(xml: string): TestCase[] {
   const source = xml.trim().replace(/^<\?xml [^?]*\?>/u, "");
-  const tags = /<\/?([\w:.-]+)((?:[^<>"']|"[^"<]*"|'[^'<]*')*)>|[^<]+/uy;
   const junit = new JUnit();
-  while (tags.lastIndex < source.length) {
-    const match = tags.exec(source);
-    if (!match) throw invalid();
-    const [token, name, body] = match;
+  let offset = 0;
+  while (offset < source.length) {
+    const parsed = nextToken(source, offset);
+    if (!parsed) throw invalid();
+    offset += parsed.token.length;
+    const { token, name, body } = parsed;
     if (!name) {
       if (junit.stack.length === 0 && token.trim()) throw invalid();
       continue;

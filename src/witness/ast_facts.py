@@ -50,16 +50,20 @@ def qualified(node):
     return ''
 
 
+def add_import_aliases(node, result):
+    if isinstance(node, ast.Import):
+        for item in node.names:
+            if item.asname:
+                result[item.asname].add(item.name)
+    elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+        for item in node.names:
+            result[item.asname or item.name].add(node.module + '.' + item.name)
+
+
 def aliases(tree):
     result = defaultdict(set)
     for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for item in node.names:
-                if item.asname:
-                    result[item.asname].add(item.name)
-        if isinstance(node, ast.ImportFrom) and node.module and not node.level:
-            for item in node.names:
-                result[item.asname or item.name].add(node.module + '.' + item.name)
+        add_import_aliases(node, result)
     return result
 
 
@@ -138,19 +142,34 @@ def assignment_targets(node):
     return node.targets if isinstance(node, ast.Assign) else [node.target]
 
 
-def marker_facts(tree, imports, result):
+def collect_ignore_nodes(node, full):
+    if not isinstance(node, ASSIGNMENTS):
+        return
+    for target in assignment_targets(node):
+        for part in ast.walk(target):
+            if isinstance(part, ast.Name) and part.id in COLLECT_IGNORE:
+                full[part] = node
+
+
+def marker_nodes(tree):
     full = {node.func: node for node in ast.walk(tree) if isinstance(node, ast.Call)}
     for node in ast.walk(tree):
-        if isinstance(node, ASSIGNMENTS):
-            for target in assignment_targets(node):
-                for part in ast.walk(target):
-                    if isinstance(part, ast.Name) and part.id in COLLECT_IGNORE:
-                        full[part] = node
-        if not isinstance(node, (ast.Name, ast.Attribute)):
-            continue
-        kinds = {marker(name) for name in candidate_names(node, imports)}
-        for kind in kinds - {None}:
-            result[kind].append(ast.dump(full.get(node, node)))
+        collect_ignore_nodes(node, full)
+    return full
+
+
+def add_marker_facts(node, imports, full, result):
+    if not isinstance(node, (ast.Name, ast.Attribute)):
+        return
+    kinds = {marker(name) for name in candidate_names(node, imports)}
+    for kind in kinds - {None}:
+        result[kind].append(ast.dump(full.get(node, node)))
+
+
+def marker_facts(tree, imports, result):
+    full = marker_nodes(tree)
+    for node in ast.walk(tree):
+        add_marker_facts(node, imports, full, result)
 
 
 def source_facts(tree, symbols, tokens, rule):
@@ -215,21 +234,33 @@ def binding(node, name):
     return name in (getattr(node, NAME, None), getattr(node, 'rest', None))
 
 
+def block_docstring(node, blocked):
+    if isinstance(node, (ast.Module, *SCOPES)) and ast.get_docstring(node, clean=False) is not None:
+        blocked.add(node.body[0].value)
+
+
+def block_special_expressions(node, blocked):
+    if isinstance(node, (ast.JoinedStr, ast.pattern)):
+        blocked.add(node)
+    for field in ('annotation', 'returns'):
+        part = getattr(node, field, None)
+        if part is not None:
+            blocked.add(part)
+
+
+def assigns_all(node):
+    return isinstance(node, ASSIGNMENTS) and any(
+        isinstance(item, ast.Name) and item.id == ALL
+        for target in assignment_targets(node) for item in ast.walk(target))
+
+
 def blocked_nodes(tree):
     blocked = set()
     for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, *SCOPES)) and ast.get_docstring(node, clean=False) is not None:
-            blocked.add(node.body[0].value)
-        if isinstance(node, (ast.JoinedStr, ast.pattern)):
-            blocked.add(node)
-        for field in ('annotation', 'returns'):
-            part = getattr(node, field, None)
-            if part is not None:
-                blocked.add(part)
-        if isinstance(node, ASSIGNMENTS):
-            if any(isinstance(item, ast.Name) and item.id == ALL
-                   for target in assignment_targets(node) for item in ast.walk(target)):
-                blocked.add(node.value)
+        block_docstring(node, blocked)
+        block_special_expressions(node, blocked)
+        if assigns_all(node):
+            blocked.add(node.value)
     return blocked
 
 
