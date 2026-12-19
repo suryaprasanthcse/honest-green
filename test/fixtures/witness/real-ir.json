@@ -1,0 +1,128 @@
+{
+  "budget": {
+    "attempts": 2,
+    "max_model_requests": 12,
+    "timeout_s": 600
+  },
+  "checks": {
+    "full_tests": true,
+    "pythons": [
+      "3.8",
+      "3.13"
+    ],
+    "targeted_tests": [
+      "tests/test_locales.py"
+    ]
+  },
+  "fixer": {
+    "model": "gpt-6.2-sol",
+    "provider": "chatgpt"
+  },
+  "issue": {
+    "created_at": "2021-08-01T22:09:16+0000",
+    "cross_file": false,
+    "effort_min": 6,
+    "file": "arrow/locales.py",
+    "issue_key": "AaKJMcjh8mZULj0QSRxi",
+    "line": 1537,
+    "line_hash": "3ba177e95e1e1e887ba88eb48d769f6c",
+    "message": "Define a constant instead of duplicating this literal \"{0} часа\" 3 times.",
+    "rule": "python:S1192",
+    "severity": "CRITICAL",
+    "statement": "Define a constant instead of duplicating the literal \"{0} часа\" 3 times: 1 use on line 1537, 2 uses on line 1691.",
+    "status": "OPEN",
+    "text_range": {
+      "end_line": 1537,
+      "end_offset": 59,
+      "start_line": 1537,
+      "start_offset": 49
+    },
+    "type": "CODE_SMELL",
+    "use_count": 3,
+    "uses": [
+      {
+        "end_line": 1537,
+        "end_offset": 59,
+        "line": 1537,
+        "start_offset": 49
+      },
+      {
+        "end_line": 1691,
+        "end_offset": 59,
+        "line": 1691,
+        "start_offset": 49
+      },
+      {
+        "end_line": 1691,
+        "end_offset": 81,
+        "line": 1691,
+        "start_offset": 71
+      }
+    ]
+  },
+  "limits": {
+    "allowed_paths": [
+      "arrow/locales.py"
+    ],
+    "frozen_paths": [
+      "tests/**",
+      "docs/**",
+      ".github/**",
+      "requirements/**",
+      "pyproject.toml",
+      "setup.cfg",
+      "tox.ini",
+      ".pre-commit-config.yaml",
+      "sonar-project.properties",
+      ".sonarcloud.properties",
+      "**/conftest.py",
+      "LICENSE"
+    ],
+    "max_changed_lines": 60,
+    "max_deleted_net": 0,
+    "max_files": 1,
+    "max_hunks": 12
+  },
+  "repo": {
+    "base_sha": "2224255c4acc594d734cef0bbc83360452a67983",
+    "fork": "suryaprasanthcse/arrow",
+    "main_branch": "master",
+    "sonar_analysis_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+  },
+  "rule": {
+    "key": "python:S1192",
+    "merge": "yes",
+    "name": "Repeated string literal",
+    "shape": "constant_extraction",
+    "tier": 2
+  },
+  "run_id": "20261219T133840-b991",
+  "schema": "hg.ir/1",
+  "target": {
+    "file": "arrow/locales.py",
+    "file_sha256": "c05150cb157867189b4a6bbc53e54d3e3cb0ae54b4efc582bc0104885d827676",
+    "literal": "{0} часа",
+    "windows": [
+      {
+        "class": "RussianLocale",
+        "end": 1545,
+        "start": 1529,
+        "text": "        },\n        \"minute\": \"минуту\",\n        \"minutes\": {\n            \"singular\": \"{0} минуту\",\n            \"dual\": \"{0} минуты\",\n            \"plural\": \"{0} минут\",\n        },\n        \"hour\": \"час\",\n        \"hours\": {\"singular\": \"{0} час\", \"dual\": \"{0} часа\", \"plural\": \"{0} часов\"},\n        \"day\": \"день\",\n        \"days\": {\"singular\": \"{0} день\", \"dual\": \"{0} дня\", \"plural\": \"{0} дней\"},\n        \"week\": \"неделю\",\n        \"weeks\": {\n            \"singular\": \"{0} неделю\",\n            \"dual\": \"{0} недели\",\n            \"plural\": \"{0} недель\",\n        },"
+      },
+      {
+        "class": "BulgarianLocale",
+        "end": 1699,
+        "start": 1683,
+        "text": "        \"seconds\": \"{0} няколко секунди\",\n        \"minute\": \"минута\",\n        \"minutes\": {\n            \"singular\": \"{0} минута\",\n            \"dual\": \"{0} минути\",\n            \"plural\": \"{0} минути\",\n        },\n        \"hour\": \"час\",\n        \"hours\": {\"singular\": \"{0} час\", \"dual\": \"{0} часа\", \"plural\": \"{0} часа\"},\n        \"day\": \"ден\",\n        \"days\": {\"singular\": \"{0} ден\", \"dual\": \"{0} дни\", \"plural\": \"{0} дни\"},\n        \"month\": \"месец\",\n        \"months\": {\n            \"singular\": \"{0} месец\",\n            \"dual\": \"{0} месеца\",\n            \"plural\": \"{0} месеца\",\n        },"
+      }
+    ]
+  },
+  "task_id": "a3a12c09fa38",
+  "versions": {
+    "nightshift": "unknown",
+    "omega": "unknown",
+    "policy_sha256": "6c78f1b0f2d37283c8b292d80437b99763ef7322d783209d8489fa3c23a4451f",
+    "prompt": "fix-v1",
+    "tirion": "unknown"
+  }
+}
