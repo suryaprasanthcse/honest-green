@@ -66,7 +66,7 @@ describe("doctor", () => {
     directories.push(cwd);
     writeFileSync(
       join(cwd, ".env"),
-      "SONAR_TOKEN=fictional-doctor-token-value\\n",
+      "SONAR_TOKEN=fictional-doctor-token-value\n",
     );
     const previous = process.env.SONAR_TOKEN;
     delete process.env.SONAR_TOKEN;
@@ -91,7 +91,7 @@ describe("doctor", () => {
       );
       expect(status).toBe(0);
       expect(lines).toContain("SONAR_TOKEN: set");
-      expect(lines.join("\\n")).not.toContain("fictional-doctor-token-value");
+      expect(lines.join("\n")).not.toContain("fictional-doctor-token-value");
     } finally {
       if (previous === undefined) delete process.env.SONAR_TOKEN;
       else process.env.SONAR_TOKEN = previous;
@@ -128,7 +128,7 @@ describe("doctor", () => {
       expect(status).toBe(0);
       expect(lines).not.toContain("warning: one or more keys are missing");
       for (const key of keys) expect(lines).toContain(`${key}: set`);
-      expect(lines.join("\\n")).not.toContain("fictional-");
+      expect(lines.join("\n")).not.toContain("fictional-");
     } finally {
       for (const [key, value] of previous) {
         if (value === undefined) delete process.env[key];

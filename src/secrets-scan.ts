@@ -28,7 +28,7 @@ interface AuthValues {
 const MIN_VALUE_LENGTH = 8;
 const MIN_AUTH_STRING_LENGTH = 16;
 const PROCESS_ENV: NodeJS.ProcessEnv = {
-  PATH: process.env.PATH,
+  PATH: "/usr/bin:/bin",
   HOME: process.env.HOME,
 };
 

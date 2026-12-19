@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import {
   mkdtempSync,
   mkdirSync,
@@ -7,7 +8,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { printSecretsScan, scanSecrets } from "../src/secrets-scan.js";
 import { execGit, spawnGit } from "./git.js";
 
@@ -208,6 +209,40 @@ describe("secrets-scan", () => {
     writeFileSync(join(cwd, "evidence", secret, "log"), "clean");
 
     expect(scanSecrets({ cwd, homes: [] }).matches).toBe(2);
+  });
+
+  it("ignores a fake git at the front of PATH and scans repository history", async () => {
+    const cwd = makeRepo();
+    const secret = "fictional-path-hijack-secret";
+    writeEnv(cwd, secret);
+    writeFileSync(join(cwd, "historical.txt"), secret);
+    commit(cwd, ["-m", "history fixture"]);
+    rmSync(join(cwd, "historical.txt"));
+    commit(cwd, ["-am", "remove fixture"]);
+
+    const fakeBin = mkdtempSync(join(tmpdir(), "hg-fake-git-"));
+    directories.push(fakeBin);
+    writeFileSync(
+      join(fakeBin, "git"),
+      '#!/bin/sh\nif [ "$1" = --version ]; then echo fake-git; fi\nexit 0\n',
+      { mode: 0o755 },
+    );
+    const previousPath = process.env.PATH;
+    process.env.PATH = `${fakeBin}${previousPath ? `:${previousPath}` : ""}`;
+    try {
+      const probe = spawnSync("git", ["--version"], { cwd, encoding: "utf8" });
+      expect(probe.status).toBe(0);
+      expect(probe.stdout).toBe("fake-git\n");
+
+      vi.resetModules();
+      const scanner = await import("../src/secrets-scan.js");
+      const result = scanner.scanSecrets({ cwd, homes: [] });
+      expect(result.matches).toBe(1);
+      expect(result.failed).toBe(0);
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH;
+      else process.env.PATH = previousPath;
+    }
   });
 
   it("detects a secret appearing only in a commit message", () => {
