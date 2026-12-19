@@ -103,7 +103,9 @@ export function parseBenchArgs(args: string[]): BenchOptions {
 async function pythonVersion(program: string): Promise<string> {
   const { stdout, stderr } = await execFileAsync(program, ["--version"]);
   const version = (stdout || stderr).trim();
-  if (!/^Python \d+\.\d+\.\d+[a-z0-9]*$/u.test(version))
+  if (
+    !/^Python \d{1,2}\.\d{1,2}\.\d{1,2}(?:[a-z]{1,8}\d{1,4})?$/u.test(version)
+  )
     throw new Error("Expected a Python version string");
   return version;
 }
