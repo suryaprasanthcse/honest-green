@@ -19,6 +19,7 @@ import {
   mainSnapshot,
 } from "../src/tools/sonar-check.js";
 import { confirmMerge } from "../src/tools/confirm.js";
+import { hasCoAuthoredBy } from "../src/tools/merge.js";
 
 const fork = "suryaprasanthcse/arrow";
 const project = "suryaprasanthcse_arrow";
@@ -37,6 +38,10 @@ function clock(start = at) {
 }
 
 describe("WP6 service boundaries", () => {
+  it("detects co-authored trailers linearly, including hostile messages", () => {
+    expect(hasCoAuthoredBy("  co-authored-by : x")).toBe(true);
+    expect(hasCoAuthoredBy("x".repeat(200_000))).toBe(false);
+  });
   it("resolves gh from temporary PATH cases (found, skipped, realpathed, absent)", async () => {
     const paths = process.env.PATH;
     const root = await mkdtemp(join(tmpdir(), "hg-gh-path-"));

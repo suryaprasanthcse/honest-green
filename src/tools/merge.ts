@@ -63,6 +63,12 @@ export const gateSchema = record({
   policy_sha256: isDigest,
 });
 const intentName = "12-merge.intent.json";
+
+export function hasCoAuthoredBy(message: string) {
+  return message
+    .split("\n")
+    .some((line) => /^co-authored-by\s*:/i.test(line.trim()));
+}
 const intentSchema = record({
   idem: isDigest,
   pr_number: positive,
@@ -151,7 +157,7 @@ async function validateCommit(
     commit.message.trimEnd() !== expected ||
     commit.parents.length !== 1 ||
     commit.parents[0] !== intent.base_sha ||
-    /^\s*Co-Authored-By\s*:/imu.test(commit.message)
+    hasCoAuthoredBy(commit.message)
   ) {
     await files.store.append({
       event: "error",

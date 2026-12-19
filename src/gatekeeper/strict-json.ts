@@ -12,7 +12,8 @@ export function strictJson(raw: string): unknown {
   const stack: Array<Set<string> | null> = [];
   let start = 0;
   let end = 0;
-  for (let i = 0; i < raw.length; i += 1) {
+  let i = 0;
+  while (i < raw.length) {
     switch (raw[i]) {
       case '"':
         start = i;
@@ -37,6 +38,7 @@ export function strictJson(raw: string): unknown {
         break;
       }
     }
+    i += 1;
   }
   return value;
 }
