@@ -13,7 +13,8 @@
     "build": "tsc -p tsconfig.json && node scripts/make-bin.js",
     "lint": "eslint .",
     "format:check": "prettier --check \"**/*.{ts,js,json,md,yml,yaml}\" --ignore-path .prettierignore",
-    "test": "vitest run --coverage"
+    "test": "vitest run --coverage",
+    "test:kill": "node scripts/test-kill.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",

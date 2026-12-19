@@ -1,9 +1,14 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { dispatch, isCliEntry, main, runCliEntry } from "../src/cli.js";
+import {
+  evidenceFixture,
+  runId,
+  saveFixture,
+} from "./fixtures/wp2-evidence.js";
 
 const directories: string[] = [];
 afterEach(() => {
@@ -18,7 +23,6 @@ describe("CLI dispatch", () => {
       "intake",
       "run",
       "resume",
-      "verify-run",
       "bench",
       "gate-fuzz",
       "plug-test",
@@ -95,6 +99,67 @@ describe("CLI dispatch", () => {
       },
       ["intake"],
     );
+  });
+  it("verifies runs offline and rejects invalid arguments", async () => {
+    const cwd = mkdtempSync(join(tmpdir(), "wp2-cli-"));
+    directories.push(cwd);
+    const runDir = join(cwd, "runs", runId);
+    mkdirSync(runDir, { recursive: true });
+    const evidence = saveFixture(runDir, evidenceFixture());
+    const output: string[] = [];
+    const dispatchVerify = (...flags: string[]) =>
+      dispatch(["verify-run", ...flags], (line) => output.push(line), {
+        verifyOptions: { cwd },
+      });
+    expect(
+      await dispatchVerify(
+        runId,
+        "--offline",
+        "--min-hours",
+        "6",
+        "--max-gap-min",
+        "9.5",
+      ),
+    ).toBe(0);
+    expect(output).toHaveLength(9);
+    expect(output.at(-2)).toContain("V8 SKIPPED");
+    expect(output.at(-1)).toContain("V9 SKIPPED");
+    const online: string[] = [];
+    expect(
+      await dispatch(["verify-run", runId], (line) => online.push(line), {
+        verifyOptions: { cwd, evidence },
+      }),
+    ).toBe(0);
+    expect(online.at(-1)).toContain("V9 PASS");
+    const failed: string[] = [];
+    expect(
+      await dispatch(
+        ["verify-run", runId, "--offline"],
+        (line) => failed.push(line),
+        {
+          verifyOptions: {
+            cwd,
+            verify: async () => {
+              throw new Error("private detail");
+            },
+          },
+        },
+      ),
+    ).toBe(1);
+    expect(failed.at(0)).toBe("V1 FAIL — could not read run evidence");
+    expect(failed.at(-1)).toBe("V9 SKIPPED — offline");
+    expect(await dispatchVerify(runId, "--offline", "--min-hours", "7")).toBe(
+      1,
+    );
+    for (const args of [
+      [],
+      ["../bad"],
+      [runId, "--min-hours", "x"],
+      [runId, "--offline", "--offline"],
+      [runId, "--bogus", "1"],
+    ]) {
+      expect(await dispatchVerify(...args)).toBe(2);
+    }
   });
   it("reports unknown commands and allows main args to be injected", () => {
     const lines: string[] = [];

@@ -7,6 +7,10 @@ import {
 } from "./secrets-scan.js";
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import {
+  verifyCommand,
+  type VerifyCommandDependencies,
+} from "./store/verify-command.js";
 
 export type CommandRunner = (args: string[]) => number;
 export interface DispatchDependencies {
@@ -14,12 +18,12 @@ export interface DispatchDependencies {
   secretsScanCommand?: (output: (line: string) => void) => number;
   doctorOptions?: DoctorOptions;
   scanOptions?: ScanOptions;
+  verifyOptions?: VerifyCommandDependencies;
 }
 const placeholders = new Set([
   "intake",
   "run",
   "resume",
-  "verify-run",
   "bench",
   "gate-fuzz",
   "plug-test",
@@ -29,8 +33,10 @@ export function dispatch(
   args: string[],
   output: (line: string) => void = console.log,
   dependencies: DispatchDependencies = {},
-): number {
-  const [command] = args;
+): number | Promise<number> {
+  const [command, ...rest] = args;
+  if (command === "verify-run")
+    return verifyCommand(rest, output, dependencies.verifyOptions);
   if (command === "doctor") {
     return (
       dependencies.doctorCommand?.(output) ??
@@ -52,7 +58,7 @@ export function dispatch(
   );
   return 2;
 }
-export function main(args = process.argv.slice(2)): number {
+export function main(args = process.argv.slice(2)): number | Promise<number> {
   return dispatch(args);
 }
 export function isCliEntry(
@@ -72,7 +78,10 @@ export function runCliEntry(
   setExitCode: (code: number) => void,
   args: string[] = process.argv.slice(2),
 ): void {
-  if (isCliEntry(argvPath, modulePath)) setExitCode(main(args));
+  if (!isCliEntry(argvPath, modulePath)) return;
+  const result = main(args);
+  if (typeof result === "number") setExitCode(result);
+  else void result.then(setExitCode);
 }
 runCliEntry(process.argv[1], fileURLToPath(import.meta.url), (code) => {
   process.exitCode = code;
