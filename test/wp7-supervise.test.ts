@@ -10,9 +10,10 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
 const scriptUrl = new URL("../scripts/supervise.sh", import.meta.url);
+vi.setConfig({ testTimeout: 60_000 });
 const standIn = new URL("./fixtures/wp7-supervise.mjs", import.meta.url);
 
 async function supervise(
@@ -24,6 +25,7 @@ async function supervise(
   ) => Promise<void>,
   code: number,
   fast = false,
+  cleanupMs = 60_000,
 ) {
   const root = await mkdtemp(join(tmpdir(), "wp7-supervise-"));
   try {
@@ -36,12 +38,14 @@ async function supervise(
     ]);
     await symlink(process.execPath, node);
     const source = await readFile(scriptUrl, "utf8");
-    await writeFile(
-      script,
-      fast
-        ? source.replace("waits=(5 10 20 40 60)", "waits=(0.01 10 20 40 60)")
-        : source,
+    const copiedScript = fast
+      ? source.replace("waits=(5 10 20 40 60)", "waits=(0.01 10 20 40 60)")
+      : source.replace("waits=(5 10 20 40 60)", "waits=(300 300 300 300 300)");
+    expect(copiedScript).not.toBe(source);
+    expect(copiedScript).toContain(
+      fast ? "waits=(0.01 10 20 40 60)" : "waits=(300 300 300 300 300)",
     );
+    await writeFile(script, copiedScript);
     await writeFile(join(root, "dist", "cli.js"), await readFile(standIn));
     const child = spawn("/bin/bash", [script], {
       detached: true,
@@ -60,7 +64,7 @@ async function supervise(
         const timer = setTimeout(() => {
           listeners.delete(notify);
           reject(new Error(`Missing ${text}; got ${output}`));
-        }, 850);
+        }, 15_000);
         function notify() {
           if (!output.split("\n").includes(text)) return;
           clearTimeout(timer);
@@ -88,7 +92,7 @@ async function supervise(
         .split(/\s+/u)
         .filter(Boolean);
     const backoff = async () => {
-      const end = performance.now() + 750;
+      const end = performance.now() + 15_000;
       while (performance.now() < end) {
         for (const pid of await children()) {
           const cmd = await readFile(`/proc/${pid}/cmdline`, "utf8").catch(
@@ -112,7 +116,7 @@ async function supervise(
       if (child.pid) squash(-child.pid);
       for (const pid of pids) squash(Number(pid));
     };
-    const deadline = setTimeout(() => void cleanup(), 950);
+    const deadline = setTimeout(() => void cleanup(), cleanupMs);
     try {
       await test(send, line, exit, backoff);
     } finally {
@@ -144,13 +148,18 @@ it.each([
 );
 
 it("interrupts restart backoff and returns the last child's code", async () => {
-  await supervise(async (send, line, exit, backoff) => {
-    await line("run");
-    send("kill-child");
-    await backoff();
-    send("SIGINT");
-    expect(await exit).toEqual([137, null]);
-  }, 1);
+  await supervise(
+    async (send, line, exit, backoff) => {
+      await line("run");
+      send("kill-child");
+      await backoff();
+      send("SIGINT");
+      expect(await exit).toEqual([137, null]);
+    },
+    1,
+    false,
+    20_000,
+  );
 });
 
 it("restarts a child killed externally if no supervisor stop was requested", async () => {

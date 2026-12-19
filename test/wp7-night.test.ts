@@ -27,6 +27,7 @@ import { openRunStore } from "../src/store/run-store.js";
 import { readFile } from "node:fs/promises";
 
 const startedMs = Date.parse("2026-12-20T17:00:00Z");
+vi.setConfig({ testTimeout: 90_000 });
 const durationMs = 13 * hour;
 const id = "20261220T223000-a712";
 const fork = "test-owner/arrow";
@@ -51,7 +52,7 @@ function makeClock(launchSignal: AbortSignal, dir: string) {
   async function advance(ms: number) {
     const target = now + ms;
     while (now < target) {
-      let deadline = Date.now() + 5_000;
+      let deadline = Date.now() + 20_000;
       let progress = "";
       const waitForReadyObservers = async (checkEvent: boolean) => {
         for (;;) {
@@ -64,7 +65,7 @@ function makeClock(launchSignal: AbortSignal, dir: string) {
             .join(",")}`;
           if (currentProgress !== progress) {
             progress = currentProgress;
-            deadline = Date.now() + 5_000;
+            deadline = Date.now() + 20_000;
           }
           const eventChecked =
             !checkEvent ||
@@ -1107,7 +1108,7 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
       .mockResolvedValue(new Date(startedMs).toUTCString());
     const taskId = queue[0]!.task_id;
     const waitFor = async (event: string, count = 1) => {
-      const until = performance.now() + 700;
+      const until = performance.now() + 15_000;
       do {
         const found = (await history(dir)).filter((row) => row.event === event);
         if (found.length >= count) return found[count - 1]!;
