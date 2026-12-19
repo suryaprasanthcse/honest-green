@@ -1,0 +1,30 @@
+gate G2
+commit 0ec88dcf8eb02be5395d555d0e975f7c9e409799
+time 2026-12-19 10:12:25 IST
+run by the verifier in a fresh clone
+
+$ npx nightshift secrets-scan
+env=0 auth=10 values=10 skipped=0 scanned=57 matches=0 failed=0
+exit 0
+
+$ git check-ignore .env
+.env
+exit 0
+
+$ grep -c '"node_modules/@omega/' package-lock.json
+0
+exit 1
+
+$ git log --all --format=%B | grep -ic '^co-authored-by:'
+0
+exit 1
+
+$ git -C ~/.tirion rev-parse --is-inside-work-tree
+fatal: not a git repository (or any of the parent directories): .git
+exit 128
+
+$ git -C ~/hg-work/tirion-home rev-parse --is-inside-work-tree
+fatal: not a git repository (or any of the parent directories): .git
+exit 128
+
+gitleaks: not run, not installed

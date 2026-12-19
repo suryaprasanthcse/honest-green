@@ -1,0 +1,35 @@
+gate G1
+commit 0ec88dcf8eb02be5395d555d0e975f7c9e409799
+time 2026-12-19 10:12:18 IST
+run by the verifier in a fresh clone
+
+$ gh repo view suryaprasanthcse/honest-green --json visibility,licenseInfo
+{"licenseInfo":{"key":"mit","name":"MIT License","nickname":""},"visibility":"PUBLIC"}
+exit 0
+
+$ gh run list --repo suryaprasanthcse/honest-green --commit 0ec88dcf8eb02be5395d555d0e975f7c9e409799 --json url,conclusion,workflowName
+[{"conclusion":"success","url":"https://github.com/suryaprasanthcse/honest-green/actions/runs/50444594265","workflowName":"CI"}]
+exit 0
+
+$ jq -r .projectStatus.status ~/honest-green/evidence/G1/quality-gate.json | sed 's#.*#&#'
+OK
+exit 0
+
+$ curl -s 'https://sonarcloud.io/api/project_analyses/search?project=suryaprasanthcse_honest-green' | jq -r '.analyses[]|"\(.date) \(.revision)"'
+2026-12-19T04:41:22+0000 0ec88dcf8eb02be5395d555d0e975f7c9e409799
+2026-12-19T04:38:58+0000 b5e910ce6e3c330650edfb62bcfe4d6ff2ed43a1
+2026-12-19T04:34:34+0000 79be803faadd6821fe31a13406309fe837dee40e
+2026-12-19T02:50:32+0000 694c02a584e0f109349789f311921333e770cec7
+exit 0
+
+$ curl -s 'https://sonarcloud.io/api/measures/component?component=suryaprasanthcse_honest-green&metricKeys=ncloc,coverage,violations,duplicated_lines_density' | jq -r '.component.measures[]|"\(.metric) \(.value)"'
+coverage 91.5
+duplicated_lines_density 0.0
+violations 0
+ncloc 420
+exit 0
+
+$ ls README.md LICENSE
+LICENSE
+README.md
+exit 0
