@@ -22,12 +22,26 @@ export interface VerifyOptions {
   offline?: boolean;
   evidence?: VerificationEvidence;
   warning?: (message: string) => void;
+  unreachableAsSkipped?: boolean;
 }
 export type CheckId = `V${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`;
 export interface CheckResult {
   id: CheckId;
   status: "PASS" | "FAIL" | "SKIPPED";
   detail: string;
+}
+
+function serviceUnavailable(error: unknown) {
+  if (error instanceof TypeError) return true;
+  if (
+    error instanceof Error &&
+    ["AbortError", "TimeoutError"].includes(error.name)
+  )
+    return true;
+  return (
+    error instanceof Error &&
+    /Evidence service returned HTTP (?:408|429|5\d\d)/u.test(error.message)
+  );
 }
 
 function check(id: CheckId, ok: boolean, detail: string): CheckResult {
@@ -45,12 +59,14 @@ async function remoteCheck(
     return check(id, false, "no remote evidence adapter configured");
   try {
     return check(id, await verify(options.evidence), detail);
-  } catch {
-    return check(
-      id,
-      false,
-      `${detail}: evidence unavailable, incomplete, or inconsistent`,
-    );
+  } catch (error) {
+    return options.unreachableAsSkipped && serviceUnavailable(error)
+      ? { id, status: "SKIPPED", detail: "service unreachable" }
+      : check(
+          id,
+          false,
+          `${detail}: evidence unavailable, incomplete, or inconsistent`,
+        );
   }
 }
 

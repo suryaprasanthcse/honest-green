@@ -1,0 +1,775 @@
+{
+  "files": {
+    "night-plan.json": {
+      "mode": "watch",
+      "durationMs": 3600000,
+      "fiveHour": 5000,
+      "weekly": 4000,
+      "config": {
+        "fork": "suryaprasanthcse/arrow"
+      }
+    },
+    "03-queue.json": [
+      {
+        "effort_min": 6,
+        "file": "arrow/formatter.py",
+        "issue_key": "AaKJMcmC8mZULj0QSRyg",
+        "line": 15,
+        "rule": "python:S1192",
+        "task_id": "855cbea7e345"
+      },
+      {
+        "effort_min": 2,
+        "file": "arrow/arrow.py",
+        "issue_key": "AaKJMcmM8mZULj0QSRyr",
+        "line": 784,
+        "rule": "python:S117",
+        "task_id": "1b0dcc148bc3"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/formatter.py",
+        "issue_key": "AaKJMcmC8mZULj0QSRyf",
+        "line": 10,
+        "rule": "python:S1192",
+        "task_id": "71ae25d4ef0f"
+      },
+      {
+        "effort_min": 2,
+        "file": "arrow/arrow.py",
+        "issue_key": "AaKJMcmM8mZULj0QSRys",
+        "line": 784,
+        "rule": "python:S117",
+        "task_id": "855cd57b429c"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxm",
+        "line": 3243,
+        "rule": "python:S1192",
+        "task_id": "3f6664349431"
+      },
+      {
+        "effort_min": 2,
+        "file": "arrow/arrow.py",
+        "issue_key": "AaKJMcmM8mZULj0QSRyt",
+        "line": 779,
+        "rule": "python:S117",
+        "task_id": "d30febed4e4e"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxX",
+        "line": 3199,
+        "rule": "python:S1192",
+        "task_id": "9b09e2daa119"
+      },
+      {
+        "effort_min": 5,
+        "file": "arrow/arrow.py",
+        "issue_key": "AaKJMcmM8mZULj0QSRyy",
+        "line": 1447,
+        "rule": "python:S7492",
+        "task_id": "984c61982c43"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxM",
+        "line": 3191,
+        "rule": "python:S1192",
+        "task_id": "4fbf0e5b5e22"
+      },
+      {
+        "effort_min": 5,
+        "file": "arrow/constants.py",
+        "issue_key": "AaKJMcl-8mZULj0QSRya",
+        "line": 165,
+        "rule": "python:S125",
+        "task_id": "18dfbb2befc5"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxr",
+        "line": 3188,
+        "rule": "python:S1192",
+        "task_id": "b4afca63feb3"
+      },
+      {
+        "effort_min": 5,
+        "file": "arrow/parser.py",
+        "issue_key": "AaKJMcmp8mZULj0QSRy9",
+        "line": 312,
+        "rule": "python:S1481",
+        "task_id": "dd9d89dae0e0"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxf",
+        "line": 3187,
+        "rule": "python:S1192",
+        "task_id": "a4be0092fe30"
+      },
+      {
+        "effort_min": 5,
+        "file": "arrow/parser.py",
+        "issue_key": "AaKJMcmp8mZULj0QSRy6",
+        "line": 175,
+        "rule": "python:S6397",
+        "task_id": "ff9cf97511db"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxu",
+        "line": 3186,
+        "rule": "python:S1192",
+        "task_id": "fece61bcc01b"
+      },
+      {
+        "effort_min": 5,
+        "file": "arrow/parser.py",
+        "issue_key": "AaKJMcmp8mZULj0QSRy7",
+        "line": 175,
+        "rule": "python:S6397",
+        "task_id": "97bff5bcec64"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxk",
+        "line": 3185,
+        "rule": "python:S1192",
+        "task_id": "fd2b56a59a78"
+      },
+      {
+        "effort_min": 10,
+        "file": "arrow/arrow.py",
+        "issue_key": "AaKJMcmM8mZULj0QSRyq",
+        "line": 721,
+        "rule": "python:S1871",
+        "task_id": "004a6fe298d1"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxT",
+        "line": 3183,
+        "rule": "python:S1192",
+        "task_id": "7558e7b1e6a6"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxd",
+        "line": 2948,
+        "rule": "python:S1192",
+        "task_id": "3de64ba8f7b8"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxq",
+        "line": 1967,
+        "rule": "python:S1192",
+        "task_id": "5891d5f90eb8"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxv",
+        "line": 1962,
+        "rule": "python:S1192",
+        "task_id": "4fd67f9d37db"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxQ",
+        "line": 1543,
+        "rule": "python:S1192",
+        "task_id": "f09b634c6957"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxi",
+        "line": 1537,
+        "rule": "python:S1192",
+        "task_id": "a3a12c09fa38"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxa",
+        "line": 1524,
+        "rule": "python:S1192",
+        "task_id": "02e7bfeb8a0a"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxJ",
+        "line": 1455,
+        "rule": "python:S1192",
+        "task_id": "9575f0d71354"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxj",
+        "line": 1439,
+        "rule": "python:S1192",
+        "task_id": "307fc02152f6"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxH",
+        "line": 807,
+        "rule": "python:S1192",
+        "task_id": "060051557fea"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxR",
+        "line": 802,
+        "rule": "python:S1192",
+        "task_id": "847a8c93a113"
+      },
+      {
+        "effort_min": 6,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxV",
+        "line": 491,
+        "rule": "python:S1192",
+        "task_id": "94802a8a0d27"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxt",
+        "line": 4906,
+        "rule": "python:S1192",
+        "task_id": "bd8d83941441"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxl",
+        "line": 3158,
+        "rule": "python:S1192",
+        "task_id": "bd6ced396d26"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxG",
+        "line": 2716,
+        "rule": "python:S1192",
+        "task_id": "0426fa49ddaa"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxZ",
+        "line": 2713,
+        "rule": "python:S1192",
+        "task_id": "56d7312c6e88"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxb",
+        "line": 2711,
+        "rule": "python:S1192",
+        "task_id": "253c7bc2d4bf"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxx",
+        "line": 2708,
+        "rule": "python:S1192",
+        "task_id": "ca2c07d681b2"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxK",
+        "line": 1950,
+        "rule": "python:S1192",
+        "task_id": "712ae192b1a6"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxO",
+        "line": 1945,
+        "rule": "python:S1192",
+        "task_id": "0ab381e3c698"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxw",
+        "line": 1687,
+        "rule": "python:S1192",
+        "task_id": "c7d8c6378a91"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxP",
+        "line": 1617,
+        "rule": "python:S1192",
+        "task_id": "db35bb82c55b"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxU",
+        "line": 1444,
+        "rule": "python:S1192",
+        "task_id": "02028e8db552"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxo",
+        "line": 1430,
+        "rule": "python:S1192",
+        "task_id": "d35a6f380620"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxL",
+        "line": 814,
+        "rule": "python:S1192",
+        "task_id": "b9b9e7ae438b"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxc",
+        "line": 796,
+        "rule": "python:S1192",
+        "task_id": "3d1c427a3c61"
+      },
+      {
+        "effort_min": 8,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxe",
+        "line": 304,
+        "rule": "python:S1192",
+        "task_id": "f8a4e78a5f62"
+      },
+      {
+        "effort_min": 10,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxg",
+        "line": 1940,
+        "rule": "python:S1192",
+        "task_id": "d2a38efe2ac6"
+      },
+      {
+        "effort_min": 10,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxI",
+        "line": 1703,
+        "rule": "python:S1192",
+        "task_id": "b63e2115d797"
+      },
+      {
+        "effort_min": 10,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxh",
+        "line": 1438,
+        "rule": "python:S1192",
+        "task_id": "9da812ecc8da"
+      },
+      {
+        "effort_min": 10,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxS",
+        "line": 416,
+        "rule": "python:S1192",
+        "task_id": "16e221e47165"
+      },
+      {
+        "effort_min": 12,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxs",
+        "line": 3154,
+        "rule": "python:S1192",
+        "task_id": "85bde6962125"
+      },
+      {
+        "effort_min": 12,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxn",
+        "line": 2715,
+        "rule": "python:S1192",
+        "task_id": "d94ce9df4266"
+      },
+      {
+        "effort_min": 12,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxp",
+        "line": 2710,
+        "rule": "python:S1192",
+        "task_id": "3f14726a1349"
+      },
+      {
+        "effort_min": 12,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxN",
+        "line": 2706,
+        "rule": "python:S1192",
+        "task_id": "5d2f783effdb"
+      },
+      {
+        "effort_min": 12,
+        "file": "arrow/locales.py",
+        "issue_key": "AaKJMcjh8mZULj0QSRxY",
+        "line": 2705,
+        "rule": "python:S1192",
+        "task_id": "389aee24a65a"
+      }
+    ],
+    "quota.json": {
+      "windows": {
+        "5h": {
+          "at_ms": 1797691424647,
+          "reset_ms": null,
+          "source": "estimated",
+          "used_basis_points": 5200
+        },
+        "week": {
+          "at_ms": 1797691424647,
+          "reset_ms": null,
+          "source": "estimated",
+          "used_basis_points": 6100
+        }
+      }
+    },
+    "tasks/1b0dcc148bc3/04-ir.json": {
+      "finished_at": "2026-12-19T14:43:28.931Z",
+      "output": {
+        "issue": {
+          "created_at": "2019-02-09T16:15:48+0000",
+          "cross_file": false,
+          "effort_min": 2,
+          "file": "arrow/arrow.py",
+          "issue_key": "AaKJMcmM8mZULj0QSRyr",
+          "line": 784,
+          "line_hash": "79af7944b9deb903b29d947eec04fedc",
+          "message": "Rename this local variable \"intvlEnd\" to match the regular expression ^[_a-z][a-z0-9_]*$.",
+          "rule": "python:S117",
+          "severity": "MINOR",
+          "statement": "Rename this local variable \"intvlEnd\" to match the regular expression ^[_a-z][a-z0-9_]*$. on line 784",
+          "status": "OPEN",
+          "text_range": {
+            "end_line": 784,
+            "end_offset": 36,
+            "start_line": 784,
+            "start_offset": 28
+          },
+          "type": "CODE_SMELL",
+          "use_count": 1,
+          "uses": [
+            {
+              "end_line": 784,
+              "end_offset": 36,
+              "line": 784,
+              "start_offset": 28
+            }
+          ]
+        },
+        "rule": {
+          "key": "python:S117",
+          "merge": "no",
+          "name": "Local variable naming",
+          "shape": null,
+          "tier": 1
+        },
+        "fixer": {
+          "provider": "chatgpt",
+          "model": "gpt-6.2-sol"
+        }
+      }
+    },
+    "tasks/1b0dcc148bc3/08-witness.json": {
+      "finished_at": "2026-12-19T14:44:46.822Z",
+      "output": {
+        "pythons": {
+          "3.13": {
+            "base": {
+              "passed": 1904
+            },
+            "head": {
+              "passed": 1904
+            }
+          }
+        },
+        "flaky": []
+      }
+    },
+    "tasks/1b0dcc148bc3/09-pr.json": {
+      "finished_at": "2026-12-19T14:45:02.702Z",
+      "output": {
+        "url": "https://github.com/suryaprasanthcse/arrow/pull/6"
+      }
+    },
+    "tasks/1b0dcc148bc3/10-sonar.json": {
+      "finished_at": "2026-12-19T14:45:24.570Z",
+      "output": {
+        "gate_status": "OK",
+        "conditions": [
+          {
+            "metricKey": "new_reliability_rating"
+          },
+          {
+            "metricKey": "new_security_rating"
+          },
+          {
+            "metricKey": "new_maintainability_rating"
+          },
+          {
+            "metricKey": "new_duplicated_lines_density"
+          },
+          {
+            "metricKey": "new_security_hotspots_reviewed"
+          }
+        ]
+      }
+    },
+    "tasks/1b0dcc148bc3/12-merge.json": {
+      "finished_at": "2026-12-19T14:45:24.972Z",
+      "output": {
+        "merged": false
+      }
+    },
+    "tasks/1b0dcc148bc3/14-verdict.json": {
+      "finished_at": "2026-12-19T14:45:25.097Z",
+      "output": {
+        "verdict": "WOULD_MERGE",
+        "reasons": [],
+        "pr_url": "https://github.com/suryaprasanthcse/arrow/pull/6",
+        "confirm": null
+      }
+    },
+    "tasks/855cbea7e345/04-ir.json": {
+      "finished_at": "2026-12-19T14:23:28.100Z",
+      "output": {
+        "issue": {
+          "created_at": "2021-02-17T18:42:35+0000",
+          "cross_file": false,
+          "effort_min": 6,
+          "file": "arrow/formatter.py",
+          "issue_key": "AaKJMcmC8mZULj0QSRyg",
+          "line": 15,
+          "line_hash": "b0990cbe6c3b2e0fe9c90aac7d8eef92",
+          "message": "Define a constant instead of duplicating this literal \"ddd, DD MMM YYYY HH:mm:ss Z\" 3 times.",
+          "rule": "python:S1192",
+          "severity": "CRITICAL",
+          "statement": "Define a constant instead of duplicating the literal \"ddd, DD MMM YYYY HH:mm:ss Z\" 3 times: 1 use on line 15, 1 use on line 16, 1 use on line 19.",
+          "status": "OPEN",
+          "text_range": {
+            "end_line": 15,
+            "end_offset": 58,
+            "start_line": 15,
+            "start_offset": 29
+          },
+          "type": "CODE_SMELL",
+          "use_count": 3,
+          "uses": [
+            {
+              "end_line": 15,
+              "end_offset": 58,
+              "line": 15,
+              "start_offset": 29
+            },
+            {
+              "end_line": 16,
+              "end_offset": 58,
+              "line": 16,
+              "start_offset": 29
+            },
+            {
+              "end_line": 19,
+              "end_offset": 54,
+              "line": 19,
+              "start_offset": 25
+            }
+          ]
+        },
+        "rule": {
+          "key": "python:S1192",
+          "merge": "yes",
+          "name": "Repeated string literal",
+          "shape": "constant_extraction",
+          "tier": 2
+        },
+        "fixer": {
+          "provider": "chatgpt",
+          "model": "gpt-6.2-sol"
+        }
+      }
+    },
+    "tasks/855cbea7e345/08-witness.json": {
+      "finished_at": "2026-12-19T14:24:52.876Z",
+      "output": {
+        "pythons": {
+          "3.13": {
+            "base": {
+              "passed": 1904
+            },
+            "head": {
+              "passed": 1904
+            }
+          }
+        },
+        "flaky": []
+      }
+    },
+    "tasks/855cbea7e345/09-pr.json": {
+      "finished_at": "2026-12-19T14:24:59.888Z",
+      "output": {
+        "url": "https://github.com/suryaprasanthcse/arrow/pull/5"
+      }
+    },
+    "tasks/855cbea7e345/10-sonar.json": {
+      "finished_at": "2026-12-19T14:25:42.214Z",
+      "output": {
+        "gate_status": "OK",
+        "conditions": [
+          {
+            "metricKey": "new_reliability_rating"
+          },
+          {
+            "metricKey": "new_security_rating"
+          },
+          {
+            "metricKey": "new_maintainability_rating"
+          },
+          {
+            "metricKey": "new_duplicated_lines_density"
+          },
+          {
+            "metricKey": "new_security_hotspots_reviewed"
+          }
+        ]
+      }
+    },
+    "tasks/855cbea7e345/12-merge.json": {
+      "finished_at": "2026-12-19T14:25:42.295Z",
+      "output": {
+        "merged": false
+      }
+    },
+    "tasks/855cbea7e345/14-verdict.json": {
+      "finished_at": "2026-12-19T14:25:42.314Z",
+      "output": {
+        "verdict": "WOULD_MERGE",
+        "reasons": [],
+        "pr_url": "https://github.com/suryaprasanthcse/arrow/pull/5",
+        "confirm": null
+      }
+    }
+  },
+  "events": [
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"branch\":\"master\",\"fork\":\"suryaprasanthcse/arrow\",\"main_start_sha\":\"2224255c4acc594d734cef0bbc83360452a67983\",\"mode\":\"watch\",\"planned_ms\":3600000,\"process_start_ticks\":\"2699997\",\"stdin_closed\":true},\"event\":\"run.start\",\"hash\":\"3c8a2c20a5be3ea481cf2cd3a6036dea914649d4d520d56957de6b81ed5ff45e\",\"mono_ms\":1823,\"pid\":396376,\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"run_id\":\"20261219T195325-32a0\",\"seq\":0,\"ts\":\"2026-12-19T19:53:25.332+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\",\"stdin_closed\":true,\"window_id\":\"63b6780b-3b4d-4688-a983-91ee65f6e9d6\"},\"event\":\"unattended.begin\",\"hash\":\"ffa3c68b7726cc2a9fbd39f9cafe35580fcf7810cdeefd7565f35f1d219a059f\",\"mono_ms\":1832,\"pid\":396376,\"prev\":\"3c8a2c20a5be3ea481cf2cd3a6036dea914649d4d520d56957de6b81ed5ff45e\",\"run_id\":\"20261219T195325-32a0\",\"seq\":1,\"ts\":\"2026-12-19T19:53:25.340+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"github_date\":\"Sat, 19 Dec 2026 14:22:44 GMT\",\"local_time\":\"2026-12-19T19:53:25.345+05:30\",\"process_start_ticks\":\"2699997\"},\"event\":\"time.check\",\"hash\":\"f0ec698ff02d4af21940bd91d15ab861b39f788b2437a3658346a61aeb19acd3\",\"mono_ms\":1836,\"pid\":396376,\"prev\":\"ffa3c68b7726cc2a9fbd39f9cafe35580fcf7810cdeefd7565f35f1d219a059f\",\"run_id\":\"20261219T195325-32a0\",\"seq\":2,\"ts\":\"2026-12-19T19:53:25.345+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.start\",\"hash\":\"71e81ec2ac27731c85cead084d72fc7f7a4ce05a130c8397d297a8939911689b\",\"idem\":\"e6fe6cf23499c095e46cd5e216a3d8cceff0624e00614a30a78c4dde1e7e9194\",\"mono_ms\":3511,\"pid\":396376,\"prev\":\"f0ec698ff02d4af21940bd91d15ab861b39f788b2437a3658346a61aeb19acd3\",\"run_id\":\"20261219T195325-32a0\",\"seq\":3,\"step\":\"P1\",\"ts\":\"2026-12-19T19:53:27.020+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.done\",\"hash\":\"a6ab28eee67c83daa1871472f14a1007793475ceee3b10af5481a88393696f0a\",\"idem\":\"e6fe6cf23499c095e46cd5e216a3d8cceff0624e00614a30a78c4dde1e7e9194\",\"mono_ms\":3521,\"pid\":396376,\"prev\":\"71e81ec2ac27731c85cead084d72fc7f7a4ce05a130c8397d297a8939911689b\",\"run_id\":\"20261219T195325-32a0\",\"seq\":4,\"step\":\"P1\",\"ts\":\"2026-12-19T19:53:27.029+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.start\",\"hash\":\"c619d000ab33fc052ebbdf9e90ebc8e617b69fb9587be8baf79144d0684a6a2f\",\"idem\":\"a9bfc3c8f582916f0c5d9c9ce5d94ddcfce9c491be65e837a783d95d8f9f5558\",\"mono_ms\":3527,\"pid\":396376,\"prev\":\"a6ab28eee67c83daa1871472f14a1007793475ceee3b10af5481a88393696f0a\",\"run_id\":\"20261219T195325-32a0\",\"seq\":5,\"step\":\"P2\",\"ts\":\"2026-12-19T19:53:27.036+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.done\",\"hash\":\"9a1c4b912d70a788b5ab0e4da85e24808d64fe8553d32aa23c476130fa2553cc\",\"idem\":\"a9bfc3c8f582916f0c5d9c9ce5d94ddcfce9c491be65e837a783d95d8f9f5558\",\"mono_ms\":3551,\"pid\":396376,\"prev\":\"c619d000ab33fc052ebbdf9e90ebc8e617b69fb9587be8baf79144d0684a6a2f\",\"run_id\":\"20261219T195325-32a0\",\"seq\":6,\"step\":\"P2\",\"ts\":\"2026-12-19T19:53:27.059+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.start\",\"hash\":\"dd0f7f70367eec7d982e118d6e0ac1511ae1870064da3dac21f095846cd4a87e\",\"idem\":\"af76a016643348644691c21e6139abac65e4c66e23ea691df1954aa4036b72fc\",\"mono_ms\":3567,\"pid\":396376,\"prev\":\"9a1c4b912d70a788b5ab0e4da85e24808d64fe8553d32aa23c476130fa2553cc\",\"run_id\":\"20261219T195325-32a0\",\"seq\":7,\"step\":\"P3\",\"ts\":\"2026-12-19T19:53:27.076+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.done\",\"hash\":\"d64ed4a61480365391680db8708780caa4fd0a429d2f7d0319a97e6c10d31331\",\"idem\":\"af76a016643348644691c21e6139abac65e4c66e23ea691df1954aa4036b72fc\",\"mono_ms\":3580,\"pid\":396376,\"prev\":\"dd0f7f70367eec7d982e118d6e0ac1511ae1870064da3dac21f095846cd4a87e\",\"run_id\":\"20261219T195325-32a0\",\"seq\":8,\"step\":\"P3\",\"ts\":\"2026-12-19T19:53:27.089+05:30\",\"v\":1}",
+    "{\"actor\":\"picker\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"first_five\":[\"855cbea7e345\",\"1b0dcc148bc3\",\"71ae25d4ef0f\",\"855cd57b429c\",\"3f6664349431\"],\"merge_count\":45,\"process_start_ticks\":\"2699997\",\"report_count\":9,\"task_ids\":[\"855cbea7e345\",\"1b0dcc148bc3\",\"71ae25d4ef0f\",\"855cd57b429c\",\"3f6664349431\",\"d30febed4e4e\",\"9b09e2daa119\",\"984c61982c43\",\"4fbf0e5b5e22\",\"18dfbb2befc5\",\"b4afca63feb3\",\"dd9d89dae0e0\",\"a4be0092fe30\",\"ff9cf97511db\",\"fece61bcc01b\",\"97bff5bcec64\",\"fd2b56a59a78\",\"004a6fe298d1\",\"7558e7b1e6a6\",\"3de64ba8f7b8\",\"5891d5f90eb8\",\"4fd67f9d37db\",\"f09b634c6957\",\"a3a12c09fa38\",\"02e7bfeb8a0a\",\"9575f0d71354\",\"307fc02152f6\",\"060051557fea\",\"847a8c93a113\",\"94802a8a0d27\",\"bd8d83941441\",\"bd6ced396d26\",\"0426fa49ddaa\",\"56d7312c6e88\",\"253c7bc2d4bf\",\"ca2c07d681b2\",\"712ae192b1a6\",\"0ab381e3c698\",\"c7d8c6378a91\",\"db35bb82c55b\",\"02028e8db552\",\"d35a6f380620\",\"b9b9e7ae438b\",\"3d1c427a3c61\",\"f8a4e78a5f62\",\"d2a38efe2ac6\",\"b63e2115d797\",\"9da812ecc8da\",\"16e221e47165\",\"85bde6962125\",\"d94ce9df4266\",\"3f14726a1349\",\"5d2f783effdb\",\"389aee24a65a\"]},\"event\":\"queue.ready\",\"hash\":\"30ab630438a27a329238c45629b53c0fc10d07cb1fe8341d4d81fcaa07be7de8\",\"mono_ms\":3599,\"pid\":396376,\"prev\":\"d64ed4a61480365391680db8708780caa4fd0a429d2f7d0319a97e6c10d31331\",\"run_id\":\"20261219T195325-32a0\",\"seq\":9,\"ts\":\"2026-12-19T19:53:27.108+05:30\",\"v\":1}",
+    "{\"actor\":\"picker\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"file\":\"arrow/formatter.py\",\"line\":15,\"probe\":false,\"process_start_ticks\":\"2699997\",\"rule\":\"python:S1192\"},\"event\":\"task.start\",\"hash\":\"904ca1aad1005946d635ed40da93b6ac649bed51c23eeb8dd47e5cc3ad913a64\",\"mono_ms\":3620,\"pid\":396376,\"prev\":\"30ab630438a27a329238c45629b53c0fc10d07cb1fe8341d4d81fcaa07be7de8\",\"run_id\":\"20261219T195325-32a0\",\"seq\":10,\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:27.129+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.start\",\"hash\":\"bf4dd12a84b3353bb717b85c24d2e346131cb552aa4bb58325b9fb9c8df88820\",\"idem\":\"18bfeda06d0f1632e2ee7a9c5552dd4826a05729016fb3cde647f355610031c6\",\"mono_ms\":4349,\"pid\":396376,\"prev\":\"904ca1aad1005946d635ed40da93b6ac649bed51c23eeb8dd47e5cc3ad913a64\",\"run_id\":\"20261219T195325-32a0\",\"seq\":11,\"step\":\"P4\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:27.857+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.done\",\"hash\":\"98d600f14d59db444606ced81dbe165d5e9502150c7d197515286f5e92f17078\",\"idem\":\"18bfeda06d0f1632e2ee7a9c5552dd4826a05729016fb3cde647f355610031c6\",\"mono_ms\":4605,\"pid\":396376,\"prev\":\"bf4dd12a84b3353bb717b85c24d2e346131cb552aa4bb58325b9fb9c8df88820\",\"run_id\":\"20261219T195325-32a0\",\"seq\":12,\"step\":\"P4\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:28.114+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.start\",\"hash\":\"a6bd8394cb2e2808074e519afc77a7e4e7437cb3a2031183287d2ba3a7e5d30d\",\"idem\":\"5c67940937d877c8091bd045f9c30c260faaa75677b62ff4aa6b47500a8fbece\",\"mono_ms\":4613,\"pid\":396376,\"prev\":\"98d600f14d59db444606ced81dbe165d5e9502150c7d197515286f5e92f17078\",\"run_id\":\"20261219T195325-32a0\",\"seq\":13,\"step\":\"P5\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:28.122+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.done\",\"hash\":\"2afc61f21002d689a52d9a6078b50fd11a0c3290e7ea63971cc2b90bbd8214e9\",\"idem\":\"5c67940937d877c8091bd045f9c30c260faaa75677b62ff4aa6b47500a8fbece\",\"mono_ms\":4636,\"pid\":396376,\"prev\":\"a6bd8394cb2e2808074e519afc77a7e4e7437cb3a2031183287d2ba3a7e5d30d\",\"run_id\":\"20261219T195325-32a0\",\"seq\":14,\"step\":\"P5\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:28.144+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2699997\"},\"event\":\"step.start\",\"hash\":\"e0f5ef7773337296a08bb53c0222a27921ad1b28ad12eb20b11578b1a927ce67\",\"idem\":\"079f5d90ddd257cbed73024a41a9570628a7e0e1c7729885117b4c91987df51b\",\"mono_ms\":4640,\"pid\":396376,\"prev\":\"2afc61f21002d689a52d9a6078b50fd11a0c3290e7ea63971cc2b90bbd8214e9\",\"run_id\":\"20261219T195325-32a0\",\"seq\":15,\"step\":\"P6\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:28.149+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"gap_seconds\":16,\"process_start_ticks\":\"2701965\",\"restart_source\":\"supervise.sh\",\"stdin_closed\":true},\"event\":\"run.resumed\",\"hash\":\"23407ca3bfd549fb8b528cab64cc3ccc86ae8f4bfaa2ac1fab45990c0583a3c2\",\"mono_ms\":1106,\"pid\":396952,\"prev\":\"e0f5ef7773337296a08bb53c0222a27921ad1b28ad12eb20b11578b1a927ce67\",\"run_id\":\"20261219T195325-32a0\",\"seq\":16,\"ts\":\"2026-12-19T19:53:44.297+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"github_date\":\"Sat, 19 Dec 2026 14:23:25 GMT\",\"local_time\":\"2026-12-19T19:53:44.441+05:30\",\"process_start_ticks\":\"2701965\"},\"event\":\"time.check\",\"hash\":\"424dd333880da78142cd2ba1514aa9293144a5ecf2c65e2bd4182a4be9ec35cd\",\"mono_ms\":1250,\"pid\":396952,\"prev\":\"23407ca3bfd549fb8b528cab64cc3ccc86ae8f4bfaa2ac1fab45990c0583a3c2\",\"run_id\":\"20261219T195325-32a0\",\"seq\":17,\"ts\":\"2026-12-19T19:53:44.441+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.reused\",\"hash\":\"45ad2e5847a83f7c006e03c0b283aa74c4a585a694ce6703b4ad8bdc1cb53866\",\"idem\":\"af76a016643348644691c21e6139abac65e4c66e23ea691df1954aa4036b72fc\",\"mono_ms\":1267,\"pid\":396952,\"prev\":\"424dd333880da78142cd2ba1514aa9293144a5ecf2c65e2bd4182a4be9ec35cd\",\"run_id\":\"20261219T195325-32a0\",\"seq\":18,\"step\":\"P3\",\"ts\":\"2026-12-19T19:53:44.459+05:30\",\"v\":1}",
+    "{\"actor\":\"fixer\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"launch\":\"06-fix/attempt-1/launch-1\",\"orphan_status\":\"stopped\",\"process_start_ticks\":\"2701965\"},\"event\":\"error\",\"hash\":\"f710d0e24e2c424eb64dadc15531e4986e1462160a2e2b635df5eeab16af23a3\",\"mono_ms\":1300,\"pid\":396952,\"prev\":\"45ad2e5847a83f7c006e03c0b283aa74c4a585a694ce6703b4ad8bdc1cb53866\",\"run_id\":\"20261219T195325-32a0\",\"seq\":19,\"step\":\"P6\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:44.492+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.reused\",\"hash\":\"5d1e1f5df772b1f1aef8e5f37b93c925fc2394ab53c1bec3606382d69d5e5120\",\"idem\":\"18bfeda06d0f1632e2ee7a9c5552dd4826a05729016fb3cde647f355610031c6\",\"mono_ms\":1764,\"pid\":396952,\"prev\":\"f710d0e24e2c424eb64dadc15531e4986e1462160a2e2b635df5eeab16af23a3\",\"run_id\":\"20261219T195325-32a0\",\"seq\":20,\"step\":\"P4\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:44.956+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.reused\",\"hash\":\"f3961e22b0d76cdc4352f77e4dd9f90edda8dfd332bc2b7f03df2d7eff0a1b69\",\"idem\":\"5c67940937d877c8091bd045f9c30c260faaa75677b62ff4aa6b47500a8fbece\",\"mono_ms\":1770,\"pid\":396952,\"prev\":\"5d1e1f5df772b1f1aef8e5f37b93c925fc2394ab53c1bec3606382d69d5e5120\",\"run_id\":\"20261219T195325-32a0\",\"seq\":21,\"step\":\"P5\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:44.962+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"a18a1babbc73cd30386e7be52e48abb53bbb385c2ac5eafa5d3419e54bac7012\",\"idem\":\"079f5d90ddd257cbed73024a41a9570628a7e0e1c7729885117b4c91987df51b\",\"mono_ms\":1775,\"pid\":396952,\"prev\":\"f3961e22b0d76cdc4352f77e4dd9f90edda8dfd332bc2b7f03df2d7eff0a1b69\",\"run_id\":\"20261219T195325-32a0\",\"seq\":22,\"step\":\"P6\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:44.967+05:30\",\"v\":1}",
+    "{\"actor\":\"fixer\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"launch\":\"06-fix/attempt-1/launch-1\",\"orphan_status\":\"gone\",\"process_start_ticks\":\"2701965\"},\"event\":\"error\",\"hash\":\"f6cf86ab82bc0d6332e814f0dc8f19c21780f18abf6e2c004e38898d88c584c6\",\"mono_ms\":1782,\"pid\":396952,\"prev\":\"a18a1babbc73cd30386e7be52e48abb53bbb385c2ac5eafa5d3419e54bac7012\",\"run_id\":\"20261219T195325-32a0\",\"seq\":23,\"step\":\"P6\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:44.974+05:30\",\"v\":1}",
+    "{\"actor\":\"fixer\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"classification\":\"success\",\"exit_code\":0,\"fixer_claim\":null,\"had_tool_successes\":true,\"launch\":\"06-fix/attempt-1/launch-2\",\"matched_pattern\":null,\"process_start_ticks\":\"2701965\",\"requests\":2},\"event\":\"fixer.exit\",\"hash\":\"35631791f0a75853a77b916be3df54077670091f1e9f4a3ed029d755fa708c68\",\"mono_ms\":12634,\"pid\":396952,\"prev\":\"f6cf86ab82bc0d6332e814f0dc8f19c21780f18abf6e2c004e38898d88c584c6\",\"run_id\":\"20261219T195325-32a0\",\"seq\":24,\"step\":\"P6\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:55.825+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"ad37961bbf8d5de77c045b3503833f27d366339b1bd93874c655fecb6e8c085d\",\"idem\":\"079f5d90ddd257cbed73024a41a9570628a7e0e1c7729885117b4c91987df51b\",\"mono_ms\":12663,\"pid\":396952,\"prev\":\"35631791f0a75853a77b916be3df54077670091f1e9f4a3ed029d755fa708c68\",\"run_id\":\"20261219T195325-32a0\",\"seq\":25,\"step\":\"P6\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:55.855+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"e1b10ef44aa6a4ae2d7783931795b9a892800f0b46aed3419603be330d58a463\",\"idem\":\"4bdd70ca8cadba18d44c0516a0e8b2790ffd0edd6a3f440e209b3b60888ec3d5\",\"mono_ms\":12667,\"pid\":396952,\"prev\":\"ad37961bbf8d5de77c045b3503833f27d366339b1bd93874c655fecb6e8c085d\",\"run_id\":\"20261219T195325-32a0\",\"seq\":26,\"step\":\"P7\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:55.859+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"7ec2270b174c0a52239ae53c7855884eaf4cead8c8b2ef0f18be25c727416b25\",\"idem\":\"4bdd70ca8cadba18d44c0516a0e8b2790ffd0edd6a3f440e209b3b60888ec3d5\",\"mono_ms\":12744,\"pid\":396952,\"prev\":\"e1b10ef44aa6a4ae2d7783931795b9a892800f0b46aed3419603be330d58a463\",\"run_id\":\"20261219T195325-32a0\",\"seq\":27,\"step\":\"P7\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:55.936+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"c5cd058237a988cefa5e509d8afe46c47f54bae920b103817fe518deb37b0f85\",\"idem\":\"214c3384c1fe54b5e05c88f61f0a040f6d02dbb18c8d09596baa036b3b375c47\",\"mono_ms\":15509,\"pid\":396952,\"prev\":\"7ec2270b174c0a52239ae53c7855884eaf4cead8c8b2ef0f18be25c727416b25\",\"run_id\":\"20261219T195325-32a0\",\"seq\":28,\"step\":\"P8\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:53:58.700+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"2680650776f1395cf3fc6d4f5fd51266b83468ed6d773ca9936d1c09c7770ec0\",\"idem\":\"214c3384c1fe54b5e05c88f61f0a040f6d02dbb18c8d09596baa036b3b375c47\",\"mono_ms\":69693,\"pid\":396952,\"prev\":\"c5cd058237a988cefa5e509d8afe46c47f54bae920b103817fe518deb37b0f85\",\"run_id\":\"20261219T195325-32a0\",\"seq\":29,\"step\":\"P8\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:54:52.885+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"d24883a29c97b1327016704b7f327b089dbf28a54728779efba2910e2acf206a\",\"idem\":\"772195f2773db81f2696d4f53ad5b8488c4982191896923b7bdb6b574fe9ea56\",\"mono_ms\":69765,\"pid\":396952,\"prev\":\"2680650776f1395cf3fc6d4f5fd51266b83468ed6d773ca9936d1c09c7770ec0\",\"run_id\":\"20261219T195325-32a0\",\"seq\":30,\"step\":\"P9\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:54:52.956+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"anchor\":{\"hash\":\"d24883a29c97b1327016704b7f327b089dbf28a54728779efba2910e2acf206a\",\"seq\":30},\"created_at\":\"2026-12-19T14:24:58Z\",\"head_sha\":\"879d19b3d187eb7e1eea6735df3538d2c8352c31\",\"pr_number\":5,\"process_start_ticks\":\"2701965\",\"url\":\"https://github.com/suryaprasanthcse/arrow/pull/5\"},\"event\":\"step.done\",\"hash\":\"bf1e9319ce96080a5ebe80f1f1df43def83b42686dfa555f0b18edc60fecffb5\",\"idem\":\"772195f2773db81f2696d4f53ad5b8488c4982191896923b7bdb6b574fe9ea56\",\"mono_ms\":76704,\"pid\":396952,\"prev\":\"d24883a29c97b1327016704b7f327b089dbf28a54728779efba2910e2acf206a\",\"run_id\":\"20261219T195325-32a0\",\"seq\":31,\"step\":\"P9\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:54:59.896+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"38eb9facf7412b6f895e7f72c9405330ff8dc5f7652e7fe008ef4660917cc22f\",\"idem\":\"f3291f58b5b55dbe269488ca3814c4fec208c0b399cc99e55f2525acf2bb805b\",\"mono_ms\":76710,\"pid\":396952,\"prev\":\"bf1e9319ce96080a5ebe80f1f1df43def83b42686dfa555f0b18edc60fecffb5\",\"run_id\":\"20261219T195325-32a0\",\"seq\":32,\"step\":\"P10\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:54:59.902+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"analysed_at\":\"2026-12-19T14:25:04+0000\",\"analysed_sha\":\"879d19b3d187eb7e1eea6735df3538d2c8352c31\",\"analysis_id\":\"pr-snapshot:c0368709e2ce17792e56be62f06b915b3858c6818322a88c723a150b99198bc0\",\"branch\":\"hg/32a0/855cbea7e345\",\"conditions\":[{\"actualValue\":\"1\",\"comparator\":\"GT\",\"errorThreshold\":\"1\",\"metricKey\":\"new_reliability_rating\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"1\",\"comparator\":\"GT\",\"errorThreshold\":\"1\",\"metricKey\":\"new_security_rating\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"1\",\"comparator\":\"GT\",\"errorThreshold\":\"1\",\"metricKey\":\"new_maintainability_rating\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"0.0\",\"comparator\":\"GT\",\"errorThreshold\":\"3\",\"metricKey\":\"new_duplicated_lines_density\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"100.0\",\"comparator\":\"LT\",\"errorThreshold\":\"100\",\"metricKey\":\"new_security_hotspots_reviewed\",\"periodIndex\":1,\"status\":\"OK\"}],\"gate_status\":\"OK\",\"new_issues\":0,\"pr_number\":5,\"pr_url\":\"https://github.com/suryaprasanthcse/arrow/pull/5\",\"process_start_ticks\":\"2701965\",\"project\":\"suryaprasanthcse_arrow\",\"pull_request_id\":\"cba409bd-8f24-4c34-a717-ea6506f30689\",\"reasons\":[],\"scope\":\"pr\",\"target_branch\":\"master\"},\"event\":\"step.done\",\"hash\":\"1cf365f4b10d7996684af5ed76b847956144f78f93b0b00cc3088f30a12ae1eb\",\"idem\":\"f3291f58b5b55dbe269488ca3814c4fec208c0b399cc99e55f2525acf2bb805b\",\"mono_ms\":119032,\"pid\":396952,\"prev\":\"38eb9facf7412b6f895e7f72c9405330ff8dc5f7652e7fe008ef4660917cc22f\",\"run_id\":\"20261219T195325-32a0\",\"seq\":33,\"step\":\"P10\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.224+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"fff7cfec8ad8cbe1ed53a88bc3bc61ddec0e9c94024ae76e78e8891b6ca8ea8c\",\"idem\":\"36a915e051fc1f8cd86aca8a82b6f32735b071d405fc4c726aa8451d29ed21ee\",\"mono_ms\":119073,\"pid\":396952,\"prev\":\"1cf365f4b10d7996684af5ed76b847956144f78f93b0b00cc3088f30a12ae1eb\",\"run_id\":\"20261219T195325-32a0\",\"seq\":34,\"step\":\"P11\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.264+05:30\",\"v\":1}",
+    "{\"actor\":\"gatekeeper\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"decision\":\"would_merge\",\"process_start_ticks\":\"2701965\",\"reasons\":[]},\"event\":\"gate.decision\",\"hash\":\"d0329fa4b32b8a1b4feb820935136cb5114b7c5e951fa007420dc09c10dd5cce\",\"mono_ms\":119078,\"pid\":396952,\"prev\":\"fff7cfec8ad8cbe1ed53a88bc3bc61ddec0e9c94024ae76e78e8891b6ca8ea8c\",\"run_id\":\"20261219T195325-32a0\",\"seq\":35,\"step\":\"P11\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.270+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"4ea54a34167445b5afaaad398c468ead425722099f9e775dc3241c9d755ad551\",\"idem\":\"36a915e051fc1f8cd86aca8a82b6f32735b071d405fc4c726aa8451d29ed21ee\",\"mono_ms\":119092,\"pid\":396952,\"prev\":\"d0329fa4b32b8a1b4feb820935136cb5114b7c5e951fa007420dc09c10dd5cce\",\"run_id\":\"20261219T195325-32a0\",\"seq\":36,\"step\":\"P11\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.284+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"d6ba6d8234ee697070735d72ca9e3d6b8ea6a8def44c16778969a04a0fb69f42\",\"idem\":\"1e5d9e3d043752b0dc341d8ea2779f8e0fc576cc6c81a55d67a81f04dfbd601f\",\"mono_ms\":119100,\"pid\":396952,\"prev\":\"4ea54a34167445b5afaaad398c468ead425722099f9e775dc3241c9d755ad551\",\"run_id\":\"20261219T195325-32a0\",\"seq\":37,\"step\":\"P12\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.291+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"2853fa63aa6ab02668a2638edbb1c5cc7726b740267134f2092b388447e0634e\",\"idem\":\"1e5d9e3d043752b0dc341d8ea2779f8e0fc576cc6c81a55d67a81f04dfbd601f\",\"mono_ms\":119111,\"pid\":396952,\"prev\":\"d6ba6d8234ee697070735d72ca9e3d6b8ea6a8def44c16778969a04a0fb69f42\",\"run_id\":\"20261219T195325-32a0\",\"seq\":38,\"step\":\"P12\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.303+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"65a1b0e4bcb1b710319ea9877c9e8887d0a8d6da7c3112a2e00694937e68920e\",\"idem\":\"d4bc348286349376cc801a55b2bedca27d34909f8e5127616d6d2741c479b727\",\"mono_ms\":119116,\"pid\":396952,\"prev\":\"2853fa63aa6ab02668a2638edbb1c5cc7726b740267134f2092b388447e0634e\",\"run_id\":\"20261219T195325-32a0\",\"seq\":39,\"step\":\"P14\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.308+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"07fa9450ae9e20fffa80729f08ab8cc8b7e2b0f1095bec9c19115847bae4bb46\",\"idem\":\"d4bc348286349376cc801a55b2bedca27d34909f8e5127616d6d2741c479b727\",\"mono_ms\":119131,\"pid\":396952,\"prev\":\"65a1b0e4bcb1b710319ea9877c9e8887d0a8d6da7c3112a2e00694937e68920e\",\"run_id\":\"20261219T195325-32a0\",\"seq\":40,\"step\":\"P14\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.323+05:30\",\"v\":1}",
+    "{\"actor\":\"clerk\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\",\"reasons\":[],\"verdict\":\"WOULD_MERGE\"},\"event\":\"task.verdict\",\"hash\":\"5e675a883c768bbcb9f1db26badcc797824f5156faa8af51e8fcadf55406f51e\",\"mono_ms\":119139,\"pid\":396952,\"prev\":\"07fa9450ae9e20fffa80729f08ab8cc8b7e2b0f1095bec9c19115847bae4bb46\",\"run_id\":\"20261219T195325-32a0\",\"seq\":41,\"step\":\"P14\",\"task_id\":\"855cbea7e345\",\"ts\":\"2026-12-19T19:55:42.330+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\",\"reason\":\"pacing\",\"until_ms\":1797691407129},\"event\":\"idle\",\"hash\":\"e8d3371337cbcb75c5b1599cd8ec8a0e49b780acbb1acffd992d23ad204ba3cf\",\"mono_ms\":119200,\"pid\":396952,\"prev\":\"5e675a883c768bbcb9f1db26badcc797824f5156faa8af51e8fcadf55406f51e\",\"run_id\":\"20261219T195325-32a0\",\"seq\":42,\"ts\":\"2026-12-19T19:55:42.392+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5100},\"week\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6050}},\"available_cpus\":8,\"free_disk_bytes\":1019277533184,\"free_memory_bytes\":9073008640,\"process_start_ticks\":\"2701965\",\"since\":\"2026-12-19T19:55:42.392+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"pacing\"},\"event\":\"heartbeat\",\"hash\":\"2441e8ca04bae60872fdb5aff5b821b18b29705c2f5254c05337d75a3897bb29\",\"mono_ms\":301368,\"pid\":396952,\"prev\":\"e8d3371337cbcb75c5b1599cd8ec8a0e49b780acbb1acffd992d23ad204ba3cf\",\"run_id\":\"20261219T195325-32a0\",\"seq\":43,\"ts\":\"2026-12-19T19:58:44.560+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5100},\"week\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6050}},\"available_cpus\":8,\"free_disk_bytes\":1019269341184,\"free_memory_bytes\":10222170112,\"process_start_ticks\":\"2701965\",\"since\":\"2026-12-19T19:55:42.392+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"pacing\"},\"event\":\"heartbeat\",\"hash\":\"4b209362c5232feb88639ef3cdd054c69b3396fed1aba10031eb59795bae1b26\",\"mono_ms\":601355,\"pid\":396952,\"prev\":\"2441e8ca04bae60872fdb5aff5b821b18b29705c2f5254c05337d75a3897bb29\",\"run_id\":\"20261219T195325-32a0\",\"seq\":44,\"ts\":\"2026-12-19T20:03:44.546+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5100},\"week\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6050}},\"available_cpus\":8,\"free_disk_bytes\":1019264704512,\"free_memory_bytes\":8597762048,\"process_start_ticks\":\"2701965\",\"since\":\"2026-12-19T19:55:42.392+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"pacing\"},\"event\":\"heartbeat\",\"hash\":\"58124a1f0e1832fe05efc92ebb05b329ae1c6e70ac5981c14dc5a1c049af15fe\",\"mono_ms\":901354,\"pid\":396952,\"prev\":\"4b209362c5232feb88639ef3cdd054c69b3396fed1aba10031eb59795bae1b26\",\"run_id\":\"20261219T195325-32a0\",\"seq\":45,\"ts\":\"2026-12-19T20:08:44.546+05:30\",\"v\":1}",
+    "{\"actor\":\"picker\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"file\":\"arrow/arrow.py\",\"line\":784,\"probe\":false,\"process_start_ticks\":\"2701965\",\"rule\":\"python:S117\"},\"event\":\"task.start\",\"hash\":\"111d4d9f7219a349586b0c36ef1e53225274dd75c9b766f700c5f9f5f0c22382\",\"mono_ms\":1184012,\"pid\":396952,\"prev\":\"58124a1f0e1832fe05efc92ebb05b329ae1c6e70ac5981c14dc5a1c049af15fe\",\"run_id\":\"20261219T195325-32a0\",\"seq\":46,\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:27.203+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"3485d602c3dcecfa92e5bb13a04eac2fe24ff1ef171e89023c932821c1bfab1c\",\"idem\":\"42cee3913d5c7063c0557348d107d1a62f3b8214d30274e4e707c9456ae85374\",\"mono_ms\":1185494,\"pid\":396952,\"prev\":\"111d4d9f7219a349586b0c36ef1e53225274dd75c9b766f700c5f9f5f0c22382\",\"run_id\":\"20261219T195325-32a0\",\"seq\":47,\"step\":\"P4\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:28.685+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"6f5dd395380e7dd2daea19fe5cf880e013a7bfc9d486b93e78852ab42897b910\",\"idem\":\"42cee3913d5c7063c0557348d107d1a62f3b8214d30274e4e707c9456ae85374\",\"mono_ms\":1185749,\"pid\":396952,\"prev\":\"3485d602c3dcecfa92e5bb13a04eac2fe24ff1ef171e89023c932821c1bfab1c\",\"run_id\":\"20261219T195325-32a0\",\"seq\":48,\"step\":\"P4\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:28.940+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"c4d605de1a145b7a6ba1e723e6ed801e12cfcbf4e3f5c15fc245a1f652cee26e\",\"idem\":\"f3a7fbec7e217dd8cd6f432b223f770338c5d1128ad55027856850a99a87e0b9\",\"mono_ms\":1185755,\"pid\":396952,\"prev\":\"6f5dd395380e7dd2daea19fe5cf880e013a7bfc9d486b93e78852ab42897b910\",\"run_id\":\"20261219T195325-32a0\",\"seq\":49,\"step\":\"P5\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:28.946+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"1ce834ad36197ceecd2162b8d1a91b12fa6e232fadaad90b9c6967deb900be86\",\"idem\":\"f3a7fbec7e217dd8cd6f432b223f770338c5d1128ad55027856850a99a87e0b9\",\"mono_ms\":1185780,\"pid\":396952,\"prev\":\"c4d605de1a145b7a6ba1e723e6ed801e12cfcbf4e3f5c15fc245a1f652cee26e\",\"run_id\":\"20261219T195325-32a0\",\"seq\":50,\"step\":\"P5\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:28.971+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"b79109989b6ce538866686531aee264ba54bfd120ae78448cc5824ea4fe1dc21\",\"idem\":\"b650b2620771d46fc59dbfb591a1a8eadcfbf5fce044f9fde1e7dd65c252fac7\",\"mono_ms\":1185786,\"pid\":396952,\"prev\":\"1ce834ad36197ceecd2162b8d1a91b12fa6e232fadaad90b9c6967deb900be86\",\"run_id\":\"20261219T195325-32a0\",\"seq\":51,\"step\":\"P6\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:28.978+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5100},\"week\":{\"at_ms\":1797690235779,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6050}},\"available_cpus\":8,\"free_disk_bytes\":1019237466112,\"free_memory_bytes\":8124338176,\"process_start_ticks\":\"2701965\",\"since\":\"2026-12-19T20:13:28.978+05:30\",\"step\":\"P6\",\"task_id\":\"1b0dcc148bc3\",\"waiting_for\":null},\"event\":\"heartbeat\",\"hash\":\"582f37ed3d98385575e8101437c6943304b63ee1359e6bef1d40f1e28cf63548\",\"mono_ms\":1201262,\"pid\":396952,\"prev\":\"b79109989b6ce538866686531aee264ba54bfd120ae78448cc5824ea4fe1dc21\",\"run_id\":\"20261219T195325-32a0\",\"seq\":52,\"step\":\"P6\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:44.454+05:30\",\"v\":1}",
+    "{\"actor\":\"fixer\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"classification\":\"success\",\"exit_code\":0,\"fixer_claim\":null,\"had_tool_successes\":true,\"launch\":\"06-fix/attempt-1/launch-1\",\"matched_pattern\":null,\"process_start_ticks\":\"2701965\",\"requests\":4},\"event\":\"fixer.exit\",\"hash\":\"f842ab1e3c75f8bc312cbe28b21594dff3ad0646a3c18a791e3f36fa894ce970\",\"mono_ms\":1201552,\"pid\":396952,\"prev\":\"582f37ed3d98385575e8101437c6943304b63ee1359e6bef1d40f1e28cf63548\",\"run_id\":\"20261219T195325-32a0\",\"seq\":53,\"step\":\"P6\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:44.744+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"65cf2e314aabf866bc83c482a47ca6362cbbd38af58469b22c55a95f6e20bb13\",\"idem\":\"b650b2620771d46fc59dbfb591a1a8eadcfbf5fce044f9fde1e7dd65c252fac7\",\"mono_ms\":1201600,\"pid\":396952,\"prev\":\"f842ab1e3c75f8bc312cbe28b21594dff3ad0646a3c18a791e3f36fa894ce970\",\"run_id\":\"20261219T195325-32a0\",\"seq\":54,\"step\":\"P6\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:44.791+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"13e067f2cb0a6b7a1a04a03ea7bfcf3cc65a5bd6a7f949eb972bc57d5bd4a4a1\",\"idem\":\"b83166235f27752dfd3bcbf0fbd40c1b11cdfb9bd52e00a30aa37f09018e2037\",\"mono_ms\":1201606,\"pid\":396952,\"prev\":\"65cf2e314aabf866bc83c482a47ca6362cbbd38af58469b22c55a95f6e20bb13\",\"run_id\":\"20261219T195325-32a0\",\"seq\":55,\"step\":\"P7\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:44.797+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"bcb3ce315da08cbfc70c9b5e5e723f4dd837bc72a225befe064e61ae9bd5f16d\",\"idem\":\"b83166235f27752dfd3bcbf0fbd40c1b11cdfb9bd52e00a30aa37f09018e2037\",\"mono_ms\":1201729,\"pid\":396952,\"prev\":\"13e067f2cb0a6b7a1a04a03ea7bfcf3cc65a5bd6a7f949eb972bc57d5bd4a4a1\",\"run_id\":\"20261219T195325-32a0\",\"seq\":56,\"step\":\"P7\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:44.921+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"b58baf6954818417ed8612314d034de9c0a2096534f8ae088e472b5dc77efc16\",\"idem\":\"23a4aa9115baf49de11e02d93ba4d7eb8a988502d62e5c406e57bc16220a8f93\",\"mono_ms\":1206887,\"pid\":396952,\"prev\":\"bcb3ce315da08cbfc70c9b5e5e723f4dd837bc72a225befe064e61ae9bd5f16d\",\"run_id\":\"20261219T195325-32a0\",\"seq\":57,\"step\":\"P8\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:13:50.078+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.done\",\"hash\":\"e1c68a143a15683c4c0451fddcb840e88628f4fe95f50ac728f28557217fa4b3\",\"idem\":\"23a4aa9115baf49de11e02d93ba4d7eb8a988502d62e5c406e57bc16220a8f93\",\"mono_ms\":1263656,\"pid\":396952,\"prev\":\"b58baf6954818417ed8612314d034de9c0a2096534f8ae088e472b5dc77efc16\",\"run_id\":\"20261219T195325-32a0\",\"seq\":58,\"step\":\"P8\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:14:46.848+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2701965\"},\"event\":\"step.start\",\"hash\":\"8e6e81c6d8b1fe121c99668f0c92f0dcc931d36adbbb8f4d21cf4ccf6c70663f\",\"idem\":\"e50c0833da7c6f6a449544e80f0d71e480becf83718555e75d47f8e5c77fa468\",\"mono_ms\":1263771,\"pid\":396952,\"prev\":\"e1c68a143a15683c4c0451fddcb840e88628f4fe95f50ac728f28557217fa4b3\",\"run_id\":\"20261219T195325-32a0\",\"seq\":59,\"step\":\"P9\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:14:46.963+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"gap_seconds\":13,\"process_start_ticks\":\"2829302\",\"restart_source\":\"supervise.sh\",\"stdin_closed\":true},\"event\":\"run.resumed\",\"hash\":\"0e25b47b8b80be65e6cf6d6ccef81177c6eba0e035094b9349ba026226b02d15\",\"mono_ms\":4334,\"pid\":436783,\"prev\":\"8e6e81c6d8b1fe121c99668f0c92f0dcc931d36adbbb8f4d21cf4ccf6c70663f\",\"run_id\":\"20261219T195325-32a0\",\"seq\":60,\"ts\":\"2026-12-19T20:15:00.898+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"github_date\":\"Sat, 19 Dec 2026 14:43:27 GMT\",\"local_time\":\"2026-12-19T20:15:01.089+05:30\",\"process_start_ticks\":\"2829302\"},\"event\":\"time.check\",\"hash\":\"6ce21fe60baff1eaa4367b0e5afa40023cf772b6bf24918a2ee3f0faae4841ee\",\"mono_ms\":4525,\"pid\":436783,\"prev\":\"0e25b47b8b80be65e6cf6d6ccef81177c6eba0e035094b9349ba026226b02d15\",\"run_id\":\"20261219T195325-32a0\",\"seq\":61,\"ts\":\"2026-12-19T20:15:01.089+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.reused\",\"hash\":\"387533c131c0ece066646350d1ae6f5491b49a79f14c2bb2933f3cc33cd25786\",\"idem\":\"af76a016643348644691c21e6139abac65e4c66e23ea691df1954aa4036b72fc\",\"mono_ms\":4563,\"pid\":436783,\"prev\":\"6ce21fe60baff1eaa4367b0e5afa40023cf772b6bf24918a2ee3f0faae4841ee\",\"run_id\":\"20261219T195325-32a0\",\"seq\":62,\"step\":\"P3\",\"ts\":\"2026-12-19T20:15:01.128+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.start\",\"hash\":\"da1d5a4b16741392f38e03216621b471b2b39b78c82f856309a56247897f8741\",\"idem\":\"e50c0833da7c6f6a449544e80f0d71e480becf83718555e75d47f8e5c77fa468\",\"mono_ms\":4727,\"pid\":436783,\"prev\":\"387533c131c0ece066646350d1ae6f5491b49a79f14c2bb2933f3cc33cd25786\",\"run_id\":\"20261219T195325-32a0\",\"seq\":63,\"step\":\"P9\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:01.292+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"anchor\":{\"hash\":\"8e6e81c6d8b1fe121c99668f0c92f0dcc931d36adbbb8f4d21cf4ccf6c70663f\",\"seq\":59},\"created_at\":\"2026-12-19T14:44:52Z\",\"head_sha\":\"b897b6707b8074a38187b1fedbe8e81be7806152\",\"pr_number\":6,\"process_start_ticks\":\"2829302\",\"url\":\"https://github.com/suryaprasanthcse/arrow/pull/6\"},\"event\":\"step.done\",\"hash\":\"324c3987f5caa80aac61e00a4fde8512b205dd596178a9f0f8ab62afc245ac1f\",\"idem\":\"e50c0833da7c6f6a449544e80f0d71e480becf83718555e75d47f8e5c77fa468\",\"mono_ms\":6155,\"pid\":436783,\"prev\":\"da1d5a4b16741392f38e03216621b471b2b39b78c82f856309a56247897f8741\",\"run_id\":\"20261219T195325-32a0\",\"seq\":64,\"step\":\"P9\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:02.719+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.start\",\"hash\":\"bb09fce62bb0ee5901083fb4dd5a3bbbbb41d8d818d9d09b828fe61b84b71611\",\"idem\":\"33f7ec30cf3c9d7702fb1821a1b4db6b86f6c7ca1465a49d32aa5260331c760c\",\"mono_ms\":6170,\"pid\":436783,\"prev\":\"324c3987f5caa80aac61e00a4fde8512b205dd596178a9f0f8ab62afc245ac1f\",\"run_id\":\"20261219T195325-32a0\",\"seq\":65,\"step\":\"P10\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:02.735+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"analysed_at\":\"2026-12-19T14:44:59+0000\",\"analysed_sha\":\"b897b6707b8074a38187b1fedbe8e81be7806152\",\"analysis_id\":\"pr-snapshot:e8995f5f8a649e5bc91e843c8495bf58afb4cc8f75dae37c86eeb4c9600e305a\",\"branch\":\"hg/32a0/1b0dcc148bc3\",\"conditions\":[{\"actualValue\":\"1\",\"comparator\":\"GT\",\"errorThreshold\":\"1\",\"metricKey\":\"new_reliability_rating\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"1\",\"comparator\":\"GT\",\"errorThreshold\":\"1\",\"metricKey\":\"new_security_rating\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"1\",\"comparator\":\"GT\",\"errorThreshold\":\"1\",\"metricKey\":\"new_maintainability_rating\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"0.0\",\"comparator\":\"GT\",\"errorThreshold\":\"3\",\"metricKey\":\"new_duplicated_lines_density\",\"periodIndex\":1,\"status\":\"OK\"},{\"actualValue\":\"100.0\",\"comparator\":\"LT\",\"errorThreshold\":\"100\",\"metricKey\":\"new_security_hotspots_reviewed\",\"periodIndex\":1,\"status\":\"OK\"}],\"gate_status\":\"OK\",\"new_issues\":0,\"pr_number\":6,\"pr_url\":\"https://github.com/suryaprasanthcse/arrow/pull/6\",\"process_start_ticks\":\"2829302\",\"project\":\"suryaprasanthcse_arrow\",\"pull_request_id\":\"a2db568e-8633-4c96-b773-50ae16bf3687\",\"reasons\":[],\"scope\":\"pr\",\"target_branch\":\"master\"},\"event\":\"step.done\",\"hash\":\"7b794e9474974f3ca49912e0d520d8f1f8fb33d959793084890b374cf7350991\",\"idem\":\"33f7ec30cf3c9d7702fb1821a1b4db6b86f6c7ca1465a49d32aa5260331c760c\",\"mono_ms\":28058,\"pid\":436783,\"prev\":\"bb09fce62bb0ee5901083fb4dd5a3bbbbb41d8d818d9d09b828fe61b84b71611\",\"run_id\":\"20261219T195325-32a0\",\"seq\":66,\"step\":\"P10\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:24.623+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.start\",\"hash\":\"6baf68cf426b396f3ad151b7665c6e962955b9de21c438a15470680fdfda377b\",\"idem\":\"91a5045582164edb63609ca0252d5db64549af8b21af7ffc832572483953de4a\",\"mono_ms\":28189,\"pid\":436783,\"prev\":\"7b794e9474974f3ca49912e0d520d8f1f8fb33d959793084890b374cf7350991\",\"run_id\":\"20261219T195325-32a0\",\"seq\":67,\"step\":\"P11\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:24.754+05:30\",\"v\":1}",
+    "{\"actor\":\"gatekeeper\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"decision\":\"would_merge\",\"process_start_ticks\":\"2829302\",\"reasons\":[]},\"event\":\"gate.decision\",\"hash\":\"16f63e562ac993a307d5e25774e768398f8907d1d30bf9fcb66766729054fb2f\",\"mono_ms\":28243,\"pid\":436783,\"prev\":\"6baf68cf426b396f3ad151b7665c6e962955b9de21c438a15470680fdfda377b\",\"run_id\":\"20261219T195325-32a0\",\"seq\":68,\"step\":\"P11\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:24.808+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.done\",\"hash\":\"13401624b834e37c456a767562a35a1620f508a2d1be59fdb1302596b490fe33\",\"idem\":\"91a5045582164edb63609ca0252d5db64549af8b21af7ffc832572483953de4a\",\"mono_ms\":28341,\"pid\":436783,\"prev\":\"16f63e562ac993a307d5e25774e768398f8907d1d30bf9fcb66766729054fb2f\",\"run_id\":\"20261219T195325-32a0\",\"seq\":69,\"step\":\"P11\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:24.906+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.start\",\"hash\":\"25925a1ae728603b3008309758a0f49a234451ea7e86ff250268aced10ef1aaf\",\"idem\":\"9eb48162c46e5e62682b582b9a0c903c4ffef19cddfb7329278062dd816b69e5\",\"mono_ms\":28371,\"pid\":436783,\"prev\":\"13401624b834e37c456a767562a35a1620f508a2d1be59fdb1302596b490fe33\",\"run_id\":\"20261219T195325-32a0\",\"seq\":70,\"step\":\"P12\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:24.936+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.done\",\"hash\":\"c89be972bae07ba9c250e5e033fc9905891df7f200af4d266be424fd811a177b\",\"idem\":\"9eb48162c46e5e62682b582b9a0c903c4ffef19cddfb7329278062dd816b69e5\",\"mono_ms\":28492,\"pid\":436783,\"prev\":\"25925a1ae728603b3008309758a0f49a234451ea7e86ff250268aced10ef1aaf\",\"run_id\":\"20261219T195325-32a0\",\"seq\":71,\"step\":\"P12\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:25.057+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.start\",\"hash\":\"28149fa5294aea6c463e6527b52d1670b9230a4341e69e4fdf5d0178186f9fbd\",\"idem\":\"f9db10c349a1636eab5aeef901f7d3a8b53fe8554cc48849babcfd7d2d546afb\",\"mono_ms\":28509,\"pid\":436783,\"prev\":\"c89be972bae07ba9c250e5e033fc9905891df7f200af4d266be424fd811a177b\",\"run_id\":\"20261219T195325-32a0\",\"seq\":72,\"step\":\"P14\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:25.073+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\"},\"event\":\"step.done\",\"hash\":\"534d4311d925297d0431fef5c871c0a3d8008ebf1e26bf9946bc928b8f759b41\",\"idem\":\"f9db10c349a1636eab5aeef901f7d3a8b53fe8554cc48849babcfd7d2d546afb\",\"mono_ms\":28570,\"pid\":436783,\"prev\":\"28149fa5294aea6c463e6527b52d1670b9230a4341e69e4fdf5d0178186f9fbd\",\"run_id\":\"20261219T195325-32a0\",\"seq\":73,\"step\":\"P14\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:25.135+05:30\",\"v\":1}",
+    "{\"actor\":\"clerk\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\",\"reasons\":[],\"verdict\":\"WOULD_MERGE\"},\"event\":\"task.verdict\",\"hash\":\"67ac74586c3484d9bb652d2d8cc6f1aac07956e8a4205f1a1bfb5a864374e94b\",\"mono_ms\":28586,\"pid\":436783,\"prev\":\"534d4311d925297d0431fef5c871c0a3d8008ebf1e26bf9946bc928b8f759b41\",\"run_id\":\"20261219T195325-32a0\",\"seq\":74,\"step\":\"P14\",\"task_id\":\"1b0dcc148bc3\",\"ts\":\"2026-12-19T20:15:25.151+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\",\"reason\":\"pacing\",\"until_ms\":1797692607203},\"event\":\"idle\",\"hash\":\"d1880fe1f5a2db4d483b3d7839f4266fa142d8c99ef0e956e933b2a1b6fafae8\",\"mono_ms\":28705,\"pid\":436783,\"prev\":\"67ac74586c3484d9bb652d2d8cc6f1aac07956e8a4205f1a1bfb5a864374e94b\",\"run_id\":\"20261219T195325-32a0\",\"seq\":75,\"ts\":\"2026-12-19T20:15:25.270+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019207663616,\"free_memory_bytes\":10895048704,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:15:25.270+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"pacing\"},\"event\":\"heartbeat\",\"hash\":\"80d99ac1cf10c31133e601b504b84e9c3b68178e162ac3ede2b56beac87e655b\",\"mono_ms\":304642,\"pid\":436783,\"prev\":\"d1880fe1f5a2db4d483b3d7839f4266fa142d8c99ef0e956e933b2a1b6fafae8\",\"run_id\":\"20261219T195325-32a0\",\"seq\":76,\"ts\":\"2026-12-19T20:20:01.206+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019194953728,\"free_memory_bytes\":10774147072,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:15:25.270+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"pacing\"},\"event\":\"heartbeat\",\"hash\":\"d868a4ad188a4e7a210fe350371dbacf4d6c802143d7e6612ffb81222047b6c6\",\"mono_ms\":604641,\"pid\":436783,\"prev\":\"80d99ac1cf10c31133e601b504b84e9c3b68178e162ac3ede2b56beac87e655b\",\"run_id\":\"20261219T195325-32a0\",\"seq\":77,\"ts\":\"2026-12-19T20:25:01.205+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019178037248,\"free_memory_bytes\":10206113792,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:15:25.270+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"pacing\"},\"event\":\"heartbeat\",\"hash\":\"b92dc896f907f9263ce0adcf3438b7583c86cd9ac0319908bbb4117b8bcd0801\",\"mono_ms\":904634,\"pid\":436783,\"prev\":\"d868a4ad188a4e7a210fe350371dbacf4d6c802143d7e6612ffb81222047b6c6\",\"run_id\":\"20261219T195325-32a0\",\"seq\":78,\"ts\":\"2026-12-19T20:30:01.199+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\",\"reason\":\"planned_end_near\",\"until_ms\":1797693805170},\"event\":\"idle\",\"hash\":\"b77c5a8cf6f543dab5661fffda813dc0a1252281f4262784a430aedbd3adb0b9\",\"mono_ms\":1110765,\"pid\":436783,\"prev\":\"b92dc896f907f9263ce0adcf3438b7583c86cd9ac0319908bbb4117b8bcd0801\",\"run_id\":\"20261219T195325-32a0\",\"seq\":79,\"ts\":\"2026-12-19T20:33:27.329+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019173113856,\"free_memory_bytes\":10177327104,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:33:27.329+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"planned_end_near\"},\"event\":\"heartbeat\",\"hash\":\"e1d097511c43ef71108015addfd5c86ec16c98dadbaa9bdd4a3500baedb16099\",\"mono_ms\":1204631,\"pid\":436783,\"prev\":\"b77c5a8cf6f543dab5661fffda813dc0a1252281f4262784a430aedbd3adb0b9\",\"run_id\":\"20261219T195325-32a0\",\"seq\":80,\"ts\":\"2026-12-19T20:35:01.195+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019187851264,\"free_memory_bytes\":11079753728,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:33:27.329+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"planned_end_near\"},\"event\":\"heartbeat\",\"hash\":\"634d040798073cae6cc30983e13d2cc1f29d4be8091c72a37fe6bd54fdf7e218\",\"mono_ms\":1504641,\"pid\":436783,\"prev\":\"e1d097511c43ef71108015addfd5c86ec16c98dadbaa9bdd4a3500baedb16099\",\"run_id\":\"20261219T195325-32a0\",\"seq\":81,\"ts\":\"2026-12-19T20:40:01.206+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019187851264,\"free_memory_bytes\":11080126464,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:33:27.329+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"planned_end_near\"},\"event\":\"heartbeat\",\"hash\":\"57c15911f80c02bc301377502fa11b026e8e2b1ecf0a1765e3026ce556753078\",\"mono_ms\":1804639,\"pid\":436783,\"prev\":\"634d040798073cae6cc30983e13d2cc1f29d4be8091c72a37fe6bd54fdf7e218\",\"run_id\":\"20261219T195325-32a0\",\"seq\":82,\"ts\":\"2026-12-19T20:45:01.204+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"allowance\":{\"5h\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":5200},\"week\":{\"at_ms\":1797691424647,\"reset_ms\":null,\"source\":\"estimated\",\"used_basis_points\":6100}},\"available_cpus\":8,\"free_disk_bytes\":1019187851264,\"free_memory_bytes\":11081367552,\"process_start_ticks\":\"2829302\",\"since\":\"2026-12-19T20:33:27.329+05:30\",\"step\":null,\"task_id\":null,\"waiting_for\":\"planned_end_near\"},\"event\":\"heartbeat\",\"hash\":\"29b9f83f15e8809d7e88ddb3d2165ce554e61ca21c1bb1b798f83412b311a498\",\"mono_ms\":2104640,\"pid\":436783,\"prev\":\"57c15911f80c02bc301377502fa11b026e8e2b1ecf0a1765e3026ce556753078\",\"run_id\":\"20261219T195325-32a0\",\"seq\":83,\"ts\":\"2026-12-19T20:50:01.205+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"process_start_ticks\":\"2829302\",\"reason\":\"planned_end\",\"window_id\":\"63b6780b-3b4d-4688-a983-91ee65f6e9d6\"},\"event\":\"unattended.end\",\"hash\":\"67408c3988ca6beee4b68dea2226ee3c753ce43486cbb703b673606d184937cd\",\"mono_ms\":2308727,\"pid\":436783,\"prev\":\"29b9f83f15e8809d7e88ddb3d2165ce554e61ca21c1bb1b798f83412b311a498\",\"run_id\":\"20261219T195325-32a0\",\"seq\":84,\"ts\":\"2026-12-19T20:53:25.292+05:30\",\"v\":1}",
+    "{\"actor\":\"system\",\"boot\":\"6afa4ee2-991c-4845-a34f-0260c729239d\",\"data\":{\"main_end_sha\":\"2224255c4acc594d734cef0bbc83360452a67983\",\"process_start_ticks\":\"2829302\"},\"event\":\"run.end\",\"hash\":\"f9aa2ba33430c18266747f4f6f11c8efeeab9ff17f6998656eac4952189653c5\",\"mono_ms\":2309182,\"pid\":436783,\"prev\":\"67408c3988ca6beee4b68dea2226ee3c753ce43486cbb703b673606d184937cd\",\"run_id\":\"20261219T195325-32a0\",\"seq\":85,\"ts\":\"2026-12-19T20:53:25.747+05:30\",\"v\":1}"
+  ]
+}

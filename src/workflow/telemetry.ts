@@ -10,26 +10,35 @@ import { planDir, planEnd, type NightPlan } from "./plan.js";
 import { grace } from "./schedule.js";
 import { diskBytes, type NightClock } from "./services.js";
 
-type Main = { date: string; sha: string };
 export async function timeCheck(
   store: RunStore,
   clock: NightClock,
-  main: Main,
+  readDate: () => Promise<string>,
 ) {
+  const date = await readDate().catch(() => null);
+  if (!date) {
+    await store.append({
+      actor: "system",
+      event: "error",
+      data: { reason: "github_time_unavailable" },
+    });
+    return false;
+  }
   await store.append({
     actor: "system",
     event: "time.check",
     data: {
       local_time: formatIst(new Date(clock.now())),
-      github_date: main.date,
+      github_date: date,
     } satisfies TimeCheckData,
   });
+  return true;
 }
 export type Observe = {
   plan: NightPlan;
   store: RunStore;
   clock: NightClock;
-  main(): Promise<Main>;
+  clockDate(): Promise<string>;
   disk?: typeof diskBytes;
   signal: AbortSignal;
 };
@@ -55,15 +64,8 @@ export async function observe(options: Observe) {
         Math.max(1, Math.floor((clock.now() - beat) / heartbeatMs) + 1);
     }
     if (clock.now() >= check) {
-      const main = await options.main().catch(() => null);
-      if (main) await timeCheck(store, clock, main);
-      else
-        await store.append({
-          actor: "system",
-          event: "error",
-          data: { reason: "github_time_unavailable" },
-        });
-      check = clock.now() + (main ? hour : heartbeatMs);
+      const checked = await timeCheck(store, clock, options.clockDate);
+      check = clock.now() + (checked ? hour : heartbeatMs);
     }
   }
 }

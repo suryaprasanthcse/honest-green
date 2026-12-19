@@ -18,6 +18,7 @@ import {
   diskBytes,
   nightClock,
   readMain,
+  readClockDate,
   type NightClock,
 } from "./services.js";
 import { cleanupSettledTask, executeTask, type TaskServices } from "./task.js";
@@ -212,25 +213,19 @@ async function windowRun(
   launch: Launch,
   deps: RunDeps,
   main: ReadMain,
-  initial: Awaited<ReturnType<typeof readMain>> | undefined,
 ) {
   const clock = deps.clock ?? nightClock;
   const active = await begin(store, await history(planDir(plan)), launch);
   if (!active.ended) {
-    const sample = initial ?? (await main().catch(() => null));
-    if (sample) await timeCheck(store, clock, sample);
-    else
-      await store.append({
-        actor: "system",
-        event: "error",
-        data: { reason: "github_time_unavailable" },
-      });
+    const clockDate = () =>
+      readClockDate(boundedFetch(deps.fetch ?? globalThis.fetch));
+    await timeCheck(store, clock, clockDate);
     const stop = new AbortController();
     const telemetry = observe({
       plan,
       store,
       clock,
-      main,
+      clockDate,
       signal: stop.signal,
       ...(deps.disk ? { disk: deps.disk } : {}),
     });
@@ -268,7 +263,6 @@ export async function runNight(
       plan.config.fork,
       boundedFetch(deps.fetch ?? globalThis.fetch, signal),
     );
-  let initial: Awaited<ReturnType<typeof readMain>> | undefined;
   const dir = planDir(plan);
   const store = await openRunStore({
     runDir: dir,
@@ -283,7 +277,7 @@ export async function runNight(
         ...(launch.source ? { restart_source: launch.source } : {}),
       };
       if (prior.length) return evidence;
-      initial = await main();
+      const initial = await main();
       return {
         ...evidence,
         fork: plan.config.fork,
@@ -295,7 +289,7 @@ export async function runNight(
     },
   });
   try {
-    await windowRun(plan, store, launch, pinnedDeps, main, initial);
+    await windowRun(plan, store, launch, pinnedDeps, main);
   } finally {
     await store.close();
   }

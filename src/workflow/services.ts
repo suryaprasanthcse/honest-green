@@ -36,17 +36,25 @@ export function boundedFetch(
       ]),
     });
 }
+const githubHeaders = {
+  accept: "application/vnd.github+json",
+  "user-agent": "honest-green-nightshift",
+};
+export async function readClockDate(fetcher: typeof fetch): Promise<string> {
+  const response = await fetcher("https://api.github.com/rate_limit", {
+    method: "GET",
+    cache: "no-store",
+    headers: githubHeaders,
+  });
+  const date = response.headers.get("date");
+  if (!response.ok || !date || !Number.isFinite(Date.parse(date)))
+    throw new Error("GitHub clock read failed");
+  return date;
+}
 export async function readMain(fork: string, fetcher: typeof fetch) {
   const response = await fetcher(
     `https://api.github.com/repos/${fork}/commits/${policy.mainBranch}`,
-    {
-      method: "GET",
-      cache: "no-store",
-      headers: {
-        accept: "application/vnd.github+json",
-        "user-agent": "honest-green-nightshift",
-      },
-    },
+    { method: "GET", cache: "no-store", headers: githubHeaders },
   );
   if (!response.ok) throw new Error("GitHub main read failed");
   const date = response.headers.get("date");
