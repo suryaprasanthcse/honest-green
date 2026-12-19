@@ -1,0 +1,3 @@
+tirion: session sess_8dc5e625e678a84b
+error: quota exhausted; resets in 13m (2026-12-19 07:58)
+  next: your allowance with the provider is used up until it resets in 13m: continue it in the session with `tirion --resume sess_8dc5e625e678a84b` once it does, or now on another provider's model with `tirion --resume sess_8dc5e625e678a84b --build-provider-profile <profile> --build-base-model <id>`

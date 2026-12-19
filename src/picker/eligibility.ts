@@ -6,7 +6,7 @@ import type {
   EligibilityReason,
 } from "./types.js";
 
-function frozen(path: string): boolean {
+export function frozen(path: string): boolean {
   const parts = path.split("/");
   return (
     (policy.frozenDotFiles && parts.some((part) => part.startsWith("."))) ||

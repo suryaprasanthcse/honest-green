@@ -43,7 +43,7 @@ export interface StepContext {
   hooks?: WriteHooks;
 }
 
-function matches(
+export function matchesStepEnvelope(
   value: unknown,
   identity: StepIdentity,
 ): value is StepEnvelope<JsonValue> {
@@ -54,6 +54,7 @@ function matches(
     value.idem_key === identity.idemKey &&
     value.input_sha256 === identity.inputSha256 &&
     value.step === identity.step &&
+    value.step_version === identity.version &&
     value.step_version === identity.version &&
     value.task_id === identity.taskId &&
     typeof value.started_at === "string" &&
@@ -76,7 +77,7 @@ async function readSaved<T extends JsonValue>(
   }
   try {
     const value: unknown = JSON.parse(text);
-    if (!matches(value, key.identity)) return null;
+    if (!matchesStepEnvelope(value, key.identity)) return null;
     canonicalJson(value.output);
     return { output: key.decode(redactor.json(value.output)) };
   } catch {

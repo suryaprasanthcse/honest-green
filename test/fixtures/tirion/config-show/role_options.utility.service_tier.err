@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "command": "config.show",
+  "error": {
+    "kind": "not_found",
+    "message": "no config keys named \"role_options.utility.service_tier\" — did you mean role_options.build.service_tier, role_options.plan.service_tier, or role_options.ask.service_tier?",
+    "next": "list available config keys with `tirion config schema`"
+  }
+}

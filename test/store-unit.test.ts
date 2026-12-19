@@ -267,7 +267,7 @@ describe("run lifecycle", () => {
     for (const summary of [
       "unattended run started",
       "0 merge candidates, 0 report only",
-      "quota reset; resumed after 5 min",
+      "retrying after waiting 5 min",
       "verdict REFUSED",
       "merged abcdef0",
       "recovered merge abcdef0",

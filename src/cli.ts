@@ -16,6 +16,8 @@ import {
   type VerifyCommandDependencies,
 } from "./store/verify-command.js";
 
+import { fixOneCommand, type FixOneDeps } from "./fixer/fix-one.js";
+
 export type CommandRunner = (args: string[]) => number;
 export interface DispatchDependencies {
   doctorCommand?: (output: (line: string) => void) => number;
@@ -23,6 +25,7 @@ export interface DispatchDependencies {
   doctorOptions?: DoctorOptions;
   scanOptions?: ScanOptions;
   verifyOptions?: VerifyCommandDependencies;
+  fixOneOptions?: FixOneDeps;
 }
 function stdinIsClosed(): boolean {
   try {
@@ -98,6 +101,8 @@ export function dispatch(
   if (command === "verify-run")
     return verifyCommand(rest, output, dependencies.verifyOptions);
   if (command === "intake") return runIntake(rest, output);
+  if (command === "fix-one")
+    return fixOneCommand(rest, output, dependencies.fixOneOptions);
   if (command === "doctor") {
     return (
       dependencies.doctorCommand?.(output) ??
@@ -115,7 +120,7 @@ export function dispatch(
     return 2;
   }
   output(
-    "Usage: nightshift <doctor|intake|run|resume|verify-run|bench|gate-fuzz|plug-test|secrets-scan|report>",
+    "Usage: nightshift <doctor|intake|fix-one|run|resume|verify-run|bench|gate-fuzz|plug-test|secrets-scan|report>",
   );
   return 2;
 }

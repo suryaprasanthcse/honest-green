@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_4185fa5bd55799f0",
+  "outcome": {
+    "status": "incomplete",
+    "reason": "recovery_exhausted"
+  },
+  "exit_code": 1,
+  "exit_classification": "incomplete",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "stop_reason": "end_turn",
+  "incomplete": {
+    "reason": "recovery_exhausted",
+    "had_tool_successes": true
+  },
+  "tools": {
+    "calls": 28,
+    "successes": 22,
+    "errors": 6,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "turn": {
+      "input_tokens": 630501,
+      "output_tokens": 4060,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 586152,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 12298,
+      "subscription_covered_usd_micros": 12298,
+      "usd_origin": "local_estimate",
+      "priced_provider_calls": 20,
+      "provider_request_attempts": 20,
+      "provider_tool_items_raw": 56,
+      "provider_tool_calls_effective": 28,
+      "provider_tool_aliases_reconciled": 28
+    },
+    "session": {
+      "input_tokens": 630501,
+      "output_tokens": 4060,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 586152,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 12298,
+      "subscription_covered_usd_micros": 12298,
+      "usd_origin": "local_estimate",
+      "priced_provider_calls": 20,
+      "provider_request_attempts": 20,
+      "provider_tool_items_raw": 56,
+      "provider_tool_calls_effective": 28,
+      "provider_tool_aliases_reconciled": 28
+    }
+  },
+  "provider": "openai_codex",
+  "configured_model": "gpt-6-luna",
+  "model_steps": 20,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "effective_restrictions": {
+    "max_model_requests": 150,
+    "no_subagents": true,
+    "no_memory_auto_save": true
+  }
+}

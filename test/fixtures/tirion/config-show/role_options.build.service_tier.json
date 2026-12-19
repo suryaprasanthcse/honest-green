@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "command": "config.show",
+  "data": {
+    "field": "role_options.build.service_tier",
+    "value": "—",
+    "source": "default",
+    "source_path": null,
+    "source_section": null,
+    "apply": "next prompt",
+    "toml_only": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "command": "config.show",
+  "data": {
+    "field": "roles.build",
+    "value": "profile:chatgpt/gpt-6.2-sol",
+    "source": "user",
+    "source_path": "/home/operator/hg-work/tirion-home/config/user-settings.toml",
+    "source_section": null,
+    "apply": "next prompt",
+    "toml_only": false
+  }
+}

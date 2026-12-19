@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_8dc5e625e678a84b",
+  "outcome": {
+    "status": "failed"
+  },
+  "exit_code": 1,
+  "exit_classification": "failure",
+  "tools": {
+    "calls": 1,
+    "successes": 1,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "turn": {
+      "input_tokens": 132586,
+      "output_tokens": 99,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 266162,
+      "subscription_covered_usd_micros": 266162,
+      "usd_origin": "local_estimate",
+      "priced_provider_calls": 1,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 3,
+      "provider_tool_items_raw": 2,
+      "provider_tool_calls_effective": 1,
+      "provider_tool_aliases_reconciled": 1
+    },
+    "session": {
+      "input_tokens": 19986776,
+      "output_tokens": 104799,
+      "reasoning_output_tokens": 22725,
+      "cached_input_tokens": 19583790,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 3812287,
+      "subscription_covered_usd_micros": 3812287,
+      "usd_origin": "local_estimate",
+      "priced_provider_calls": 125,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 127,
+      "provider_tool_items_raw": 292,
+      "provider_tool_calls_effective": 146,
+      "provider_tool_aliases_reconciled": 146
+    }
+  },
+  "provider": "openai_codex",
+  "configured_model": "gpt-6.2-sol",
+  "model_steps": 1,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "error": "quota exhausted; resets in 13m (2026-12-19 07:58)",
+  "effective_restrictions": {
+    "max_model_requests": 150,
+    "no_subagents": true,
+    "no_memory_auto_save": true
+  }
+}

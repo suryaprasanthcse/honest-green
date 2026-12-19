@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "command": "config.show",
+  "data": {
+    "field": "roles.utility",
+    "value": "profile:chatgpt/gpt-6-luna",
+    "source": "user",
+    "source_path": "/home/operator/hg-work/tirion-home/config/user-settings.toml",
+    "source_section": null,
+    "apply": "next prompt",
+    "toml_only": false
+  }
+}

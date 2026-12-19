@@ -24,9 +24,13 @@ const summaries: Partial<
     `recovered merge ${field(event, "merge_sha").slice(0, 7)}`,
   "run.resumed": (event) =>
     `process stopped; resumed after ${field(event, "gap_seconds")} s`,
-  "quota.wait": (event) => `waiting for ${field(event, "window")} quota reset`,
+  "quota.wait": (event) => {
+    if (event.data.guess === true)
+      return "possible usage limit; waiting before retry";
+    return `waiting for ${field(event, "window")} quota reset`;
+  },
   "quota.resume": (event) =>
-    `quota reset; resumed after ${field(event, "minutes_waited")} min`,
+    `retrying after waiting ${field(event, "minutes_waited")} min`,
 };
 
 export function renderHumanLog(events: readonly RunEvent[]): string {

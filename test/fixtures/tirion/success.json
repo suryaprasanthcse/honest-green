@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_78b7f0d4b87f378d",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 4,
+    "successes": 4,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "fail-on-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "turn": {
+      "input_tokens": 39109,
+      "output_tokens": 402,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 28710,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 27687,
+      "subscription_covered_usd_micros": 27687,
+      "usd_origin": "local_estimate",
+      "priced_provider_calls": 4,
+      "provider_request_attempts": 4,
+      "provider_tool_items_raw": 6,
+      "provider_tool_calls_effective": 3,
+      "provider_tool_aliases_reconciled": 3
+    },
+    "session": {
+      "input_tokens": 39109,
+      "output_tokens": 402,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 28710,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 27687,
+      "subscription_covered_usd_micros": 27687,
+      "usd_origin": "local_estimate",
+      "priced_provider_calls": 4,
+      "provider_request_attempts": 4,
+      "provider_tool_items_raw": 6,
+      "provider_tool_calls_effective": 3,
+      "provider_tool_aliases_reconciled": 3
+    }
+  },
+  "provider": "openai_codex",
+  "configured_model": "gpt-6.2-sol",
+  "effective_model": "gpt-6.2-sol",
+  "model_steps": 4,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "effective_restrictions": {
+    "max_model_requests": 12,
+    "no_subagents": true,
+    "no_memory_auto_save": true
+  }
+}
