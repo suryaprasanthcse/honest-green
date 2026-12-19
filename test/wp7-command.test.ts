@@ -13,6 +13,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { nightCommand } from "../src/workflow/command.js";
 import { history } from "../src/workflow/history.js";
 import { findPlan, planDir, safeConfig } from "../src/workflow/plan.js";
+import { openRunStore } from "../src/store/run-store.js";
 import { plugCommand } from "../src/workflow/plug.js";
 import * as run from "../src/workflow/run.js";
 
@@ -113,6 +114,7 @@ it("pins and announces a night, then resumes the pinned plan and cleans up signa
     const plan = await findPlan({ root: config["runs-root"] });
     expect(lines).toEqual([
       `nightshift run: ${planDir(plan)}`,
+      `Morning report failed; repeat: nightshift report ${plan.id} --runs-root '${config["runs-root"]}'`,
       `nightshift finished: ${plan.id}`,
     ]);
     expect(plan).toMatchObject({
@@ -174,6 +176,34 @@ it("pins and announces a night, then resumes the pinned plan and cleans up signa
     await expect(findPlan({ root: config["runs-root"] })).rejects.toThrow(
       "incompatible",
     );
+    await writeFile(
+      join(planDir(plan), "night-plan.json"),
+      JSON.stringify(plan),
+    );
+    probe.mockImplementationOnce(async () => {
+      const store = await openRunStore({
+        runDir: planDir(plan),
+        runId: plan.id,
+        launch: { stdin_closed: true },
+      });
+      try {
+        await store.append({
+          actor: "system",
+          event: "run.end",
+          data: { main_end_sha: "a".repeat(40) },
+        });
+      } finally {
+        await store.close();
+      }
+    });
+    lines.length = 0;
+    expect(await nightCommand("resume", [plan.id, "--config", file], out)).toBe(
+      0,
+    );
+    expect(lines.at(-2)).toBe(`Morning report: ${planDir(plan)}/report.md`);
+    expect(
+      await readFile(join(planDir(plan), "report.md"), "utf8"),
+    ).not.toMatch(/run not finished/iu);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

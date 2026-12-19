@@ -1,0 +1,40 @@
+# Morning report, 2026-12-19 · run 20261219T195325-32a0 · Watch-only: nothing was merged
+
+Remote checks skipped offline; 0 merged, 2 would merge, 0 refused, 0 deferred.
+
+**Mode:** watch-only    **Unattended:** 1h00m, 19:53 to 20:53 IST
+**Merged:** 0   **Would merge:** 2   **Refused:** 0   **Deferred:** 0   **Not started:** 52
+
+## Needs you
+- Nothing
+
+## What went wrong
+- 19:53 IST — process crash resumed after 16 seconds; orphan process stopped.
+- 20:15 IST — process crash resumed after 13 seconds.
+
+## Merged
+| Time | Issue | File | Pull request | Commit | Tests before → after | Confirmed by SonarQube |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## Refused
+| Time | Issue | File | Codes | In plain words | SonarQube result on its own |
+| --- | --- | --- | --- | --- | --- |
+
+## Would have merged
+| Issue | File | Pull request | Why it was not merged |
+| --- | --- | --- | --- |
+| python:S1192, line 15 — Repeated string literal | arrow/formatter.py | [PR](https://github.com/suryaprasanthcse/arrow/pull/5) | Passed checks; watch-only mode does not merge. |
+| python:S117, line 784 — Local variable naming | arrow/arrow.py | [PR](https://github.com/suryaprasanthcse/arrow/pull/6) | Passed checks; this rule is report-only even in merge mode. |
+
+## Weak spots in tonight's evidence
+- SonarQube did not evaluate coverage or duplication on 2 of 2 changes with saved gate conditions.
+- 0 hours had no outside timestamp.
+
+## Budget
+Model: chatgpt, gpt-6.2-sol. 5-hour window: 50% used at the start (typed), 52% used at the end (estimated). Weekly window: 60% used at the start (typed), 61% used at the end (estimated).
+Time waiting for the allowance: 0h00m. Time holding merges: 0h00m. Time idle: 0h55m.
+
+## Check it yourself
+From this run's folder:
+`nightshift verify-run 20261219T195325-32a0 --min-hours 0.99 --runs-root .. --offline` gave: V1 (chain) PASS · V2 (sequence) PASS · V3 (duration) PASS for the planned 1h00m; a full night needs 6h · V4 (gaps) PASS · V5 (unattended) PASS · V6 (duplicates) PASS · V7 (accounting) PASS
+V8 (merges) and V9 (timestamps) skipped offline

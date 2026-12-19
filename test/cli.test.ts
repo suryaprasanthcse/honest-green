@@ -23,12 +23,10 @@ describe("CLI dispatch", () => {
     expect(await dispatch(["intake"], (line) => lines.push(line))).toBe(2);
     expect(lines[0]).toContain("requires --fork");
   });
-  it("dispatches each placeholder as specified", () => {
-    for (const command of ["report"]) {
-      const lines: string[] = [];
-      expect(dispatch([command], (line) => lines.push(line))).toBe(2);
-      expect(lines).toEqual(["not implemented"]);
-    }
+  it("dispatches report and rejects missing report arguments", async () => {
+    const lines: string[] = [];
+    expect(await dispatch(["report"], (line) => lines.push(line))).toBe(2);
+    expect(lines[0]).toContain("nightshift report");
     expect(dispatch(["bench"], () => undefined)).toBeInstanceOf(Promise);
   });
   it.each(["run", "resume"])(
@@ -151,6 +149,12 @@ describe("CLI dispatch", () => {
     expect(output).toHaveLength(9);
     expect(output.at(-2)).toContain("V8 SKIPPED");
     expect(output.at(-1)).toContain("V9 SKIPPED");
+    const custom = join(cwd, "archive", runId);
+    mkdirSync(custom, { recursive: true });
+    saveFixture(custom, evidenceFixture());
+    expect(
+      await dispatchVerify(runId, "--runs-root", "archive", "--offline"),
+    ).toBe(0);
     const online: string[] = [];
     expect(
       await dispatch(["verify-run", runId], (line) => online.push(line), {
@@ -184,6 +188,7 @@ describe("CLI dispatch", () => {
       [runId, "--min-hours", "x"],
       [runId, "--offline", "--offline"],
       [runId, "--bogus", "1"],
+      [runId, "--runs-root", "--offline"],
     ]) {
       expect(await dispatchVerify(...args)).toBe(2);
     }

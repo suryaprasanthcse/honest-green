@@ -424,8 +424,8 @@ it("records a failed hourly time check and keeps the observer cancellable", asyn
       plan,
       store,
       clock,
-      main: async () => {
-        throw new Error("fixture GitHub outage");
+      clockDate: async () => {
+        throw new Error("fixture GitHub clock outage");
       },
       disk: async () => 20 * 1024 ** 3,
       signal: controller.signal,
@@ -479,7 +479,7 @@ it("stops the heartbeat when unattended work passes the grace deadline", async (
       plan,
       store,
       clock,
-      main: async () => ({ date: "fixture", sha: base }),
+      clockDate: async () => "fixture",
       disk: async () => 20 * 1024 ** 3,
       signal: controller.signal,
     });
@@ -898,7 +898,7 @@ it("skips idle Sonar rechecks for an explicitly pinned source", async () => {
       plan.id,
       false,
     );
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(3);
     expect((await history(dir)).at(-1)?.event).toBe("run.end");
   });
 });
@@ -1104,10 +1104,7 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
     const github = vi
       .fn()
       .mockRejectedValueOnce(new Error("offline"))
-      .mockResolvedValue({
-        date: new Date(startedMs).toUTCString(),
-        sha: base,
-      });
+      .mockResolvedValue(new Date(startedMs).toUTCString());
     const taskId = queue[0]!.task_id;
     const waitFor = async (event: string, count = 1) => {
       const until = performance.now() + 700;
@@ -1123,7 +1120,7 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
       plan,
       store,
       clock,
-      main: github,
+      clockDate: github,
       signal: controller.signal,
     });
     void observer.catch(() => undefined);

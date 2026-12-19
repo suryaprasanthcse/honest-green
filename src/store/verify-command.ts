@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { loadSecrets } from "../config/secrets.js";
 import { runIdPattern } from "./keys.js";
 import { createRemoteEvidence } from "./remote-evidence.js";
@@ -9,14 +9,17 @@ import {
 } from "./verify.js";
 
 const usage =
-  "Usage: nightshift verify-run <run_id> [--min-hours N] [--max-gap-min N] [--offline]";
+  "Usage: nightshift verify-run <run_id> [--min-hours N] [--max-gap-min N] [--runs-root <dir>] [--offline]";
 export interface VerifyCommandDependencies {
   cwd?: string;
   evidence?: VerificationEvidence;
   verify?: typeof verifyRun;
 }
 
-type Args = Pick<VerifyOptions, "runId" | "minHours" | "maxGapMin" | "offline">;
+type Args = Pick<
+  VerifyOptions,
+  "runId" | "minHours" | "maxGapMin" | "offline"
+> & { runsRoot?: string };
 function parse([runId, ...flags]: string[]): Args | undefined {
   if (!runId || !runIdPattern.test(runId)) return;
   const result: Args = { runId };
@@ -29,6 +32,12 @@ function parse([runId, ...flags]: string[]): Args | undefined {
       result.offline = true;
       continue;
     }
+    if (flag === "--runs-root") {
+      const root = flags.shift();
+      if (!root || root.startsWith("--")) return;
+      result.runsRoot = root;
+      continue;
+    }
     const arg = flags.shift();
     if (!arg || !/^\d+(?:\.\d+)?$/u.test(arg) || !Number.isFinite(Number(arg)))
       return;
@@ -39,10 +48,13 @@ function parse([runId, ...flags]: string[]): Args | undefined {
   return result;
 }
 
-function remote(cwd: string): VerificationEvidence {
+export function createVerifyEvidence(
+  cwd: string,
+  fetcher: typeof fetch = globalThis.fetch,
+): VerificationEvidence {
   const { SONAR_TOKEN } = loadSecrets(join(cwd, ".env"));
   return createRemoteEvidence({
-    fetch: globalThis.fetch,
+    fetch: fetcher,
     ...(SONAR_TOKEN ? { sonarToken: SONAR_TOKEN } : {}),
   });
 }
@@ -61,11 +73,11 @@ export async function verifyCommand(
   try {
     const results = await (dependencies.verify ?? verifyRun)({
       ...options,
-      runDir: join(cwd, "runs", options.runId),
+      runDir: resolve(cwd, options.runsRoot ?? "runs", options.runId),
       warning: output,
       ...(options.offline
         ? {}
-        : { evidence: dependencies.evidence ?? remote(cwd) }),
+        : { evidence: dependencies.evidence ?? createVerifyEvidence(cwd) }),
     });
     for (const result of results)
       output(`${result.id} ${result.status} — ${result.detail}`);

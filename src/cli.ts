@@ -21,6 +21,7 @@ import { fixOneCommand, type FixOneDeps } from "./fixer/fix-one.js";
 import { witnessOneCommand } from "./witness/witness-one.js";
 import { gateFuzzCommand } from "./gatekeeper/fuzz.js";
 import { runBenchmark } from "./bench/runner.js";
+import { reportCommand } from "./report/report.js";
 
 export type CommandRunner = (args: string[]) => number;
 export interface DispatchDependencies {
@@ -88,7 +89,7 @@ async function runIntake(
   }
 }
 
-const placeholders = new Set(["report"]);
+const placeholders = new Set<string>();
 const localCommands = new Map<
   string | undefined,
   (
@@ -158,6 +159,7 @@ export function dispatch(
   const [command, ...rest] = args;
   if (command === "verify-run")
     return verifyCommand(rest, output, dependencies.verifyOptions);
+  if (command === "report") return reportCommand(rest, output);
   if (command === "intake") return runIntake(rest, output);
   const local = localCommands.get(command);
   if (local) return local(rest, output, dependencies);

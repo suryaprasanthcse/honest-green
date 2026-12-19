@@ -18,6 +18,7 @@ export default tseslint.config(
       "src/gatekeeper/**/*.ts",
       "src/tools/**/*.ts",
       "src/workflow/**/*.ts",
+      "src/report/**/*.ts",
       "src/bench/**/*.ts",
       "src/config/policy.ts",
       "src/cli.ts",

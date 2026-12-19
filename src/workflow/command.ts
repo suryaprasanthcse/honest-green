@@ -1,3 +1,9 @@
+import {
+  AgentWorkflowRunner,
+  OmegaRuntime,
+  ToolRegistry,
+  type AgentWorkflow,
+} from "@future-agi/omega-core";
 import { policySha256 } from "../config/policy.js";
 import { launchInfo, readFixTemplate } from "../fixer/fix-one.js";
 import { closedStdin, gitIdentity } from "../fixer/local-options.js";
@@ -13,6 +19,46 @@ import {
 import { findPlan, planDir, safeConfig, savePlan } from "./plan.js";
 import { runNight, type RunDeps } from "./run.js";
 import { fixerDigest } from "./task.js";
+import { writeReport } from "../report/report.js";
+
+const reportStage: AgentWorkflow = {
+  id: "honest-green-report",
+  name: "Morning report",
+  version: "1",
+  nodes: [
+    { id: "report", kind: "tool", config: { tool: "report", arguments: {} } },
+  ],
+  entryNodeIds: ["report"],
+  edges: [],
+};
+
+async function runReport(dir: string, id: string) {
+  const tools = new ToolRegistry({ validateInput: true });
+  tools.register({
+    name: "report",
+    description: "Write the report from local run evidence",
+    inputSchema: { type: "object", additionalProperties: false },
+    async execute() {
+      const report = await writeReport(dir, id, {
+        offline: false,
+      });
+      if (!report.finished || report.brokenLog)
+        throw new Error("Unusable run log");
+      return { written: true };
+    },
+  });
+  const runner = new AgentWorkflowRunner({
+    runtime: new OmegaRuntime({ tools }),
+    journal: false,
+  });
+  const result = await runner.run(reportStage, { input: {} });
+  if (result.status !== "succeeded")
+    throw new Error("Morning report did not finish");
+}
+
+function quoteShell(value: string) {
+  return `'${value.replaceAll("'", "'\\''")}'`;
+}
 
 async function create(args: string[], deps: RunDeps) {
   const options = await runOptions(args);
@@ -81,6 +127,14 @@ export async function nightCommand(
       },
       deps,
     );
+    try {
+      await runReport(planDir(plan), plan.id);
+      output(`Morning report: ${planDir(plan)}/report.md`);
+    } catch {
+      output(
+        `Morning report failed; repeat: nightshift report ${plan.id} --runs-root ${quoteShell(plan.config["runs-root"])}`,
+      );
+    }
     output(`nightshift finished: ${plan.id}`);
     return 0;
   } catch (error) {

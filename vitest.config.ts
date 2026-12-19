@@ -17,6 +17,7 @@ export default defineConfig({
         "src/tools/**": { lines: 95, branches: 90 },
         "src/workflow/**": { lines: 95, branches: 90 },
         "src/bench/**": { lines: 90, branches: 90 },
+        "src/report/**": { lines: 95, branches: 90 },
       },
     },
   },
