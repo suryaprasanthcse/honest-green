@@ -119,6 +119,21 @@ it("pins only validated nonsecret flags, bounds percentages, and refuses ambiguo
     await savePlan({ ...plan, id: "20261220T223000-a122" });
     await expect(findPlan({ root })).rejects.toThrow("found 2");
     await expect(findPlan({ root, id: plan.id })).resolves.toEqual(plan);
+    await writeFile(
+      join(root, plan.id, "night-plan.json"),
+      JSON.stringify({ ...plan, policySha: "different-policy" }),
+    );
+    await expect(findPlan({ root, id: plan.id })).rejects.toThrow(
+      "incompatible",
+    );
+    await writeFile(
+      join(root, plan.id, "night-plan.json"),
+      JSON.stringify(plan),
+    );
+    await writeFile(join(root, plan.id, "events.jsonl"), "not-json\n");
+    await expect(findPlan({ root, id: plan.id })).rejects.toThrow(
+      "event history is corrupt",
+    );
     vi.stubEnv(killSwitch, "KP1");
     const log: string[] = [];
     for (const command of ["run", "resume"])

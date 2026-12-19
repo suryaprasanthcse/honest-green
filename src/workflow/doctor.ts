@@ -13,6 +13,7 @@ import { validateHome } from "../fixer/provider.js";
 import { profileName } from "../picker/intake-source.js";
 import { createSonarClient } from "../picker/sonar-client.js";
 import { isObject } from "../store/canonical-json.js";
+import { strictJson } from "../gatekeeper/strict-json.js";
 import { createSonar, mainSnapshot } from "../tools/sonar-check.js";
 import { createRunner } from "../witness/runner.js";
 import { preparePython, sandboxExec } from "../witness/sandbox.js";
@@ -52,7 +53,10 @@ const localProbes = {
   disk: diskBytes,
   credentials,
 };
-export type DoctorDeps = Partial<typeof localProbes> & { fetch?: typeof fetch };
+export type DoctorDeps = Partial<typeof localProbes> & {
+  fetch?: typeof fetch;
+  now?: () => number;
+};
 type Probes = typeof localProbes;
 function evaluate(output: (line: string) => void) {
   let pass = true;
@@ -132,14 +136,34 @@ async function githubPermissions(
     (key) => (parent.permissions as Record<string, unknown>)[key] === false,
   );
 }
-function signedIn(text: string) {
+function validOauthStatus(status: unknown, profile: string, now: number) {
   if (
-    /\b(?:not signed in|signed out|not logged in|logged out|not authenticated|unauthenticated)\b/iu.test(
-      text,
-    )
+    !isObject(status) ||
+    status.profile !== profile ||
+    status.status !== "ok" ||
+    status.effective_source !== "oauth" ||
+    status.oauth_configured !== true ||
+    !isObject(status.oauth_token) ||
+    typeof status.oauth_token.expires_at !== "string"
   )
     return false;
-  return /\b(?:signed in|logged in|authenticated)\b/iu.test(text);
+  const expiresAt = Date.parse(status.oauth_token.expires_at);
+  return Number.isFinite(expiresAt) && expiresAt >= now + 12 * 60 * 60 * 1000;
+}
+function signedIn(raw: string, profile: string, now: number) {
+  let value: unknown;
+  try {
+    value = strictJson(raw);
+  } catch {
+    return false;
+  }
+  if (!isObject(value) || value.schema !== 1 || value.command !== "auth.status")
+    return false;
+  if (!isObject(value.data) || !Array.isArray(value.data.statuses))
+    return false;
+  const statuses = value.data.statuses;
+  if (statuses.length !== 1) return false;
+  return validOauthStatus(statuses[0], profile, now);
 }
 async function onlineChecks(
   config: NightConfig,
@@ -147,19 +171,19 @@ async function onlineChecks(
   launch: ReturnType<typeof launchInfo>,
   probes: Probes,
   fetcher: typeof fetch,
+  now: () => number,
 ) {
   const { secrets } = probes.credentials();
   const fetch = boundedFetch(fetcher);
   await check("Tirion signed in", async () => {
     const { env, program } = await launch;
-    return signedIn(
-      await probes.show(
-        program,
-        ["auth", "status", "chatgpt"],
-        config["tirion-home"],
-        env,
-      ),
+    const raw = await probes.show(
+      program,
+      ["auth", "status", "chatgpt", "--json"],
+      config["tirion-home"],
+      env,
     );
+    return signedIn(raw, "chatgpt", now());
   });
   await check("Fork token can read fork without upstream write access", () =>
     githubPermissions(config, fetch, secrets.GITHUB_TOKEN_FORK),
@@ -259,6 +283,7 @@ export async function nightDoctor(
       launch,
       probes,
       deps.fetch ?? globalThis.fetch,
+      deps.now ?? Date.now,
     );
   else output("Online go/no-go checks: skipped (use --online)");
   return status();

@@ -93,6 +93,14 @@ it("archives a moved-base attempt once, never follows a retry symlink, and fetch
           ),
       },
     };
+    analysisSha = "b".repeat(40);
+    const unanalysed = {
+      ...files,
+      taskId: "abcdef012345",
+      prefix: "tasks/abcdef012345",
+    };
+    expect(await baseFor(unanalysed, plan, svc, signal)).toBeNull();
+    analysisSha = old;
     expect(await baseFor(files, plan, svc, signal)).toBe(old);
     expect(await sourceFor(files, plan, svc, old, signal)).toBe(
       plan.config.clone,

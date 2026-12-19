@@ -35,7 +35,9 @@ it("checks online readiness without exposing account or keys and never calls net
     await writeFile(file, JSON.stringify(config));
     const analyses = await fixture("services/sonar-analyses");
     const profile = await fixture("sonar/profiles");
-    let auth = `Signed in: ${account}`;
+    const authOk = await fixture("tirion/auth-status-ok");
+    const authSignedOut = await fixture("tirion/auth-status-signed-out");
+    let auth = JSON.stringify(authOk);
     let upstream: Response | null = null;
     let deniedFork: Response | null = null;
     let tokenAvailable = true;
@@ -72,7 +74,7 @@ it("checks online readiness without exposing account or keys and never calls net
       async (program, args) => {
         expect(program.startsWith("/")).toBe(true);
         if (args[0] === "auth") {
-          expect(args).toEqual(["auth", "status", "chatgpt"]);
+          expect(args).toEqual(["auth", "status", "chatgpt", "--json"]);
           return auth;
         }
         return "present";
@@ -80,6 +82,7 @@ it("checks online readiness without exposing account or keys and never calls net
     );
     const deps: DoctorDeps = {
       show,
+      now: () => Date.parse("2026-12-28T00:00:00Z"),
       fetch: fetcher,
       disk: async () => 12 * 1024 ** 3,
       credentials: () => ({
@@ -123,10 +126,81 @@ it("checks online readiness without exposing account or keys and never calls net
     const online = doctorArgs(["--online", "--config", file])!;
     expect(await nightDoctor(online, out, deps)).toBe(0);
     expect(lines).toContain("Tirion signed in: yes");
-    auth = `Not authenticated: ${account}`;
+    auth = JSON.stringify(authSignedOut);
     expect(await nightDoctor(online, out, deps)).toBe(1);
     expect(lines).toContain("Tirion signed in: no");
-    auth = `Signed in: ${account}`;
+    const authCase = (change: (status: Record<string, unknown>) => void) => {
+      const value = structuredClone(authOk) as {
+        data: { statuses: Array<Record<string, unknown>> };
+      };
+      change(value.data.statuses[0]!);
+      return JSON.stringify(value);
+    };
+    const rejected = [
+      [
+        "expired token",
+        authCase((status) => {
+          (status.oauth_token as Record<string, unknown>).expires_at =
+            "2026-12-27T23:59:59Z";
+        }),
+      ],
+      [
+        "token ending in 11 hours",
+        authCase((status) => {
+          (status.oauth_token as Record<string, unknown>).expires_at =
+            "2026-12-28T11:00:00Z";
+        }),
+      ],
+      [
+        'status "expired"',
+        authCase((status) => {
+          status.status = "expired";
+        }),
+      ],
+      [
+        "OAuth not configured",
+        authCase((status) => {
+          status.oauth_configured = false;
+        }),
+      ],
+      [
+        "other profile",
+        authCase((status) => {
+          status.profile = "other";
+        }),
+      ],
+      [
+        "API key source",
+        authCase((status) => {
+          status.effective_source = "api_key";
+        }),
+      ],
+      [
+        "two statuses",
+        JSON.stringify({
+          ...authOk,
+          data: {
+            ...authOk.data,
+            statuses: [...authOk.data.statuses, ...authOk.data.statuses],
+          },
+        }),
+      ],
+      ["broken JSON", "{"],
+      [
+        "duplicate JSON members",
+        JSON.stringify(authOk).replace(
+          '"status":"ok"',
+          '"status":"not_configured","status":"ok"',
+        ),
+      ],
+    ] as const;
+    for (const [name, response] of rejected) {
+      auth = response;
+      lines.length = 0;
+      expect(await nightDoctor(online, out, deps), name).toBe(1);
+      expect(lines).toContain("Tirion signed in: no");
+    }
+    auth = JSON.stringify(authOk);
     upstream = Response.json({
       permissions: { admin: false, maintain: false, push: true },
     });
@@ -188,6 +262,17 @@ it("checks online readiness without exposing account or keys and never calls net
         },
       }),
     ).toBe(1);
+    const failedHomeLines: string[] = [];
+    expect(
+      await nightDoctor(offline, (line) => failedHomeLines.push(line), {
+        ...deps,
+        home: async () => {
+          throw new Error("home is unsafe");
+        },
+      }),
+    ).toBe(1);
+    expect(failedHomeLines).toContain("Tirion home outside git: no");
+    expect(failedHomeLines).toContain("Tirion provider, roles and routing: no");
     expect(lines.join("\n")).not.toContain(secret);
     expect(lines.join("\n")).not.toContain(account);
     expect(doctorArgs(["--online", "--online"])).toBeNull();

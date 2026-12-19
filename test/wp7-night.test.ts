@@ -19,6 +19,7 @@ import type {
 import { verifyRun } from "../src/store/verify.js";
 import { hour, minute } from "../src/store/verify-local.js";
 import { history } from "../src/workflow/history.js";
+import { remainingBudget } from "../src/workflow/budget.js";
 import { findPlan, savePlan, type NightPlan } from "../src/workflow/plan.js";
 import { runNight, type RunDeps } from "../src/workflow/run.js";
 import { executeTask, runTaskWorkflow } from "../src/workflow/task.js";
@@ -46,16 +47,49 @@ const queue: QueueTask[] = Array.from({ length: 26 }, (_, i) => ({
 
 function makeClock(launchSignal: AbortSignal, dir: string) {
   let now = startedMs;
+  const observers = new Map<AbortSignal, { wakeAt: number; parked: boolean }>();
   async function advance(ms: number) {
     const target = now + ms;
     while (now < target) {
+      let deadline = Date.now() + 5_000;
+      let progress = "";
+      const waitForReadyObservers = async (checkEvent: boolean) => {
+        for (;;) {
+          const last = (await history(dir)).at(-1);
+          const currentProgress = `${last?.seq ?? "none"}:${[...observers]
+            .map(
+              ([signal, observer]) =>
+                `${Number(signal.aborted)}:${Number(observer.parked)}:${observer.wakeAt}`,
+            )
+            .join(",")}`;
+          if (currentProgress !== progress) {
+            progress = currentProgress;
+            deadline = Date.now() + 5_000;
+          }
+          const eventChecked =
+            !checkEvent ||
+            Boolean(last && now - Date.parse(last.ts) < 5 * minute);
+          const observersReady = [...observers].every(
+            ([signal, observer]) =>
+              signal.aborted || (observer.parked && observer.wakeAt > now),
+          );
+          if (eventChecked && observersReady) return;
+          if (Date.now() >= deadline) {
+            const recent = (await history(dir)).slice(-5);
+            throw new Error(
+              `Simulated clock stalled at ${new Date(now).toISOString()} after event ${last ? `${last.event} (${last.ts})` : "<none>"}; last 5 events: ${recent.map(({ event, ts }) => `${event} (${ts})`).join(", ") || "<none>"}`,
+            );
+          }
+          await delay(2);
+        }
+      };
+      // Wait for all active observers before each step and after waking them.
+      await waitForReadyObservers(false);
       now = Math.min(now + 5 * minute, target);
-      // Do not advance simulated time past a heartbeat that is still fsyncing.
-      for (;;) {
-        const last = (await history(dir)).at(-1);
-        if (last && now - Date.parse(last.ts) < 5 * minute) break;
-        await delay(2);
+      for (const [signal, observer] of observers) {
+        if (!signal.aborted && observer.wakeAt <= now) observer.parked = false;
       }
+      await waitForReadyObservers(true);
     }
   }
   return {
@@ -63,8 +97,17 @@ function makeClock(launchSignal: AbortSignal, dir: string) {
     advance,
     async sleep(ms: number, signal?: AbortSignal) {
       if (signal === launchSignal) return advance(ms);
-      const target = now + ms;
-      while (!signal?.aborted && now < target) await delay(2);
+      const wakeAt = now + ms;
+      const observer = signal
+        ? (observers.get(signal) ?? { wakeAt, parked: true })
+        : undefined;
+      if (signal && observer) {
+        observer.wakeAt = wakeAt;
+        observer.parked = true;
+        observers.set(signal, observer);
+      }
+      while (!signal?.aborted && now < wakeAt) await delay(2);
+      if (observer) observer.parked = false;
     },
   };
 }
@@ -363,6 +406,146 @@ function planFor(root: string): NightPlan {
     },
   };
 }
+
+it("records a failed hourly time check and keeps the observer cancellable", async () => {
+  const root = await mkdtemp(join(tmpdir(), "wp7-time-check-"));
+  const dir = join(root, id);
+  const plan = planFor(root);
+  const clock = manualClock(startedMs);
+  const store = await openRunStore({
+    runDir: dir,
+    runId: id,
+    launch: { stdin_closed: true },
+    now: () => new Date(clock.now()),
+  });
+  const controller = new AbortController();
+  try {
+    const observing = observe({
+      plan,
+      store,
+      clock,
+      main: async () => {
+        throw new Error("fixture GitHub outage");
+      },
+      disk: async () => 20 * 1024 ** 3,
+      signal: controller.signal,
+    });
+    clock.advance(hour);
+    let events = await history(dir);
+    for (
+      let attempt = 0;
+      attempt < 50 &&
+      !events.some(({ data }) => data.reason === "github_time_unavailable");
+      attempt++
+    ) {
+      await delay(2);
+      events = await history(dir);
+    }
+    controller.abort();
+    await observing;
+    expect(
+      events.filter(
+        ({ event, data }) =>
+          event === "error" && data.reason === "github_time_unavailable",
+      ),
+    ).toHaveLength(1);
+    expect(events.some(({ event }) => event === "heartbeat")).toBe(true);
+  } finally {
+    controller.abort();
+    await store.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+it("stops the heartbeat when unattended work passes the grace deadline", async () => {
+  const root = await mkdtemp(join(tmpdir(), "wp7-heartbeat-grace-"));
+  const dir = join(root, id);
+  const plan = planFor(root);
+  const clock = manualClock(startedMs + durationMs + 32 * minute);
+  const store = await openRunStore({
+    runDir: dir,
+    runId: id,
+    launch: { stdin_closed: true },
+    now: () => new Date(clock.now()),
+  });
+  const controller = new AbortController();
+  try {
+    await store.append({
+      actor: "picker",
+      event: "idle",
+      data: { reason: "queue_empty" },
+    });
+    const observing = observe({
+      plan,
+      store,
+      clock,
+      main: async () => ({ date: "fixture", sha: base }),
+      disk: async () => 20 * 1024 ** 3,
+      signal: controller.signal,
+    });
+    clock.advance(heartbeatMs);
+    await observing;
+    const events = await history(dir);
+    expect(
+      events.filter(
+        ({ event, data }) =>
+          event === "error" && data.reason === "work_exceeded_grace_period",
+      ),
+    ).toHaveLength(1);
+    expect(events.filter(({ event }) => event === "heartbeat")).toHaveLength(0);
+  } finally {
+    controller.abort();
+    await store.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+it("counts only same-launch quota waits toward the active task budget", async () => {
+  const root = await mkdtemp(join(tmpdir(), "wp7-budget-clock-"));
+  let now = startedMs;
+  const store = await openRunStore({
+    runDir: join(root, id),
+    runId: id,
+    launch: { stdin_closed: true },
+    now: () => new Date(now),
+  });
+  try {
+    await store.append({
+      actor: "picker",
+      event: "task.start",
+      task_id: queue[0]!.task_id,
+    });
+    now += 40 * minute;
+    await store.append({
+      actor: "fixer",
+      event: "quota.wait",
+      task_id: queue[0]!.task_id,
+      data: { launch: "launch-a", wake_ms: now + 50 * minute },
+    });
+    now += 50 * minute;
+    await store.append({
+      actor: "fixer",
+      event: "quota.resume",
+      task_id: queue[0]!.task_id,
+      data: { launch: "launch-b" },
+    });
+    await store.append({
+      actor: "fixer",
+      event: "quota.resume",
+      task_id: queue[0]!.task_id,
+      data: { launch: "launch-a" },
+    });
+    now += 4 * minute;
+    expect(remainingBudget(await history(join(root, id)), now)?.ms).toBe(
+      minute,
+    );
+    now += minute;
+    expect(remainingBudget(await history(join(root, id)), now)?.ms).toBe(0);
+  } finally {
+    await store.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 it("refuses a recovered task that already exceeded its P4–P12 active budget before making any service call", async () => {
   const root = await mkdtemp(join(tmpdir(), "wp7-budget-"));
@@ -699,6 +882,27 @@ async function withEmptyNight(
   }
 }
 
+it("skips idle Sonar rechecks for an explicitly pinned source", async () => {
+  await withEmptyNight(async ({ plan, launch, deps, dir }) => {
+    plan.config.from = join(dir, "pinned-source");
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => mainResponse());
+    const recheck = vi.fn(async () => {});
+    deps.fetch = fetch;
+    deps.recheck = recheck;
+    await runNight(plan, launch, deps);
+    expect(recheck).not.toHaveBeenCalled();
+    expect(deps.intake).toHaveBeenCalledOnce();
+    expect(deps.intake).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ from: plan.config.from }),
+      plan.id,
+      false,
+    );
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect((await history(dir)).at(-1)?.event).toBe("run.end");
+  });
+});
+
 it("does not start unattended work until the initial GitHub read succeeds", async () => {
   await withEmptyNight(async ({ plan, launch, deps, dir }) => {
     deps.fetch = async () => offline();
@@ -864,6 +1068,21 @@ it.each(["manual", "supervise.sh"] as const)(
       expect(
         log.filter(({ event }) => event === "unattended.begin"),
       ).toHaveLength(source === "manual" ? 2 : 1);
+      const manualRestart = log.find(
+        ({ event, data }) =>
+          event === "unattended.end" && data.reason === "manual_restart",
+      );
+      expect(manualRestart?.data.window_id).toBe(
+        source === "manual" ? "old" : undefined,
+      );
+      if (source === "manual") {
+        expect(manualRestart!.seq).toBeLessThan(
+          log.find(
+            ({ event, data }) =>
+              event === "unattended.begin" && data.window_id !== "old",
+          )!.seq,
+        );
+      }
       expect(
         log.filter(({ data }) => data.reason === "github_time_unavailable"),
       ).toHaveLength(1);

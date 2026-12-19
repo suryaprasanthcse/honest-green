@@ -149,6 +149,12 @@ it("pins and announces a night, then resumes the pinned plan and cleans up signa
     await expect(
       safeConfig({ ...config, "sandbox-root": join(config.clone, "nested") }),
     ).rejects.toThrow("separate");
+    await expect(safeConfig({ ...config, from: config.clone })).rejects.toThrow(
+      "separate",
+    );
+    await expect(
+      safeConfig({ ...config, "work-root": process.cwd() }),
+    ).rejects.toThrow("agent checkout");
     await mkdir(join(config["runs-root"], "20261220T223000-aabc"));
     expect(await findPlan({ root: config["runs-root"] })).toEqual(plan);
     await writeFile(

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "command": "auth.status",
+  "data": {
+    "slot": "primary",
+    "statuses": [
+      {
+        "provider": "chatgpt",
+        "section": "openai_codex",
+        "profile": "chatgpt",
+        "env_var": "",
+        "env_set": false,
+        "fallback_env_var": null,
+        "fallback_env_set": false,
+        "fallback_env_vars": [],
+        "stored_scopes": [],
+        "credentials_json_env_set": false,
+        "oauth": true,
+        "oauth_login_hint": "tirion auth login <profile>",
+        "oauth_configured": true,
+        "oauth_token": {
+          "auth_file": "/home/user/tirion-home/auth/accounts/openai_codex/chatgpt.json",
+          "expires_at": "2026-12-28T13:09:54Z",
+          "account_id": "00000000-0000-4000-8000-000000000000",
+          "plan_type": "plus",
+          "enterprise_domain": null
+        },
+        "status": "ok",
+        "effective_source": "oauth",
+        "shadowed_sources": [],
+        "file_backed": true
+      }
+    ]
+  }
+}
