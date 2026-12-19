@@ -18,9 +18,13 @@ afterEach(() => {
 });
 
 describe("CLI dispatch", () => {
+  it("requires explicit fork and project key for intake", async () => {
+    const lines: string[] = [];
+    expect(await dispatch(["intake"], (line) => lines.push(line))).toBe(2);
+    expect(lines[0]).toContain("requires --fork");
+  });
   it("dispatches each placeholder as specified", () => {
     for (const command of [
-      "intake",
       "run",
       "resume",
       "bench",
@@ -75,7 +79,7 @@ describe("CLI dispatch", () => {
     expect(dispatch(["secrets-scan"], () => undefined, deps)).toBe(0);
     expect(calls).toEqual(["doctor", "scan"]);
   });
-  it("handles empty arguments and recognizes the built CLI entry path", () => {
+  it("handles empty arguments and recognizes the built CLI entry path", async () => {
     expect(dispatch([], () => undefined)).toBe(2);
     const modulePath = fileURLToPath(import.meta.url);
     expect(isCliEntry(modulePath, modulePath)).toBe(true);
@@ -90,6 +94,7 @@ describe("CLI dispatch", () => {
       },
       ["intake"],
     );
+    await new Promise<void>((resolve) => setImmediate(resolve));
     expect(exitCode).toBe(2);
     runCliEntry(
       undefined,

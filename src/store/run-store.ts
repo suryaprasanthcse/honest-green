@@ -18,7 +18,9 @@ import { createStepRunner, type RunStep } from "./run-step.js";
 export interface RunStoreOptions {
   runDir: string;
   runId: string;
-  launch: RunStartData;
+  launch:
+    | RunStartData
+    | ((prior: readonly RunEvent[]) => RunStartData | Promise<RunStartData>);
   knownValues?: Iterable<string>;
   now?: () => Date;
   monotonicMs?: () => number;
@@ -28,6 +30,7 @@ export interface RunStore {
   runStep: RunStep;
   append(input: EventInput): Promise<RunEvent>;
   writeArtifact(relativePath: string, value: JsonValue): Promise<void>;
+  writeRawArtifact(relativePath: string, bytes: Uint8Array): Promise<void>;
   resumableTasks(): Promise<ResumableTask[]>;
   close(): Promise<void>;
 }
@@ -41,12 +44,16 @@ type StoreContext = {
 };
 
 async function announce({ log, options, now }: StoreContext): Promise<void> {
+  const launch =
+    typeof options.launch === "function"
+      ? await options.launch(log.prior)
+      : options.launch;
   const last = log.prior.at(-1);
   if (last === undefined) {
     await log.append({
       event: "run.start",
       actor: "system",
-      data: options.launch,
+      data: launch,
     });
     if (!log.recoveredTail) return;
   }
@@ -57,7 +64,7 @@ async function announce({ log, options, now }: StoreContext): Promise<void> {
   await log.append({
     event: "run.resumed",
     actor: "system",
-    data: { ...options.launch, gap_seconds: gap },
+    data: { ...launch, gap_seconds: gap },
   });
 }
 
@@ -99,6 +106,22 @@ function storeHandle(context: StoreContext): RunStore {
           Buffer.from(`${canonicalJson(redactor.json(value))}\n`),
           options.hooks,
         );
+      }),
+    writeRawArtifact: (file, bytes) =>
+      track(async () => {
+        const raw = Buffer.from(bytes);
+        for (const secret of options.knownValues ?? []) {
+          if (!secret) continue;
+          const escaped = JSON.stringify(secret).slice(1, -1);
+          if (
+            raw.includes(Buffer.from(secret, "utf8")) ||
+            raw.includes(Buffer.from(escaped, "utf8"))
+          )
+            throw new Error(
+              "Raw artifact contains a known secret; refusing to write",
+            );
+        }
+        await atomicWrite(artifactPath(lock.runDir, file), raw, options.hooks);
       }),
     close() {
       closing ??= close();

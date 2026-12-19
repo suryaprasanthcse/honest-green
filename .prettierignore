@@ -5,3 +5,4 @@ dist/
 coverage/
 evidence/
 runs/
+test/fixtures/sonar/

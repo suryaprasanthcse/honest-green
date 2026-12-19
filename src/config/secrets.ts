@@ -9,10 +9,9 @@ export const SECRET_KEYS = [
 ] as const;
 export type SecretKey = (typeof SECRET_KEYS)[number];
 export function loadSecrets(
-  envPath?: string,
+  envPath: string,
 ): Record<SecretKey, string | undefined> {
-  const parsed =
-    envPath && existsSync(envPath) ? parse(readFileSync(envPath)) : {};
+  const parsed = existsSync(envPath) ? parse(readFileSync(envPath)) : {};
   return Object.fromEntries(
     SECRET_KEYS.map((key) => [key, process.env[key] ?? parsed[key]]),
   ) as Record<SecretKey, string | undefined>;

@@ -16,7 +16,7 @@ describe("secrets", () => {
     writeFileSync(file, "SONAR_TOKEN=fictional-secret-value\nEMPTY=\n");
     expect(readEnvValues(file)).toEqual(["fictional-secret-value"]);
     expect(loadSecrets(file).SONAR_TOKEN).toBe("fictional-secret-value");
-    expect(loadSecrets().SONAR_TOKEN).toBeUndefined();
+    expect(loadSecrets(join(dir, "missing.env")).SONAR_TOKEN).toBeUndefined();
     expect(readEnvValues(join(dir, "missing.env"))).toEqual([]);
   });
 });
