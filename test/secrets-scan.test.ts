@@ -1,4 +1,3 @@
-import { execFileSync, spawnSync } from "node:child_process";
 import {
   mkdtempSync,
   mkdirSync,
@@ -10,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { printSecretsScan, scanSecrets } from "../src/secrets-scan.js";
+import { execGit, spawnGit } from "./git.js";
 
 const directories: string[] = [];
 
@@ -22,23 +22,11 @@ afterEach(() => {
 function makeRepo(): string {
   const directory = mkdtempSync(join(tmpdir(), "hg-scan-"));
   directories.push(directory);
-  execFileSync("git", ["init", "-q"], { cwd: directory });
+  execGit(["init", "-q"], { cwd: directory });
   writeFileSync(join(directory, ".gitignore"), ".env\n");
-  execFileSync(
-    "git",
-    [
-      "-c",
-      "user.name=Test",
-      "-c",
-      "user.email=test@example.invalid",
-      "commit",
-      "--allow-empty",
-      "-m",
-      "initial",
-      "-q",
-    ],
-    { cwd: directory },
-  );
+  execGit(["commit", "--allow-empty", "-m", "initial", "-q"], {
+    cwd: directory,
+  });
   return directory;
 }
 
@@ -229,7 +217,7 @@ describe("secrets-scan", () => {
     commit(cwd, ["--allow-empty", "-m", secret]);
     expectNoHistoricalFileMatch(cwd, secret);
     expect(
-      execFileSync("git", ["ls-files", "--", ".env"], {
+      execGit(["ls-files", "--", ".env"], {
         cwd,
         encoding: "utf8",
       }),
@@ -246,7 +234,7 @@ describe("secrets-scan", () => {
     rmSync(join(cwd, "deleted.txt"));
     commit(cwd, ["-am", "remove fixture"]);
     expect(
-      execFileSync("git", ["ls-files", "--", ".env"], {
+      execGit(["ls-files", "--", ".env"], {
         cwd,
         encoding: "utf8",
       }),
@@ -258,10 +246,10 @@ describe("secrets-scan", () => {
     const cwd = makeRepo();
     const secret = "fictional-annotated-tag-secret";
     writeEnv(cwd, secret);
-    execFileSync("git", ["tag", "-a", "fixture-tag", "-m", secret], { cwd });
+    execGit(["tag", "-a", "fixture-tag", "-m", secret], { cwd });
     expectNoHistoricalFileMatch(cwd, secret);
     expect(
-      execFileSync("git", ["ls-files", "--", ".env"], {
+      execGit(["ls-files", "--", ".env"], {
         cwd,
         encoding: "utf8",
       }),
@@ -272,7 +260,7 @@ describe("secrets-scan", () => {
   it("handles an empty repository and a non-file env path as a scan failure", () => {
     const cwd = mkdtempSync(join(tmpdir(), "hg-empty-"));
     directories.push(cwd);
-    execFileSync("git", ["init", "-q"], { cwd });
+    execGit(["init", "-q"], { cwd });
     const empty = scanSecrets({ cwd, homes: [] });
     expect(empty.scanned).toBe(0);
     expect(empty.failed).toBe(0);
@@ -304,15 +292,14 @@ describe("secrets-scan", () => {
 });
 
 function expectNoHistoricalFileMatch(cwd: string, secret: string): void {
-  const commits = execFileSync("git", ["rev-list", "--all"], {
+  const commits = execGit(["rev-list", "--all"], {
     cwd,
     encoding: "utf8",
   })
     .trim()
     .split("\n");
   expect(
-    spawnSync("git", ["grep", "-F", "-e", secret, ...commits, "--"], { cwd })
-      .status,
+    spawnGit(["grep", "-F", "-e", secret, ...commits, "--"], { cwd }).status,
   ).toBe(1);
 }
 
@@ -323,17 +310,6 @@ function writeEnv(directory: string, secret: string): string {
 }
 
 function commit(directory: string, args: string[]): void {
-  execFileSync("git", ["add", "-A"], { cwd: directory });
-  execFileSync(
-    "git",
-    [
-      "-c",
-      "user.name=Test",
-      "-c",
-      "user.email=test@example.invalid",
-      "commit",
-      ...args,
-    ],
-    { cwd: directory },
-  );
+  execGit(["add", "-A"], { cwd: directory });
+  execGit(["commit", ...args], { cwd: directory });
 }
