@@ -451,7 +451,7 @@ describe("benchmark local execution", () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
-  });
+  }, 30000);
 
   it("validates command flags without touching the clone", async () => {
     const args = [

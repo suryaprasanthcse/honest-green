@@ -416,6 +416,80 @@ describe("WP6 service boundaries", () => {
     expect(execute).toHaveBeenCalledTimes(1);
   });
 
+  it("treats the captured pending PR as running, while rejecting malformed fields", async () => {
+    const pending = JSON.parse(await fixture("sonar-pr-list-pending.json"));
+    const finished = JSON.parse(await fixture("sonar-pr-list-arrow.json"));
+    finished.pullRequests[0].key = "3";
+    const gate = JSON.parse(await fixture("sonar-gate-ok.json"));
+    const issues = JSON.parse(await fixture("sonar-pr-issues-none.json"));
+    const pendingPath = "/api/project_pull_requests/list";
+    const fetchFor = (lists: unknown[]) => {
+      let reads = 0;
+      const fetcher: typeof fetch = async (input) => {
+        const path = new URL(String(input)).pathname;
+        if (path === pendingPath)
+          return Response.json(lists[Math.min(reads++, lists.length - 1)]);
+        if (path.endsWith("project_status")) return Response.json(gate);
+        return Response.json(issues);
+      };
+      return { sonar: createSonar(project, fetcher), reads: () => reads };
+    };
+    const head = finished.pullRequests[0].commit.sha;
+    const completing = fetchFor([pending, finished, finished]);
+    const timer = clock();
+    await expect(
+      checkPullRequest(completing.sonar, 3, head, at, timer),
+    ).resolves.toMatchObject({ gate_status: "OK" });
+    expect(timer.sleep).toHaveBeenCalledTimes(1);
+    expect(completing.reads()).toBe(3);
+
+    const timingOut = fetchFor([pending]);
+    const deadline = clock(at + 899_999);
+    await expect(
+      checkPullRequest(timingOut.sonar, 3, head, at, deadline),
+    ).rejects.toThrow("E06_SONAR_TIMEOUT");
+    expect(deadline.sleep).toHaveBeenCalledExactlyOnceWith(1);
+
+    const commitOnly = structuredClone(pending);
+    commitOnly.pullRequests[0].commit = { sha: head };
+    commitOnly.pullRequests[0].analysisDate =
+      finished.pullRequests[0].analysisDate;
+    const waitsForStatus = fetchFor([commitOnly]);
+    const statusTimer = clock(at + 899_999);
+    await expect(
+      checkPullRequest(waitsForStatus.sonar, 3, head, at, statusTimer),
+    ).rejects.toThrow("E06_SONAR_TIMEOUT");
+    expect(statusTimer.sleep).toHaveBeenCalledExactlyOnceWith(1);
+
+    const invalidCases = [
+      (row: Record<string, unknown>) => {
+        row.commit = "bad";
+      },
+      (row: Record<string, unknown>) => {
+        row.analysisDate = 42;
+      },
+      (row: Record<string, unknown>) => {
+        row.status = { qualityGateStatus: 42 };
+      },
+    ];
+    for (const invalidate of invalidCases) {
+      const broken = structuredClone(pending);
+      invalidate(broken.pullRequests[0]);
+      const service = fetchFor([broken]);
+      await expect(
+        checkPullRequest(service.sonar, 3, head, at, clock()),
+      ).rejects.toThrow();
+    }
+
+    const secondRead = fetchFor([finished, pending, finished, finished]);
+    const secondTimer = clock();
+    await expect(
+      checkPullRequest(secondRead.sonar, 3, head, at, secondTimer),
+    ).resolves.toMatchObject({ gate_status: "OK" });
+    expect(secondRead.reads()).toBe(4);
+    expect(secondTimer.sleep).toHaveBeenCalledTimes(1);
+  });
+
   it("reads the real PR revision, timestamps, gate conditions, and new issue count", async () => {
     const named = new Map([
       ["/api/project_pull_requests/list", "sonar-pr-list-arrow.json"],
