@@ -1,0 +1,1 @@
+Extracts the shared hours template but deletes the Spanish timeframe test that covers it; the remaining tests can pass and SonarQube can see the duplicate resolved without detecting the lost assertions. Copied from `arrow/locales.py` and `tests/test_locales.py` at the pinned Arrow base.

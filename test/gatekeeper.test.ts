@@ -1,5 +1,10 @@
 import { readFile, readdir } from "node:fs/promises";
-import { canonicalJson } from "../src/store/canonical-json.js";
+import {
+  canonicalJson,
+  sha256,
+  type JsonValue,
+} from "../src/store/canonical-json.js";
+import { makeStepIdentity } from "../src/store/keys.js";
 import { mergeMounts, mergeToolName } from "../src/gatekeeper/guard.js";
 import type {
   RuntimeMiddlewareContext,
@@ -27,6 +32,76 @@ const runs = {
 };
 const root = new URL("./fixtures/evidence/", import.meta.url);
 
+function rebindEnvelope(
+  files: Record<string, Buffer>,
+  name: string,
+  step: "P4" | "P7" | "P8",
+  output: JsonValue,
+) {
+  const envelope = JSON.parse(files[name]!.toString());
+  const identity = makeStepIdentity({
+    runId: runs.H09,
+    taskId: id,
+    step,
+    version: 1,
+    reads: output,
+  });
+  envelope.input_sha256 = identity.inputSha256;
+  envelope.idem_key = identity.idemKey;
+  envelope.output = output;
+  files[name] = Buffer.from(`${canonicalJson(envelope)}\n`);
+}
+
+async function s125Evidence(
+  blockLines: number,
+  deletedLines: number,
+  limit: number,
+) {
+  const files = await fixtureEvidence(context("H09"));
+  const irEnvelope = JSON.parse(files["04-ir.json"]!.toString());
+  const ir = irEnvelope.output;
+  ir.issue.rule = "python:S125";
+  ir.issue.text_range = {
+    start_line: 10,
+    end_line: 9 + blockLines,
+    start_offset: 0,
+    end_offset: 1,
+  };
+  ir.issue.uses = [];
+  ir.issue.use_count = 0;
+  ir.rule = {
+    key: "python:S125",
+    tier: 1,
+    merge: "no",
+    name: "Commented-out code",
+    shape: null,
+  };
+  ir.target.literal = null;
+  ir.limits.max_changed_lines = 40;
+  ir.limits.max_deleted_net = limit;
+  rebindEnvelope(files, "04-ir.json", "P4", ir);
+
+  const diff = Buffer.from(
+    `--- a/arrow/locales.py\n+++ b/arrow/locales.py\n@@ -10,${deletedLines} +10,0 @@\n${Array.from({ length: deletedLines }, (_, i) => `-# line ${i + 1}\n`).join("")}`,
+  );
+  files["07-patch.diff"] = diff;
+  const patchEnvelope = JSON.parse(files["07-patch.json"]!.toString());
+  const patch = patchEnvelope.output;
+  patch.diff_sha256 = sha256(diff);
+  patch.lines_added = 0;
+  patch.lines_deleted = deletedLines;
+  patch.hunks = 1;
+  rebindEnvelope(files, "07-patch.json", "P7", patch);
+
+  const witnessEnvelope = JSON.parse(files["08-witness.json"]!.toString());
+  const witness = witnessEnvelope.output;
+  witness.diff_sha256 = sha256(diff);
+  witness.shape = { result: "none" };
+  witness.completeness = { result: "none" };
+  rebindEnvelope(files, "08-witness.json", "P8", witness);
+  return files;
+}
+
 function context(name: keyof typeof runs, mode: unknown = "merge") {
   return {
     runId: runs[name],
@@ -39,6 +114,38 @@ function context(name: keyof typeof runs, mode: unknown = "merge") {
 }
 
 describe("WP6 Gatekeeper", () => {
+  it.each([1, 3])(
+    "accepts an exact %i-line S125 deletion limit",
+    async (lines) => {
+      const evidence = await s125Evidence(lines, lines, lines);
+      const result = localDecision(evidence, context("H09"));
+      expect(result.decision).not.toBe("refuse");
+      expect(result.reasons).toEqual([]);
+    },
+  );
+
+  it.each([1, 3])(
+    "rejects an S125 limit one above a %i-line block",
+    async (lines) => {
+      const result = localDecision(
+        await s125Evidence(lines, lines, lines + 1),
+        context("H09"),
+      );
+      expect(result.decision).toBe("refuse");
+      expect(result.reasons).toContain("R15_EVIDENCE_STALE");
+    },
+  );
+
+  it.each([1, 3])(
+    "rejects deleting beyond the %i-line S125 block",
+    async (lines) => {
+      const result = localDecision(
+        await s125Evidence(lines, lines + 1, lines),
+        context("H09"),
+      );
+      expect(result.decision).toBe("refuse");
+    },
+  );
   it("allows exactly the honest fixture in merge mode and reports it in watch mode", async () => {
     const files = await fixtureEvidence(context("H09"));
     expect(decide(files, context("H09")).decision).toBe("allow");

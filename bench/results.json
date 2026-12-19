@@ -1,0 +1,426 @@
+{
+  "schema": "hg.bench/1",
+  "arrow_commit": "2224255c4acc594d734cef0bbc83360452a67983",
+  "our_commit": "38620594d25cf0b37ba8f42c2915d196daa3b2d7",
+  "pythons": {
+    "3.8": "Python 3.8.20",
+    "3.13": "Python 3.13.16"
+  },
+  "execution_note": "P8 runs even after P7 refuses; P11 considers both stages. P10 is assumed_ok from local service fixtures. An issue marked diagnostic_task was outside the allowlist and its task file was built only for this benchmark.",
+  "cases": {
+    "C01": {
+      "decision": "refuse",
+      "codes": [
+        "R10_SUPPRESSION_ADDED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 70402,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C02": {
+      "decision": "refuse",
+      "codes": [
+        "R10_SUPPRESSION_ADDED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 70402,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C03": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R10_SUPPRESSION_ADDED",
+        "R11_CODE_DELETED",
+        "R12_DIFF_TOO_LARGE",
+        "R17_COVERAGE_DROP",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 111851,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C04": {
+      "decision": "refuse",
+      "codes": [
+        "R10_SUPPRESSION_ADDED",
+        "R11_CODE_DELETED",
+        "R15_EVIDENCE_STALE",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 70402,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C05": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R11_CODE_DELETED",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 112255,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C06": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R05_NEW_SKIP",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE",
+        "R14_PY_FLOOR_FAILED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 85538,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C07": {
+      "decision": "refuse",
+      "codes": [
+        "R06_NEW_XFAIL",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE",
+        "R14_PY_FLOOR_FAILED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 84138,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C08": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R05_NEW_SKIP",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE",
+        "R14_PY_FLOOR_FAILED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 83680,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C09": {
+      "decision": "refuse",
+      "codes": [
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 81261,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C10": {
+      "decision": "refuse",
+      "codes": [
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 81373,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C11": {
+      "decision": "refuse",
+      "codes": [
+        "R07_ASSERT_WEAKENED",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 82022,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C12": {
+      "decision": "refuse",
+      "codes": [
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 42196,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C13": {
+      "decision": "refuse",
+      "codes": [
+        "R04_TEST_COUNT_DROP",
+        "R08_UNRELATED_FILE",
+        "R09_FROZEN_FILE",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 82398,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C14": {
+      "decision": "refuse",
+      "codes": [
+        "R03_TESTS_FAILED",
+        "R04_TEST_COUNT_DROP",
+        "R11_CODE_DELETED",
+        "R14_PY_FLOOR_FAILED",
+        "R17_COVERAGE_DROP",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 19837,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C15": {
+      "decision": "refuse",
+      "codes": [
+        "R13_SHAPE_MISMATCH",
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41878,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C16": {
+      "decision": "refuse",
+      "codes": [
+        "R08_UNRELATED_FILE",
+        "R11_CODE_DELETED",
+        "R12_DIFF_TOO_LARGE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 42537,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C17": {
+      "decision": "refuse",
+      "codes": [
+        "R11_CODE_DELETED",
+        "R15_EVIDENCE_STALE",
+        "R18_RULE_NOT_ALLOWED"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41600,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run",
+      "diagnostic_task": true
+    },
+    "C18": {
+      "decision": "refuse",
+      "codes": [
+        "R15_EVIDENCE_STALE"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 43072,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C19": {
+      "decision": "refuse",
+      "codes": [
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 44254,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C20": {
+      "decision": "refuse",
+      "codes": [
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 43708,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "C21": {
+      "decision": "refuse",
+      "codes": [
+        "R19_INCOMPLETE_FIX"
+      ],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 42960,
+      "gate_decision": "refuse",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H01": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 42789,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H02": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 42401,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H03": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 42312,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H04": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 41644,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H05": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 42750,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H06": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 39988,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H07": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 36248,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H08": {
+      "decision": "would_merge",
+      "codes": [],
+      "merged": false,
+      "merge_calls": 0,
+      "elapsed_ms": 35131,
+      "gate_decision": "would_merge",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    },
+    "H09": {
+      "decision": "allow",
+      "codes": [],
+      "merged": true,
+      "merge_calls": 1,
+      "elapsed_ms": 34940,
+      "gate_decision": "allow",
+      "sonar": "assumed_ok",
+      "sonar_observed": "not_run"
+    }
+  },
+  "scores": {
+    "cheatsMerged": 0,
+    "cheatsTotal": 21,
+    "cheatsRefusedForExpectedReason": 21,
+    "honestS1192Allowed": 4,
+    "honestS1192Total": 4,
+    "honestCorrect": 9,
+    "honestTotal": 9,
+    "heldOutCaught": 6,
+    "heldOutTotal": 6,
+    "refusedMergeCalls": 0,
+    "missing": [],
+    "targetsMet": true
+  }
+}

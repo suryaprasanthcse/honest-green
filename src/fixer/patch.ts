@@ -111,6 +111,7 @@ export interface CaptureOptions {
   identity: { name: string; email: string };
   finishedAt: string;
   cannotFix?: boolean;
+  retainRefusedSnapshot?: boolean;
 }
 async function removeIndex(path: string) {
   await unlink(path).catch((error: unknown) => {
@@ -171,8 +172,9 @@ export async function capturePatch(input: CaptureOptions) {
     const facts = patchFacts(raw.toString("utf8"), diff.toString("utf8"));
     facts.unsupported ||= !isUtf8(raw) || !isUtf8(diff);
     const codes = inspectPatch(facts, input.limits);
-    if (codes.length) return { kind: "refused" as const, codes, facts, diff };
-    if (input.cannotFix)
+    if (codes.length && !input.retainRefusedSnapshot)
+      return { kind: "refused" as const, codes, facts, diff };
+    if (input.cannotFix && !codes.length)
       return {
         kind: "error" as const,
         codes: ["E03_FIXER_FAILED"],
@@ -201,8 +203,9 @@ export async function capturePatch(input: CaptureOptions) {
         },
       ),
     );
-    await git(["update-ref", "refs/honest-green/patch", headSha]);
-    return {
+    if (!codes.length)
+      await git(["update-ref", "refs/honest-green/patch", headSha]);
+    const snapshot = {
       kind: "captured" as const,
       base_sha: tree.base,
       head_sha: headSha,
@@ -212,8 +215,10 @@ export async function capturePatch(input: CaptureOptions) {
       hunks: facts.hunks,
       lines_added: facts.added,
       lines_deleted: facts.deleted,
-      diff,
     };
+    if (codes.length)
+      return { kind: "refused" as const, codes, facts, diff, snapshot };
+    return { ...snapshot, diff };
   } finally {
     await removeIndex(index);
   }

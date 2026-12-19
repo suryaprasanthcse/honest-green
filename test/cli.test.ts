@@ -24,11 +24,12 @@ describe("CLI dispatch", () => {
     expect(lines[0]).toContain("requires --fork");
   });
   it("dispatches each placeholder as specified", () => {
-    for (const command of ["bench", "report"]) {
+    for (const command of ["report"]) {
       const lines: string[] = [];
       expect(dispatch([command], (line) => lines.push(line))).toBe(2);
       expect(lines).toEqual(["not implemented"]);
     }
+    expect(dispatch(["bench"], () => undefined)).toBeInstanceOf(Promise);
   });
   it.each(["run", "resume"])(
     "rejects malformed %s arguments before starting work",

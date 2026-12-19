@@ -10,6 +10,7 @@ import {
   localDecision,
   readEnvelope,
   readLocal,
+  readLocalForDiagnostics,
   type Evidence,
   type GatePolicy,
   type GateResult,
@@ -131,7 +132,7 @@ async function remoteSteps(
   ctx: GatePolicy,
   gh: Github,
   deps: JudgeDeps,
-  local: Local,
+  local: ReturnType<typeof readLocalForDiagnostics>,
   initial: GateResult,
 ) {
   let pr: Pr | null = null;
@@ -325,18 +326,20 @@ async function checkMutation(files: RunFiles, deps: JudgeDeps, intent: string) {
     deps.stopBeforeMutation.throwIfAborted();
 }
 
-async function finish(
+async function finishMerge(
   files: RunFiles,
   ctx: GatePolicy,
   deps: JudgeDeps,
   gh: Github,
   initial: GateResult,
-  local: Local | null,
+  local: ReturnType<typeof readLocalForDiagnostics> | null,
+  afterGate?: () => Promise<void>,
 ) {
   await reconcileMerge(files, ctx, gh);
   if (!(await readArtifact(files, "08-witness.json")))
     throw new Error("judge-one requires a finished P8");
-  const candidate = initial.decision === "refuse" ? null : local;
+  const candidate =
+    initial.decision !== "refuse" || ctx.localSimulation ? local : null;
   if (!candidate && (await readArtifact(files, "09-pr.intent.json")))
     throw new Error("Local evidence changed after PR intent");
   await checkMutation(files, deps, "09-pr.intent.json");
@@ -352,6 +355,7 @@ async function finish(
     };
   const saved = await gate(files, ctx, result);
   await checkMutation(files, deps, "12-merge.intent.json");
+  await afterGate?.();
   const merge =
     candidate && remote.pr
       ? await mergeTask({
@@ -365,6 +369,25 @@ async function finish(
           stopBeforeMutation: deps.stopBeforeMutation,
         })
       : await noMerge(files, ctx, saved.hash);
+  return { merge, saved, pr: remote.pr };
+}
+
+async function finish(
+  files: RunFiles,
+  ctx: GatePolicy,
+  deps: JudgeDeps,
+  gh: Github,
+  initial: GateResult,
+  local: Local | null,
+) {
+  const { merge, saved, pr } = await finishMerge(
+    files,
+    ctx,
+    deps,
+    gh,
+    initial,
+    local,
+  );
   const confirmation =
     merge.merged && local
       ? await confirm(files, ctx, merge, local, deps)
@@ -377,7 +400,7 @@ async function finish(
     files,
     ctx,
     gh,
-    pr: remote.pr,
+    pr,
     reasons,
     confirmation,
     merge,
@@ -460,11 +483,7 @@ function localFacts(evidence: Evidence, ctx: GatePolicy) {
   }
 }
 
-export async function judgeTask(
-  files: RunFiles,
-  ctx: GatePolicy,
-  deps: JudgeDeps,
-) {
+async function judgeHistory(files: RunFiles, ctx: GatePolicy, deps: JudgeDeps) {
   if (ctx.mode !== "watch" && ctx.mode !== "merge")
     throw new Error("Invalid run mode");
   if (
@@ -475,6 +494,17 @@ export async function judgeTask(
     throw new Error("Mismatched judge inputs");
   const history = await eventHistory(files);
   ensureQueue(files, ctx, history);
+  return history;
+}
+
+export async function judgeTask(
+  files: RunFiles,
+  ctx: GatePolicy,
+  deps: JudgeDeps,
+) {
+  if (ctx.localSimulation)
+    throw new Error("Use the isolated simulation driver");
+  const history = await judgeHistory(files, ctx, deps);
   const verdict = await savedVerdict(files, ctx, history);
   if (verdict) return verdict;
   const effective =
@@ -496,6 +526,32 @@ export async function judgeTask(
       ...(deps.token ? { token: deps.token } : {}),
     },
     (gh) => finish(files, effective, deps, gh, initial, local),
+  );
+}
+
+// The offline driver has no production GitHub or Sonar defaults and stops at P12.
+export async function judgeSimulation(
+  files: RunFiles,
+  policy: Omit<GatePolicy, "localSimulation">,
+  deps: JudgeDeps & { execute: Execute; gh: string; token: () => string },
+  afterGate?: () => Promise<void>,
+) {
+  const ctx = { ...policy, localSimulation: true as const };
+  await judgeHistory(files, ctx, deps);
+  const evidence = await taskEvidence(files, false);
+  const initial = localDecision(evidence, ctx);
+  const local =
+    localFacts(evidence, ctx) ?? readLocalForDiagnostics(evidence, ctx);
+  return withGithub(
+    {
+      fork: ctx.fork,
+      runFork: ctx.fork,
+      mode: ctx.mode as "watch" | "merge",
+      execute: deps.execute,
+      gh: deps.gh,
+      token: deps.token,
+    },
+    (gh) => finishMerge(files, ctx, deps, gh, initial, local, afterGate),
   );
 }
 

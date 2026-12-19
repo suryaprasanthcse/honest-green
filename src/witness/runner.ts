@@ -11,10 +11,12 @@ import {
   parseJUnit,
   pytestKey,
   testKey,
+  type CollectionKind,
   type TestCase,
 } from "./junit.js";
 import {
   outputMount,
+  SandboxSetupError,
   type PythonEnv,
   type SandboxExec,
   type SandboxResult,
@@ -43,7 +45,7 @@ print(json.dumps({'version': sys.version, 'minor': '%d.%d' % sys.version_info[:2
 
 function checkSandbox(result: SandboxResult) {
   if (!result.ready)
-    throw new Error(
+    throw new SandboxSetupError(
       `Witness sandbox setup failed; no unconfined run was attempted${result.stderr ? `: ${result.stderr.slice(-500)}` : ""}`,
     );
   return result;
@@ -95,10 +97,21 @@ async function retryFailures(
   return sorted(flaky);
 }
 
+function validateReducedCollection(tests: TestFacts) {
+  if (!tests.collectionReduced) return;
+  const keys = new Set(tests.collected.map(pytestKey));
+  if (
+    keys.size !== tests.collected.length ||
+    keys.size !== Object.keys(tests.results).length ||
+    [...keys].some((key) => !Object.hasOwn(tests.results, key))
+  )
+    throw new Error("pytest JUnit does not match listed collection IDs");
+}
+
 async function measure(
   run: (args: string[]) => Promise<SandboxResult>,
   out: string,
-  retry: boolean,
+  kind: CollectionKind,
 ): Promise<Measured> {
   const collect = await run([...pytest, "--collect-only"]);
   const tests: TestFacts = {
@@ -109,7 +122,9 @@ async function measure(
   };
   if (collect.timeout || (collect.code !== 0 && collect.code !== 5))
     return missing(tests);
-  tests.collected = parseCollection(collect.stdout);
+  const { ids, reduced } = parseCollection(collect.stdout, kind);
+  tests.collected = ids;
+  if (reduced) tests.collectionReduced = true;
   const result = await run([
     ...pytest,
     "-rA",
@@ -129,6 +144,7 @@ async function measure(
   tests.results = Object.fromEntries(
     cases.map((item) => [testKey(item), item.outcome]),
   );
+  validateReducedCollection(tests);
   tests.runFailed = result.code !== 0 || cases.some(failed);
   const json = await loadBounded(join(out, "coverage.json"), maxReport);
   if (!json && !tests.runFailed)
@@ -137,7 +153,10 @@ async function measure(
     tests,
     coverage: json ? parseCoverage(JSON.parse(json.toString("utf8"))) : null,
     junit: junitEvidence(cases),
-    flaky: retry ? await retryFailures(run, out, tests.collected, cases) : [],
+    flaky:
+      kind !== "base"
+        ? await retryFailures(run, out, tests.collected, cases)
+        : [],
   };
 }
 
@@ -149,8 +168,12 @@ export function createRunner(execute: SandboxExec) {
     args: string[],
   ) => checkSandbox(await execute(python, folder, out, args));
   return {
-    tests: (python: PythonEnv, folder: string, out: string, retry = true) =>
-      measure((args) => run(python, folder, out, args), out, retry),
+    tests: (
+      python: PythonEnv,
+      folder: string,
+      out: string,
+      kind: CollectionKind = "head",
+    ) => measure((args) => run(python, folder, out, args), out, kind),
     async fingerprint(
       python: PythonEnv,
       folder: string,

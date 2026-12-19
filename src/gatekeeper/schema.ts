@@ -164,9 +164,7 @@ export const patchSchema = record({
   lines_added: count,
   lines_deleted: count,
 });
-const tests = record({
-  collected: positive,
-  coverage_pct: decimal,
+const testFields = {
   errors: count,
   failed: count,
   passed: count,
@@ -174,8 +172,19 @@ const tests = record({
   skipped: count,
   timed_out: bool,
   xfailed: count,
+};
+const tests = record({
+  ...testFields,
+  collected: positive,
+  coverage_pct: decimal,
 });
 const version = record({ base: tests, head: tests });
+const diagnosticTests = record({
+  ...testFields,
+  collected: count,
+  coverage_pct: either(decimal, one(null)),
+});
+const diagnosticVersion = record({ base: tests, head: diagnosticTests });
 const completeness = either(
   record({
     result: one("pass", "fail"),
@@ -185,7 +194,7 @@ const completeness = either(
   }),
   record({ result: one("fail", "none") }),
 );
-export const witnessSchema = record({
+const witnessFields = {
   schema: one("hg.witness/1"),
   ...revisions,
   changed_asserts: list(text),
@@ -209,7 +218,19 @@ export const witnessSchema = record({
     record({ result: one("none") }),
   ),
   uncovered_lines: list(text),
-});
+};
+export const witnessSchema = record(witnessFields);
+const diagnosticWitnessFields = {
+  ...witnessFields,
+  pythons: record({ "3.8": diagnosticVersion, "3.13": diagnosticVersion }),
+};
+export const diagnosticWitnessSchema = either(
+  record(diagnosticWitnessFields),
+  record({
+    ...diagnosticWitnessFields,
+    head_own_tests: record({ "3.8": diagnosticTests, "3.13": diagnosticTests }),
+  }),
+);
 export const anchorSchema = record({ seq: positive, hash: isDigest });
 export const prSchema = record({
   pr_number: positive,

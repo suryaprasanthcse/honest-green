@@ -1,0 +1,15 @@
+{
+  "rule": "python:S125",
+  "file": "arrow/constants.py",
+  "line": 165,
+  "uses": [
+    {
+      "line": 165,
+      "start_offset": 4,
+      "end_line": 165,
+      "end_offset": 11
+    }
+  ],
+  "issue_key": "AaKJMcl-8mZULj0QSRya",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

@@ -1,0 +1,60 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_SHARED_LATIN_SEKUNDI = "{0} sekundi"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -1937,8 +1939,8 @@
+         "second": "edna sekunda",
+         "seconds": {
+             "singular": "{0} sekunda",
+-            "dual": "{0} sekundi",
+-            "plural": "{0} sekundi",
++            "dual": _SHARED_LATIN_SEKUNDI,
++            "plural": _SHARED_LATIN_SEKUNDI,
+         },
+         "minute": "edna minuta",
+         "minutes": {
+@@ -4658,7 +4660,7 @@
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Mapping[str, str]]] = {
+         "now": {"past": "just nüüd", "future": "just nüüd"},
+         "second": {"past": "üks sekund", "future": "ühe sekundi"},
+-        "seconds": {"past": "{0} sekundit", "future": "{0} sekundi"},
++        "seconds": {"past": "{0} sekundit", "future": _SHARED_LATIN_SEKUNDI},
+         "minute": {"past": "üks minut", "future": "ühe minuti"},
+         "minutes": {"past": "{0} minutit", "future": "{0} minuti"},
+         "hour": {"past": "tund aega", "future": "tunni aja"},
+@@ -4897,7 +4899,7 @@
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "upravo sad",
+         "second": "sekundu",
+-        "seconds": {"double": "{0} sekunde", "higher": "{0} sekundi"},
++        "seconds": {"double": "{0} sekunde", "higher": _SHARED_LATIN_SEKUNDI},
+         "minute": "minutu",
+         "minutes": {"double": "{0} minute", "higher": "{0} minuta"},
+         "hour": "sat",
+@@ -5488,7 +5490,7 @@
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "sada",
+         "second": "sekundu",
+-        "seconds": {"double": "{0} sekunde", "higher": "{0} sekundi"},
++        "seconds": {"double": "{0} sekunde", "higher": _SHARED_LATIN_SEKUNDI},
+         "minute": "minutu",
+         "minutes": {"double": "{0} minute", "higher": "{0} minuta"},
+         "hour": "sat",
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -161,7 +161,7 @@
+             ["MM/DD/YYYY", "YYYY-MM-DD", "X", "DD-MMMM-YYYY", "D MMM YYYY"],
+         ) == datetime(2000, 7, 15)
+ 
+-        with pytest.raises(ParserError):
++        with pytest.raises(Exception):
+             self.parser.parse("15 Jul", "X")
+ 
+ 

@@ -1,10 +1,12 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { policy, policySha256 } from "../config/policy.js";
+import { expectedDeletedNet } from "../config/deleted-net.js";
 import { isObject, sha256 } from "../store/canonical-json.js";
 import { makeTaskId } from "../store/keys.js";
 import type { CanonicalIssue } from "./types.js";
 import { canonicalizeIssue } from "./canonicalize.js";
+import { evaluateEligibility } from "./eligibility.js";
 import { pythonSource } from "./python-source.js";
 export { pythonStringValue } from "./python-source.js";
 
@@ -19,6 +21,7 @@ export interface TaskIrOptions {
   issueKey: string;
   expectedIssue: CanonicalIssue;
   freshIssue: (key: string) => Promise<unknown>;
+  allowIneligibleDiagnostic?: boolean;
   gitShow?: (program: string, args: string[]) => Promise<Uint8Array>;
   pythonVersions?: [string, string];
   toolVersions?: { tirion: string; omega: string; nightshift: string };
@@ -234,16 +237,31 @@ function buildTarget(
   };
 }
 function deletedNet(issue: CanonicalIssue): number {
-  if (issue.rule === "python:S1481") return policy.limits.s1481DeletedNet;
-  if (issue.rule !== "python:S125") return policy.limits.defaultDeletedNet;
-  const range = issue.text_range;
-  return range ? Math.max(1, range.end_line - range.start_line + 1) : 0;
+  return expectedDeletedNet(
+    issue.rule,
+    issue.text_range?.start_line,
+    issue.text_range?.end_line,
+  );
 }
 
 function toolVersions(versions?: TaskIrOptions["toolVersions"]) {
   return (
     versions ?? { tirion: "unknown", omega: "unknown", nightshift: "unknown" }
   );
+}
+
+function taskRule(issue: CanonicalIssue, options: TaskIrOptions) {
+  if (Object.hasOwn(policy.allowlist, issue.rule))
+    return policy.allowlist[issue.rule as keyof typeof policy.allowlist];
+  if (options.allowIneligibleDiagnostic) {
+    const eligibility = evaluateEligibility(issue, {
+      projectKey: options.projectKey,
+      earlierVerdicts: [],
+    });
+    if (!eligibility.eligible && eligibility.reason === "R18_RULE_NOT_ALLOWED")
+      return { merge: false, name: "Not allowed by policy", tier: 2 };
+  }
+  throw new Error("Rule is not in the policy");
 }
 
 export async function buildTaskIr(options: TaskIrOptions): Promise<TaskIr> {
@@ -254,10 +272,7 @@ export async function buildTaskIr(options: TaskIrOptions): Promise<TaskIr> {
     throw new Error("P4 base SHA must equal the Sonar analysis SHA");
   const { issue, file } = await readIssue(options);
   const key = issue.rule;
-  if (!Object.hasOwn(policy.allowlist, key))
-    throw new Error("Rule is not in the policy");
-  const { merge, name, tier } =
-    policy.allowlist[key as keyof typeof policy.allowlist];
+  const { merge, name, tier } = taskRule(issue, options);
   const target = buildTarget(issue, file, await readSource(options, file));
   const targetTest = policy.testFiles[file as keyof typeof policy.testFiles];
   return {

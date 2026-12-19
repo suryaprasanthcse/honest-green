@@ -16,17 +16,39 @@ export function pytestKey(id: string) {
   return testKey({ classname: module + scope, name: id.slice(last + 2) });
 }
 
-export function parseCollection(text: string) {
-  const lines = text.trimEnd().split("\n");
-  const summary = lines.at(-1)?.trim() ?? "";
-  const match = /^(\d+) tests? collected\b/u.exec(summary);
-  const count = match ? Number.parseInt(match[1]!, 10) : 0;
-  if (!match && !/^no tests collected\b/u.test(summary))
+export type CollectionKind = "base" | "head" | "head-own-tests";
+
+function collectionCounts(summary: string) {
+  const match =
+    /^(?:(\d+)(?:\/(\d+))? tests?|no tests) collected(?: \((\d+ deselected(?:, \d+ warnings?)?|\d+ warnings?)\))?(?: in \d+(?:\.\d+)?s)?$/u.exec(
+      summary,
+    );
+  if (!match) throw new Error("Missing pytest collection summary");
+  const selected = Number(match[1] ?? 0);
+  const total = Number(match[2] ?? selected);
+  const deselected = Number(
+    /^(\d+) deselected/u.exec(match[3] ?? "")?.[1] ?? 0,
+  );
+  if (
+    ![selected, total, deselected].every(Number.isSafeInteger) ||
+    total - selected !== deselected
+  )
     throw new Error("Missing pytest collection summary");
-  const ids = lines.slice(0, -1).filter((line) => /^\S+\.py::/u.test(line));
-  if (ids.length !== count || new Set(ids).size !== count)
+  return { selected, deselected };
+}
+
+export function parseCollection(text: string, kind: CollectionKind = "base") {
+  const lines = text.trimEnd().split(/\r?\n/u);
+  const { selected, deselected } = collectionCounts(lines.pop()!.trim());
+  const ids = lines.filter((line) => /^\S+\.py::/u.test(line));
+  const reduced = deselected > 0 || ids.length < selected;
+  if (
+    (kind === "base" && reduced) ||
+    ids.length > selected ||
+    new Set(ids).size !== ids.length
+  )
     throw new Error("Inconsistent pytest collection IDs");
-  return sorted(ids);
+  return { ids: sorted(ids), reduced };
 }
 
 const entities = new Map([

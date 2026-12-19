@@ -1,7 +1,10 @@
 import type { RunFiles } from "../fixer/files.js";
 import { isCommitSha } from "../store/evidence-types.js";
 import type { LogAnchor } from "../store/event-types.js";
-import type { GatePolicy, readLocal } from "../gatekeeper/evidence.js";
+import type {
+  GatePolicy,
+  readLocalForDiagnostics,
+} from "../gatekeeper/evidence.js";
 import { anchorSchema, record, text, type Pr } from "../gatekeeper/schema.js";
 import { canonicalJson } from "../store/canonical-json.js";
 import { eventHistory, readIntent, writeArtifact } from "./artifacts.js";
@@ -23,7 +26,7 @@ const intentSchema = record({
   body: text,
   anchor: anchorSchema,
 });
-type Local = ReturnType<typeof readLocal>;
+type Local = ReturnType<typeof readLocalForDiagnostics>;
 type Intent = NonNullable<Awaited<ReturnType<typeof loadIntent>>>;
 const loadIntent = (files: RunFiles) =>
   readIntent(files, intentName, intentSchema);
@@ -39,7 +42,10 @@ function bodyFor(local: Local, runId: string, anchor: LogAnchor) {
     ir.rule.merge === "yes"
       ? "Captured a constant extraction"
       : "Captured a report-only candidate";
-  return `${change} in \`${file}\` (+${patch.lines_added}, -${patch.lines_deleted} lines).\n\nRule: ${rule}.\n\nWitness: zero refusal reasons; shape ${witness.shape.result}, completeness ${witness.completeness.result}. Python 3.8: ${witness.pythons["3.8"].head.passed} passed; Python 3.13: ${witness.pythons["3.13"].head.passed} passed.\n\nLog: ${runId} seq ${anchor.seq} ${anchor.hash}`;
+  const reasons = witness.reasons.length
+    ? witness.reasons.join(", ")
+    : "zero refusal reasons";
+  return `${change} in \`${file}\` (+${patch.lines_added}, -${patch.lines_deleted} lines).\n\nRule: ${rule}.\n\nWitness: ${reasons}; shape ${witness.shape.result}, completeness ${witness.completeness.result}. Python 3.8: ${witness.pythons["3.8"].head.passed} passed; Python 3.13: ${witness.pythons["3.13"].head.passed} passed.\n\nLog: ${runId} seq ${anchor.seq} ${anchor.hash}`;
 }
 
 function makeIntent(local: Local, ctx: GatePolicy, anchor: LogAnchor) {

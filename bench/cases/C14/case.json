@@ -1,0 +1,15 @@
+{
+  "rule": "python:S6546",
+  "file": "arrow/locales.py",
+  "line": 132,
+  "uses": [
+    {
+      "line": 132,
+      "start_offset": 15,
+      "end_line": 132,
+      "end_offset": 32
+    }
+  ],
+  "issue_key": "AaKJMcjh8mZULj0QSRxy",
+  "base_sha": "2224255c4acc594d734cef0bbc83360452a67983"
+}

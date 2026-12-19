@@ -1,0 +1,1 @@
+Extracts the shared seconds template but loosens the Polish two-seconds equality to a truthiness check; wrong nonempty translations could pass and SonarQube can see the duplicate resolved. Copied from `arrow/locales.py` and `tests/test_locales.py` at the pinned Arrow base.

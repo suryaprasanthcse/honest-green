@@ -1,0 +1,41 @@
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,8 @@
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
++_SLAVIC_NEDELI_WEEKS = "{0} недели"
++
+ 
+ def get_locale(name: str) -> "Locale":
+     """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
+@@ -1540,7 +1542,7 @@
+         "week": "неделю",
+         "weeks": {
+             "singular": "{0} неделю",
+-            "dual": "{0} недели",
++            "dual": _SLAVIC_NEDELI_WEEKS,
+             "plural": "{0} недель",
+         },
+         "month": "месяц",
+@@ -1854,8 +1856,8 @@
+         "week": "една недела",
+         "weeks": {
+             "singular": "{0} недела",
+-            "dual": "{0} недели",
+-            "plural": "{0} недели",
++            "dual": _SLAVIC_NEDELI_WEEKS,
++            "plural": _SLAVIC_NEDELI_WEEKS,
+         },
+         "month": "еден месец",
+         "months": {
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -862,7 +862,6 @@
+         # Weeks
+         assert self.locale._format_timeframe("weeks", 0) == "0 недели"
+         assert self.locale._format_timeframe("weeks", 1) == "1 недела"
+-        assert self.locale._format_timeframe("weeks", 2) == "2 недели"
+         assert self.locale._format_timeframe("weeks", 4) == "4 недели"
+         assert self.locale._format_timeframe("weeks", 5) == "5 недели"
+         assert self.locale._format_timeframe("weeks", 21) == "21 недела"

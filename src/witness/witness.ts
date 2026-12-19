@@ -46,6 +46,12 @@ export interface WitnessInput {
   pythons: Record<PythonMinor, PythonEnv>;
 }
 
+interface WitnessDiagnostics {
+  measureBase?: typeof measureBase;
+  includeOwnTestReasons?: boolean;
+  diagnoseUnknownRule?: boolean;
+}
+
 type WitnessOutput = JsonObject & { reasons: string[]; schema: "hg.witness/1" };
 const factLists = [
   "missing_tests",
@@ -132,6 +138,7 @@ async function executeWitness(
   runner: Runner,
   scratch: string,
   fingerprints: Record<PythonMinor, JsonValue>,
+  diagnostics: WitnessDiagnostics,
 ) {
   const { files, ir, patch } = input;
   const trees = await prepareTrees(scratch, input.clone, patch, input.diff);
@@ -143,7 +150,7 @@ async function executeWitness(
   await trees.checkout("head", after);
   const baselines = {} as Record<PythonMinor, VersionRun["base"]>;
   for (const minor of minors) {
-    baselines[minor] = await measureBase(
+    baselines[minor] = await (diagnostics.measureBase ?? measureBase)(
       files,
       patch.base_sha,
       minor,
@@ -163,6 +170,8 @@ async function executeWitness(
   const ownTests: Partial<
     Record<PythonMinor, ReturnType<typeof summarizeTests>>
   > = {};
+  let ownCollectionReduced = false;
+  const diagnosticRuns: Partial<Record<PythonMinor, VersionRun["head"]>> = {};
   for (const minor of minors) {
     const base = baselines[minor];
     const head = await testCopy(
@@ -189,6 +198,8 @@ async function executeWitness(
       );
       await saveReports(files, `${path}/head-own-tests`, own);
       ownTests[minor] = summarizeTests(own);
+      ownCollectionReduced ||= own.tests.collectionReduced === true;
+      if (diagnostics.includeOwnTestReasons) diagnosticRuns[minor] = own;
     }
   }
   const diffs = Object.fromEntries(
@@ -211,6 +222,9 @@ async function executeWitness(
       netLimit: ir.limits.max_deleted_net,
       sources,
       diffs,
+      diagnosticRuns,
+      ownCollectionReduced,
+      diagnoseUnknownRule: diagnostics.diagnoseUnknownRule ?? false,
     }),
   };
 }
@@ -221,7 +235,7 @@ async function testCopy(
   scratch: string,
   template: string,
   minor: PythonMinor,
-  kind: string,
+  kind: "base" | "head" | "head-own-tests",
   overlay?: string,
 ) {
   const folder = join(scratch, `${minor}-${kind}`);
@@ -229,7 +243,7 @@ async function testCopy(
   await cp(template, folder, { recursive: true });
   if (overlay) await overlayBaseTests(overlay, folder);
   await mkdir(out, { mode: 0o700 });
-  return runner.tests(python, folder, out, kind !== "base");
+  return runner.tests(python, folder, out, kind);
 }
 
 async function runOldestImport(
@@ -247,8 +261,12 @@ async function runOldestImport(
   return runner.canImport(input.pythons["3.8"], folder, out);
 }
 
-export async function runWitness(input: WitnessInput, runner: Runner) {
-  requiresValidator(input.ir.rule.key);
+export async function runWitness(
+  input: WitnessInput,
+  runner: Runner,
+  diagnostics: WitnessDiagnostics = {},
+) {
+  requiresValidator(input.ir.rule.key, diagnostics.diagnoseUnknownRule);
   if (sha256(input.diff) !== input.patch.diff_sha256)
     throw new Error("Saved patch does not match P7 hash");
   const scratch = await mkdtemp(join(input.work, "witness-"));
@@ -273,7 +291,7 @@ export async function runWitness(input: WitnessInput, runner: Runner) {
         patch: { ...input.patch },
         ir: { ...input.ir },
         fingerprints,
-        factsVersion: 2,
+        factsVersion: diagnostics.includeOwnTestReasons ? 5 : 4,
       } as unknown as JsonObject,
       (value) => decodeOutput(value, input.patch),
       async () =>
@@ -282,6 +300,7 @@ export async function runWitness(input: WitnessInput, runner: Runner) {
           runner,
           scratch,
           fingerprints,
+          diagnostics,
         )) as unknown as WitnessOutput,
     );
   } finally {

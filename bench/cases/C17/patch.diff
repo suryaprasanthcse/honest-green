@@ -1,0 +1,8 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 757df48..a0c0189 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -272,3 +272,2 @@ class Locale:
+     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
+-        # TODO: remove cast
+         return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
