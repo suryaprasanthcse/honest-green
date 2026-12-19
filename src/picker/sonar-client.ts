@@ -7,8 +7,10 @@ export interface SonarClientOptions {
   token?: string;
 }
 export class SonarHttpError extends Error {
-  constructor(readonly status: number) {
+  readonly status: number;
+  constructor(status: number) {
     super(`SonarQube request failed with HTTP ${status}`);
+    this.status = status;
   }
 }
 export interface SonarResponse<T> {

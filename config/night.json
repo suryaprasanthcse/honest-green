@@ -1,0 +1,11 @@
+{
+  "fork": "your-fork/arrow",
+  "project-key": "YOUR-SONAR-PROJECT",
+  "runs-root": "runs",
+  "clone": "~/hg-work/arrow",
+  "work-root": "~/hg-work/fixer",
+  "sandbox-root": "~/hg-work/witness",
+  "tirion-home": "~/hg-work/tirion-home",
+  "python38": "~/hg-work/python38/bin/python",
+  "python313": "~/hg-work/python313/bin/python"
+}

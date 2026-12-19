@@ -167,7 +167,7 @@ async function statistics(
 type VerdictInput = {
   files: RunFiles;
   ctx: GatePolicy;
-  gh: Github;
+  gh?: Github;
   pr: Pr | null;
   reasons: Reason[];
   confirmation: Confirmation | null;
@@ -204,8 +204,10 @@ export async function writeVerdict(input: VerdictInput) {
         });
       }
       const verdict = reasons.length ? "REFUSED" : "WOULD_MERGE";
-      if (verdict === "REFUSED" && pr)
+      if (verdict === "REFUSED" && pr) {
+        if (!gh) throw new Error("Missing GitHub client for PR closure");
         await closeRefused(files, ctx, gh, pr, reasons);
+      }
       await input.cleanup?.();
       return decode(verdictSchema, { ...common, verdict, confirm: null });
     },
@@ -241,6 +243,6 @@ export async function publishVerdict(files: RunFiles, verdict: Verdict) {
     actor: "clerk",
     step: "P14",
     task_id: files.taskId,
-    data,
+    data: { ...data, reasons: verdict.reasons },
   });
 }

@@ -89,6 +89,10 @@ export type JudgeDeps = {
   sonar: SonarService;
   clock: Clock;
   cleanup?: () => Promise<void>;
+  night?: boolean;
+  retryBase?: boolean;
+  deadlineMs?: number;
+  stopBeforeMutation?: AbortSignal;
 };
 
 async function gate(files: RunFiles, ctx: GatePolicy, result: GateResult) {
@@ -140,7 +144,15 @@ async function remoteSteps(
       "09-pr.json",
       { evidence: initial.hashes, fork: ctx.fork },
       prSchema,
-      () => openPullRequest(files, ctx, local, gh, deps.repository),
+      () =>
+        openPullRequest(
+          files,
+          ctx,
+          local,
+          gh,
+          deps.repository,
+          deps.stopBeforeMutation,
+        ),
     );
     const opened = Date.parse(pr.created_at);
     const readPr = pr;
@@ -157,12 +169,16 @@ async function remoteSteps(
           readPr.pr_number,
           readPr.head_sha,
           opened,
-          deps.clock,
+          prClock(deps),
+          deps.night,
         ),
     );
   } catch (error) {
-    if (error instanceof BaseMoved)
+    deps.stopBeforeMutation?.throwIfAborted();
+    if (error instanceof BaseMoved) {
+      if (deps.retryBase && error.retryBeforePr) throw error;
       return { pr, refusal: "E07_BASE_MOVED" as const };
+    }
     if (error instanceof SonarTimeout)
       return { pr, refusal: "E06_SONAR_TIMEOUT" as const };
     if (!pr) throw error; // A PR mutation may have happened; don't discard its intent.
@@ -171,6 +187,17 @@ async function remoteSteps(
     return { pr, refusal: "R15_EVIDENCE_STALE" as const };
   }
   return { pr, refusal: null };
+}
+
+function prClock(deps: JudgeDeps): Clock {
+  return {
+    now: deps.clock.now,
+    async sleep(ms) {
+      deps.stopBeforeMutation?.throwIfAborted();
+      await deps.clock.sleep(ms);
+      deps.stopBeforeMutation?.throwIfAborted();
+    },
+  };
 }
 
 async function confirm(
@@ -238,7 +265,10 @@ async function confirm(
       const clock = {
         now: deps.clock.now,
         sleep: async (ms: number) => {
-          if (deps.clock.now() - last >= config.fixer.heartbeatMs) {
+          if (
+            !deps.night &&
+            deps.clock.now() - last >= config.fixer.heartbeatMs
+          ) {
             await files.store.append({
               event: "heartbeat",
               actor: "merge",
@@ -285,9 +315,15 @@ async function confirm(
             result,
           }),
         knownIssueKeys,
+        deps.deadlineMs,
       );
     },
   );
+}
+
+async function checkMutation(files: RunFiles, deps: JudgeDeps, intent: string) {
+  if (deps.stopBeforeMutation?.aborted && !(await readArtifact(files, intent)))
+    deps.stopBeforeMutation.throwIfAborted();
 }
 
 async function finishMerge(
@@ -306,6 +342,7 @@ async function finishMerge(
     initial.decision !== "refuse" || ctx.localSimulation ? local : null;
   if (!candidate && (await readArtifact(files, "09-pr.intent.json")))
     throw new Error("Local evidence changed after PR intent");
+  await checkMutation(files, deps, "09-pr.intent.json");
   const remote = candidate
     ? await remoteSteps(files, ctx, gh, deps, candidate, initial)
     : { pr: null, refusal: null };
@@ -317,6 +354,7 @@ async function finishMerge(
       reasons: reasonsFor([remote.refusal, ...initial.reasons]),
     };
   const saved = await gate(files, ctx, result);
+  await checkMutation(files, deps, "12-merge.intent.json");
   await afterGate?.();
   const merge =
     candidate && remote.pr
@@ -328,6 +366,7 @@ async function finishMerge(
           gh,
           gate: saved.output,
           gateHash: saved.hash,
+          stopBeforeMutation: deps.stopBeforeMutation,
         })
       : await noMerge(files, ctx, saved.hash);
   return { merge, saved, pr: remote.pr };
@@ -404,7 +443,9 @@ function ensureQueue(
   if (history.some((e) => e.event === "run.end"))
     throw new Error("Run is already closed");
   const verdicts = new Set(
-    history.filter((e) => e.event === "task.verdict").map((e) => e.task_id),
+    history
+      .filter((e) => e.event === "task.verdict" || e.event === "task.deferred")
+      .map((e) => e.task_id),
   );
   const unsettled = history.some(
     (e) =>

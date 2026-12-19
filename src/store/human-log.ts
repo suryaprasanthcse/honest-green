@@ -13,12 +13,45 @@ const summaries: Partial<
   Record<RunEvent["event"], (event: RunEvent) => string>
 > = {
   "unattended.begin": () => "unattended run started",
-  "unattended.end": () => "unattended run ended",
+  "unattended.end": (event) =>
+    `unattended run ended: ${field(event, "reason")}`,
+  "run.start": (event) =>
+    `run started, mode=${field(event, "mode")}, planned ${field(event, "planned_ms")} ms`,
+  "run.end": (event) =>
+    `run ended on ${field(event, "main_end_sha").slice(0, 7)}`,
+  "time.check": (event) =>
+    `checked local clock against GitHub ${field(event, "github_date")}`,
+  heartbeat: (event) =>
+    `heartbeat ${event.step ?? "idle"}, since ${field(event, "since")}, waiting for ${field(event, "waiting_for")}`,
+  "task.start": (event) =>
+    `started ${field(event, "rule")} ${field(event, "file")}:${field(event, "line")}${event.data.probe === true ? " (probe)" : ""}`,
+  "task.deferred": (event) => `deferred: ${field(event, "reason")}`,
+  idle: (event) => `idle: ${field(event, "reason")}`,
+  error: (event) =>
+    event.data.reason === "final_main_read_retry"
+      ? `final GitHub main read failed; retrying in ${field(event, "retry_in_ms")} ms`
+      : "error",
+  "gate.decision": (event) => `gate: ${field(event, "decision")}`,
+  "merge.hold": () => "holding merges, polling for main analysis",
+  "merge.hold_ended": () => "main confirmed; merges may continue",
+  "merging.stopped": (event) => `merging stopped: ${field(event, "reason")}`,
+  "file.paused": (event) =>
+    `file paused: ${field(event, "file")} (${field(event, "code")})`,
+  "file.unpaused": (event) => `file unpaused: ${field(event, "file")}`,
+  "rule.paused": (event) => `rule paused: ${field(event, "rule")}`,
   "queue.ready": (event) =>
     `${field(event, "merge_count")} merge candidates, ${field(event, "report_count")} report only`,
   "step.done": (event) => `${event.step ?? "step"} finished`,
   "step.reused": (event) => `${event.step ?? "step"} reused`,
-  "task.verdict": (event) => `verdict ${field(event, "verdict")}`,
+  "task.verdict": (event) => {
+    const reasons = Array.isArray(event.data.reasons)
+      ? event.data.reasons.filter(
+          (reason) =>
+            typeof reason === "string" && /^[RE]\d\d_[A-Z_]+$/u.test(reason),
+        )
+      : [];
+    return `verdict ${field(event, "verdict")}${reasons.length ? ` ${reasons.join(", ")}` : ""}`;
+  },
   "merge.done": (event) => `merged ${field(event, "merge_sha").slice(0, 7)}`,
   "merge.recovered": (event) =>
     `recovered merge ${field(event, "merge_sha").slice(0, 7)}`,

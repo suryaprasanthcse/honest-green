@@ -11,8 +11,10 @@ import { eventHistory, readIntent, writeArtifact } from "./artifacts.js";
 import type { Github, PullRequest } from "./github.js";
 
 export class BaseMoved extends Error {
-  constructor() {
+  readonly retryBeforePr: boolean;
+  constructor(retryBeforePr = false) {
     super("E07_BASE_MOVED");
+    this.retryBeforePr = retryBeforePr;
   }
 }
 const intentName = "09-pr.intent.json";
@@ -98,7 +100,9 @@ export async function openPullRequest(
   local: Local,
   gh: Github,
   repository: string,
+  stopBeforeMutation?: AbortSignal,
 ): Promise<Pr> {
+  const retryBeforePr = !(await loadIntent(files));
   const intent = await intentFor(files, local, ctx);
   const found = await gh.find(intent.branch);
   if (found) {
@@ -107,12 +111,14 @@ export async function openPullRequest(
     if ((await gh.main()) !== intent.base_sha) throw new BaseMoved();
     return prOutput(found, intent);
   }
-  if ((await gh.main()) !== intent.base_sha) throw new BaseMoved();
+  if ((await gh.main()) !== intent.base_sha) throw new BaseMoved(retryBeforePr);
   // An existing write intent is synced again immediately before each mutation.
   await writeArtifact(files, intentName, intent);
+  stopBeforeMutation?.throwIfAborted();
   await gh.push(intent.branch, intent.head_sha, repository);
   if ((await gh.main()) !== intent.base_sha) throw new BaseMoved();
   await writeArtifact(files, intentName, intent);
+  stopBeforeMutation?.throwIfAborted();
   await gh.create(intent.branch, intent.title, intent.body);
   const created = await gh.find(intent.branch);
   if (!created || created.state !== "OPEN")

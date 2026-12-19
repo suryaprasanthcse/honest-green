@@ -24,12 +24,40 @@ describe("CLI dispatch", () => {
     expect(lines[0]).toContain("requires --fork");
   });
   it("dispatches each placeholder as specified", () => {
-    for (const command of ["run", "resume", "plug-test", "report"]) {
+    for (const command of ["report"]) {
       const lines: string[] = [];
       expect(dispatch([command], (line) => lines.push(line))).toBe(2);
       expect(lines).toEqual(["not implemented"]);
     }
     expect(dispatch(["bench"], () => undefined)).toBeInstanceOf(Promise);
+  });
+  it.each(["run", "resume"])(
+    "rejects malformed %s arguments before starting work",
+    async (command) => {
+      const lines: string[] = [];
+      expect(
+        await dispatch([command, "--unknown"], (line) => lines.push(line)),
+      ).toBe(2);
+      expect(lines.join(" ")).toContain(`nightshift ${command}`);
+    },
+  );
+  it("runs the three isolated pull-the-plug cases", async () => {
+    const lines: string[] = [];
+    expect(
+      await dispatch(["plug-test", "--all"], (line) => lines.push(line)),
+      lines.join("\n"),
+    ).toBe(0);
+    expect(lines.filter((line) => line.endsWith("V1–V9 PASS"))).toHaveLength(3);
+  }, 30_000);
+  it("rejects unknown doctor flags before calling probes", async () => {
+    const doctorCommand = () => {
+      throw new Error("must not probe");
+    };
+    expect(
+      await dispatch(["doctor", "--unknown"], () => undefined, {
+        doctorCommand,
+      }),
+    ).toBe(2);
   });
   it("uses safe fixture options for normal doctor and scan dispatch", () => {
     const cwd = mkdtempSync(join(tmpdir(), "hg-cli-"));

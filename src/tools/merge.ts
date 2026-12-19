@@ -109,6 +109,7 @@ type MergeInput = {
   gh: Github;
   gate: GateResult;
   gateHash: string;
+  stopBeforeMutation?: AbortSignal | undefined;
 };
 function intentFor(input: MergeInput) {
   const { ctx, pr, patch, gateHash } = input;
@@ -244,8 +245,15 @@ async function executeMerge(
   await writeArtifact(files, intentName, intent);
   const result = await admittedAction(
     () => fresh(input),
-    () =>
-      gh.merge!(intent.pr_number, intent.head_sha, intent.subject, intent.idem),
+    () => {
+      input.stopBeforeMutation?.throwIfAborted();
+      return gh.merge!(
+        intent.pr_number,
+        intent.head_sha,
+        intent.subject,
+        intent.idem,
+      );
+    },
   );
   if (result.refused) return refuse("R15_EVIDENCE_STALE");
   return materialize(files, gh, intent, await live(input), false);

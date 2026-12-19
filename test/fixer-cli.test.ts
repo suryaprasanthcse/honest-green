@@ -20,6 +20,9 @@ import {
 } from "../src/fixer/fix-one.js";
 import { intake } from "../src/picker/intake.js";
 import { dispatch } from "../src/cli.js";
+import { nightCommand } from "../src/workflow/command.js";
+import { readEvents } from "../src/store/events.js";
+import { readdir } from "node:fs/promises";
 const sample = new URL("./fixtures/sonar/", import.meta.url);
 const roleFixture = (key: string): string =>
   JSON.parse(
@@ -194,6 +197,101 @@ async function withQueue(run: (fixture: Fixture) => Promise<void>) {
     await rm(dir, { recursive: true, force: true });
   }
 }
+it("runs the real night command on saved intake and closes a P7 refusal without starting Witness or GitHub mutations", async () => {
+  await withQueue(async ({ options, deps, dir, counts, raw }) => {
+    raw(":100644 100644 abc def M\0unrelated.py\0");
+    const runs = join(dir, "runs");
+    const args = [
+      "--mode",
+      "watch",
+      "--hours",
+      "0.35",
+      "--max-tasks",
+      "1",
+      "--left-5h",
+      "20",
+      "--left-week",
+      "50",
+      "--confirm-no-credits",
+      "--runs-root",
+      runs,
+      "--clone",
+      options.clone,
+      "--work-root",
+      options.workRoot,
+      "--sandbox-root",
+      join(dir, "sandbox"),
+      "--tirion-home",
+      options.tirionHome,
+      "--fork",
+      options.fork,
+      "--project-key",
+      options.projectKey,
+      "--from",
+      join(options.queue, "01-intake"),
+    ];
+    const queue = JSON.parse(
+      await readFile(join(options.queue, "03-queue.json"), "utf8"),
+    );
+    const wanted = queue.find(
+      (item: { task_id: string }) => item.task_id === options.task,
+    );
+    args.push("--only-rule", wanted.rule);
+    const meta = JSON.parse(
+      await readFile(join(options.queue, "01-intake/meta.json"), "utf8"),
+    );
+    const analysis = JSON.parse(
+      await readFile(join(options.queue, "01-intake/analysis.json"), "utf8"),
+    );
+    let now = Date.parse("2026-12-20T01:00:00Z");
+    const clock = {
+      now: () => now,
+      sleep: async (ms: number, signal?: AbortSignal) => {
+        if (ms === 21 * 60_000) {
+          now += ms;
+          return;
+        }
+        if (signal && !signal.aborted)
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+      },
+    };
+    const fetcher: typeof fetch = async (input) => {
+      const url = new URL(String(input));
+      if (url.hostname === "api.github.com")
+        return Response.json(
+          { sha: meta.output.analysis_sha },
+          { headers: { date: new Date(now).toUTCString() } },
+        );
+      if (url.pathname === "/api/project_analyses/search")
+        return Response.json(analysis);
+      throw new Error("No other service reads or any writes expected");
+    };
+    const logs: string[] = [];
+    const code = await nightCommand("run", args, (line) => logs.push(line), {
+      clock,
+      fetch: fetcher,
+      disk: async () => 12 * 1024 ** 3,
+      taskServices: { fixer: deps },
+    });
+    expect(code, logs.join("\n")).toBe(0);
+    const [runId] = await readdir(runs);
+    const { events } = await readEvents(join(runs, runId!, "events.jsonl"));
+    expect(counts()).toEqual({ launches: 1, reads: 1 });
+    expect(
+      events.filter(({ event }) => event === "task.verdict"),
+    ).toMatchObject([
+      { data: { verdict: "REFUSED", reasons: ["R08_UNRELATED_FILE"] } },
+    ]);
+    expect(events.some(({ step }) => step === "P8" || step === "P9")).toBe(
+      false,
+    );
+    expect(events.at(-1)?.event).toBe("run.end");
+    expect(await readdir(options.workRoot)).toEqual([]);
+  });
+});
+
 it("runs P4–P7 on a saved queue without network, and reuses a finished patch", async () => {
   await withQueue(async ({ options, deps, dir, counts }) => {
     const { clone, queue, task } = options;
