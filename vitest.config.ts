@@ -7,7 +7,11 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "lcov"],
       include: ["src/**/*.ts"],
-      thresholds: { lines: 85, branches: 85 },
+      thresholds: {
+        lines: 85,
+        branches: 85,
+        "src/picker/**": { branches: 90 },
+      },
     },
   },
 });

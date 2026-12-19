@@ -10,5 +10,20 @@ export default tseslint.config(
     },
     rules: { "@typescript-eslint/no-explicit-any": "error" },
   },
+  {
+    files: ["src/picker/**/*.ts", "src/config/policy.ts", "src/cli.ts"],
+    rules: {
+      complexity: ["error", 14],
+      "no-nested-ternary": "error",
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.property.name='sort'][arguments.length=0]",
+          message: "Pass an explicit compare function to sort.",
+        },
+      ],
+    },
+  },
   { ignores: ["dist/**", "coverage/**", "node_modules/**"] },
 );

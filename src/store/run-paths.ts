@@ -13,7 +13,7 @@ export function artifactPath(dir: string, relative: string): string {
   if (
     isAbsolute(relative) ||
     !parts.every((part) => /^[a-z0-9][a-z0-9_.-]*$/iu.test(part)) ||
-    !relative.endsWith(".json") ||
+    !(relative.endsWith(".json") || relative.endsWith(".jsonl")) ||
     reserved.has(parts[0]!)
   ) {
     throw new Error("Invalid run-relative JSON artifact path");

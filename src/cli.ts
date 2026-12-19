@@ -5,7 +5,11 @@ import {
   scanSecrets,
   type ScanOptions,
 } from "./secrets-scan.js";
-import { realpathSync } from "node:fs";
+import { fstatSync, realpathSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { hasCode } from "./store/atomic-write.js";
+import { createRunId, intake as pickerIntake } from "./picker/intake.js";
+import { loadSecrets } from "./config/secrets.js";
 import { fileURLToPath } from "node:url";
 import {
   verifyCommand,
@@ -20,8 +24,64 @@ export interface DispatchDependencies {
   scanOptions?: ScanOptions;
   verifyOptions?: VerifyCommandDependencies;
 }
+function stdinIsClosed(): boolean {
+  try {
+    const input = fstatSync(0);
+    return (
+      input.isCharacterDevice() && input.rdev === statSync("/dev/null").rdev
+    );
+  } catch (error) {
+    return hasCode(error, "EBADF");
+  }
+}
+
+async function runIntake(
+  args: string[],
+  output: (line: string) => void,
+): Promise<number> {
+  const values = new Map<string, string>();
+  for (let index = 0; index < args.length; index += 1) {
+    const flag = args[index];
+    if (!flag?.startsWith("--") || index + 1 >= args.length) {
+      output(
+        "usage: nightshift intake --fork <owner/repo> --project-key <key> [--from <folder>]",
+      );
+      return 2;
+    }
+    values.set(flag.slice(2), args[++index]!);
+  }
+  const fork = values.get("fork");
+  const projectKey = values.get("project-key");
+  const runId = values.get("run-id") ?? createRunId();
+  if (!fork || !projectKey || !/^[^/]+\/[^/]+$/u.test(fork)) {
+    output("intake requires --fork <owner/repo> and --project-key <key>");
+    return 2;
+  }
+  try {
+    const secrets = loadSecrets(join(process.cwd(), ".env"));
+    const result = await pickerIntake({
+      fork,
+      projectKey,
+      runId,
+      runDir: values.get("run-dir") ?? `runs/${runId}`,
+      ...(values.has("from") ? { from: values.get("from")! } : {}),
+      stdinClosed: stdinIsClosed(),
+      ...(secrets.SONAR_TOKEN ? { token: secrets.SONAR_TOKEN } : {}),
+      knownValues: Object.values(secrets).filter((value): value is string =>
+        Boolean(value),
+      ),
+    });
+    output(
+      `intake complete: ${result.queue.length} eligible, ${result.rejected.length} rejected`,
+    );
+    return 0;
+  } catch (error) {
+    output(error instanceof Error ? error.message : "intake failed");
+    return 1;
+  }
+}
+
 const placeholders = new Set([
-  "intake",
   "run",
   "resume",
   "bench",
@@ -37,6 +97,7 @@ export function dispatch(
   const [command, ...rest] = args;
   if (command === "verify-run")
     return verifyCommand(rest, output, dependencies.verifyOptions);
+  if (command === "intake") return runIntake(rest, output);
   if (command === "doctor") {
     return (
       dependencies.doctorCommand?.(output) ??
