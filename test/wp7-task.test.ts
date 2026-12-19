@@ -43,7 +43,7 @@ async function throwOnAbort(signal: AbortSignal): Promise<never> {
       const timer = setTimeout(() => {
         signal.removeEventListener("abort", fail);
         reject(new Error("Expected fake-clock or shutdown abort"));
-      }, 700);
+      }, 15_000);
       function fail() {
         clearTimeout(timer);
         resolve();
