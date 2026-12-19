@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+auth/
+.tirion/
+tirion-home/
+openai-codex.json
+provider-credentials.json
+evidence/budget.md
