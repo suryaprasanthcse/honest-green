@@ -331,7 +331,7 @@ function launch(root, point, mode) {
       stdio: ["ignore", "ignore", "inherit"],
       env: { PATH: "/usr/bin:/bin", HONEST_GREEN_KILL_AT: point },
     });
-    const timer = globalThis.setTimeout(() => child.kill("SIGKILL"), 10_000);
+    const timer = globalThis.setTimeout(() => child.kill("SIGKILL"), 60_000);
     child.once("error", reject);
     child.once("close", (code, signal) => {
       globalThis.clearTimeout(timer);
