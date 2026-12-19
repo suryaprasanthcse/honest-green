@@ -96,6 +96,12 @@ describe("store primitives", () => {
     ).toThrow("Invalid step identity");
   });
 
+  it("orders canonical keys by UTF-16 code units, not locale collation", () => {
+    expect(
+      canonicalJson({ z: 1, ä: 2, "9": 3, a: 4, é: 5, Z: 6, "10": 7 }),
+    ).toBe('{"10":7,"9":3,"Z":6,"a":4,"z":1,"ä":2,"é":5}');
+  });
+
   it("never replaces the target until the temporary write has finished", async () => {
     const path = join(runDir, "new", "nested", "file.json");
     await atomicWrite(path, Buffer.from("old"));

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { isObject } from "./canonical-json.js";
+import { compareCodeUnits, isObject } from "./canonical-json.js";
 import { taskIdPattern } from "./keys.js";
 import { entries } from "./run-paths.js";
 import { stepSchema } from "./run-step.js";
@@ -44,7 +44,7 @@ async function examineTask(
     if (file.name === "14-verdict.json") return null;
     starts.push(started);
   }
-  const startedAt = starts.sort()[0];
+  const startedAt = starts.sort(compareCodeUnits)[0];
   return startedAt === undefined ? null : { taskId, startedAt };
 }
 

@@ -4,6 +4,12 @@ export type JsonValue =
   null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 export type JsonObject = { [key: string]: JsonValue };
 
+export function compareCodeUnits(left: string, right: string): number {
+  if (left < right) return -1;
+  if (left > right) return 1;
+  return 0;
+}
+
 function encodeArray(value: JsonValue[]): string {
   return `[${Array.from(value, canonicalJson).join(",")}]`;
 }
@@ -20,7 +26,7 @@ export function canonicalJson(value: JsonValue): string {
     [null, Object.prototype].includes(Object.getPrototypeOf(value))
   ) {
     return `{${Object.keys(value)
-      .sort()
+      .sort(compareCodeUnits)
       .map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key]!)}`)
       .join(",")}}`;
   }
