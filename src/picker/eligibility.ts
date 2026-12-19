@@ -22,9 +22,16 @@ function frozen(path: string): boolean {
 }
 function expectedUses(message: string | null): number | null {
   if (message === null) return null;
-  const match =
-    /duplicating this literal\b[\s\S]*?\b(\d+) times?\.?\s*$/iu.exec(message);
-  return match ? Number(match[1]) : null;
+  const trimmed = message.trimEnd();
+  const text = trimmed.endsWith(".") ? trimmed.slice(0, -1) : trimmed;
+  const suffix = / times?$/iu.exec(text.slice(-6));
+  if (!suffix) return null;
+  const end = text.length - suffix[0].length;
+  let start = end;
+  while (/\d/u.test(text[start - 1] ?? "")) start -= 1;
+  if (start === end || /\w/iu.test(text[start - 1] ?? "")) return null;
+  if (!/duplicating this literal\b/iu.test(text.slice(0, start))) return null;
+  return Number(text.slice(start, end));
 }
 function samePolicy(version: string | undefined): boolean {
   return version === policy.version || version === policySha256;

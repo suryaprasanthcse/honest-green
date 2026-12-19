@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateEligibility } from "../src/picker/eligibility.js";
-import { canonicalizeIssue } from "../src/picker/canonicalize.js";
+import { canonicalizeIssue, parseEffort } from "../src/picker/canonicalize.js";
 import {
   emptyPauseState,
   advancePauses,
@@ -279,7 +279,89 @@ it("unpauses all codes for one file and emits one event", () => {
   expect(result.events.map(({ event }) => event)).toEqual(["file.unpaused"]);
 });
 
+it("preserves duration order, whitespace, and numeric conversion", () => {
+  for (const [input, effort] of [
+    [" \t01d\r\n02h\u00a003min ", 603],
+    ["1d3min", 483],
+    ["2h", 120],
+    ["0min", 0],
+    ["9".repeat(400) + "d", Infinity],
+  ] as const)
+    expect(parseEffort(input)).toBe(effort);
+  for (const input of [
+    "",
+    "\t ",
+    "1 d",
+    "1h2d",
+    "1d2d",
+    "1MIN",
+    "1h 1 min",
+    "1m",
+    "-1min",
+  ])
+    expect(parseEffort(input)).toBeNull();
+});
+
+it("rejects a 200,000-character invalid duration in under one second", () => {
+  const input = "1d" + " ".repeat(199_997) + "!";
+  const start = performance.now();
+  expect(parseEffort(input)).toBeNull();
+  expect(performance.now() - start).toBeLessThan(1000);
+});
+
+it("preserves the duplicate-count marker, boundary and suffix rules", () => {
+  const withMessage = (message: string) => check({ ...cleanIssue(), message });
+  for (const message of [
+    "DUPLICATING THIS LITERAL: '5 times'\n03 time\u00a0",
+    "duplicating this literal-3 timeſ.\n",
+    "duplicating this literal😀3 times",
+  ])
+    expect(withMessage(message)).toEqual({ eligible: true });
+  for (const message of [
+    "3 times",
+    "duplicating this literally 3 times",
+    "duplicating this literal x3 times",
+    "duplicating this literal ſ3 times",
+    "duplicating this literal 3  times",
+    "duplicating this literal 3 times .",
+    "duplicating this literal 3 times...",
+    "duplicating this literal 3 times then more",
+  ])
+    expect(withMessage(message)).toMatchObject({
+      reason: "P3_USE_COUNT_MISMATCH",
+    });
+});
+
+it("rejects a 200,000-character message with repeated markers in under one second", () => {
+  const marker = "duplicating this literal 3 times ";
+  const message =
+    marker.repeat(Math.floor(199_999 / marker.length)).padEnd(199_999) + "!";
+  const start = performance.now();
+  expect(check({ ...cleanIssue(), message })).toMatchObject({
+    reason: "P3_USE_COUNT_MISMATCH",
+  });
+  expect(performance.now() - start).toBeLessThan(1000);
+});
+
 describe("Python literal values", () => {
+  it("keeps the complete single or triple delimiter after any supported prefix", () => {
+    expect(pythonStringValue(`''`, 1, 0)).toBe("");
+    expect(pythonStringValue(`U"value'"`, 1, 0)).toBe("value'");
+    expect(pythonStringValue(`R'''a"\nb'''`, 1, 0)).toBe('a"\nb');
+    expect(pythonStringValue(`r"""a'\nb"""`, 1, 0)).toBe("a'\nb");
+    expect(() => pythonStringValue(`Br'''bytes'''`, 1, 0)).toThrow("bytes");
+    expect(() => pythonStringValue(`rF"""formatted"""`, 1, 0)).toThrow(
+      "f-strings",
+    );
+  });
+
+  it("reads a 200,000-character quote-heavy source in under one second", () => {
+    const body = "'".repeat(199_993);
+    const source = `R"""${body}"""`;
+    const start = performance.now();
+    expect(pythonStringValue(source, 1, 0)).toBe(body);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
   it.each([String.raw`'\q'`, String.raw`'\\q'`])(
     "preserves the backslash in %s",
     (source) => {

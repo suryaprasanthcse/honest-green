@@ -184,14 +184,25 @@ function repeatedLiteral(
     throw new Error("S1192 uses do not have the same literal value");
   return literal;
 }
+function sourceLines(source: string): string[] {
+  const lines: string[] = [];
+  let start = 0;
+  for (const ending of source.matchAll(/\r\n?|\n/gu)) {
+    const end = ending.index + ending[0].length;
+    lines.push(source.slice(start, end));
+    start = end;
+  }
+  if (start < source.length) lines.push(source.slice(start));
+  return lines;
+}
+
 function buildTarget(
   issue: CanonicalIssue,
   file: string,
   bytes: Uint8Array,
 ): TaskIr["target"] {
   const source = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  const lines = source.match(/[^\r\n]*(?:\r\n|[\r\n]|$)/gu) ?? [];
-  if (lines.at(-1) === "") lines.pop();
+  const lines = sourceLines(source);
   const python = pythonSource(source);
   const merge = issue.rule === "python:S1192";
   const line = issue.line ?? 1;

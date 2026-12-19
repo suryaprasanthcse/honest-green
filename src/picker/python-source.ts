@@ -1,6 +1,6 @@
 import type { UseLocation } from "./types.js";
 
-const stringOpening = /(?:br|rb|fr|rf|r|u|b|f)?(?:'''|"""|'|")/iy;
+const stringOpening = /(br|rb|fr|rf|r|u|b|f)?('''|"""|'|")/iy;
 const word = /[\p{ID_Continue}]+/uy;
 const simple = new Map(
   Object.entries({
@@ -71,10 +71,12 @@ type Token = {
   literal?: Literal;
 };
 
-function scanString(source: string, start: number, opening: string) {
-  const quote = /['"]+$/u.exec(opening)![0];
-  const prefix = opening.slice(0, -quote.length).toLowerCase();
-  const bodyStart = start + opening.length;
+function scanString(
+  source: string,
+  bodyStart: number,
+  quote: string,
+  prefix: string,
+) {
   let cursor = bodyStart;
   while (cursor < source.length) {
     if (source.startsWith(quote, cursor))
@@ -119,9 +121,18 @@ function tokenize(source: string): Token[] {
 
 function tokenAt(source: string, start: number, logicalLine: number): Token {
   stringOpening.lastIndex = start;
-  const opening = stringOpening.exec(source)?.[0];
+  const opening = stringOpening.exec(source);
   if (opening)
-    return { start, logicalLine, ...scanString(source, start, opening) };
+    return {
+      start,
+      logicalLine,
+      ...scanString(
+        source,
+        stringOpening.lastIndex,
+        opening[2]!,
+        (opening[1] ?? "").toLowerCase(),
+      ),
+    };
   word.lastIndex = start;
   const length = word.exec(source)?.[0].length ?? 1;
   return { start, end: start + length, logicalLine };

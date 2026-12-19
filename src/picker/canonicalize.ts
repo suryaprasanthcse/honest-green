@@ -112,15 +112,25 @@ export function canonicalizeIssue(
   };
 }
 export function parseEffort(value: string): number | null {
-  const match = /^(?:(\d+)d)?\s*(?:(\d+)h)?\s*(?:(\d+)min)?$/u.exec(
-    value.trim(),
-  );
-  if (!match || !match.slice(1).some(Boolean)) return null;
-  return (
-    Number(match[1] ?? 0) * 8 * 60 +
-    Number(match[2] ?? 0) * 60 +
-    Number(match[3] ?? 0)
-  );
+  const text = value.trim();
+  if (text === "") return null;
+  let cursor = 0;
+  let minutes = 0;
+  const units = [
+    [/(\d+)d/uy, 480],
+    [/(\d+)h/uy, 60],
+    [/(\d+)min/uy, 1],
+  ] as const;
+  for (const [pattern, multiplier] of units) {
+    while (/\s/u.test(text[cursor] ?? "")) cursor += 1;
+    pattern.lastIndex = cursor;
+    const match = pattern.exec(text);
+    if (match) {
+      cursor = pattern.lastIndex;
+      minutes += Number(match[1]) * multiplier;
+    }
+  }
+  return cursor === text.length ? minutes : null;
 }
 export function canonicalizePages(
   pages: readonly unknown[],

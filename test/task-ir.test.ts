@@ -170,6 +170,38 @@ describe("P4 task IR", () => {
     await expect(build(12)).rejects.toThrow("exceed 200 lines");
   });
 
+  function reportWindow(source: string) {
+    const issue = { ...raw, rule: "python:S117", line: 1, flows: [] };
+    return buildTaskIr(
+      options({
+        expectedIssue: canonicalizeIssue(issue, "p"),
+        freshIssue: async () => ({ issues: [issue] }),
+        gitShow: async () => Buffer.from(source),
+      }),
+    );
+  }
+
+  it("keeps mixed line endings, internal empty lines and an unterminated last line", async () => {
+    const text = "# one\r\n\r\n# two\r# three\n# four\u2028";
+    const expected = [{ start: 1, end: 5, class: null, text }];
+    expect((await reportWindow(text)).target.windows).toEqual(expected);
+    expect((await reportWindow(text + "\r\n")).target.windows).toEqual(
+      expected,
+    );
+    expect((await reportWindow("")).target.windows).toEqual([
+      { start: 1, end: 0, class: null, text: "" },
+    ]);
+  });
+
+  it("reads a 200,000-character line without a terminator in under one second", async () => {
+    const text = "#" + "x".repeat(199_999);
+    const start = performance.now();
+    expect((await reportWindow(text)).target.windows).toEqual([
+      { start: 1, end: 1, class: null, text },
+    ]);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it("builds report-only limits and preserves the raw CRLF window", async () => {
     const issue = {
       ...raw,
