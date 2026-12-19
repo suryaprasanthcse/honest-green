@@ -6,10 +6,14 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { hasCode } from "../store/atomic-write.js";
 
-export async function findTirion(path: string): Promise<string> {
+export const findTirion = (path: string) => findExecutable("tirion", path);
+export async function findExecutable(
+  name: string,
+  path: string,
+): Promise<string> {
   for (const folder of path.split(delimiter)) {
     if (!isAbsolute(folder)) continue;
-    const file = join(folder, "tirion");
+    const file = join(folder, name);
     try {
       await access(file, constants.X_OK);
       return await realpath(file);
@@ -17,7 +21,9 @@ export async function findTirion(path: string): Promise<string> {
       if (!hasCode(error, "ENOENT") && !hasCode(error, "EACCES")) throw error;
     }
   }
-  throw new Error("Tirion executable not found in an absolute PATH entry");
+  throw new Error(
+    `${name === "tirion" ? "Tirion" : name} executable not found in an absolute PATH entry`,
+  );
 }
 const exec = promisify(execFile);
 async function queryGitIdentity(clone: string, key: string): Promise<string> {

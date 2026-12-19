@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { expect, it } from "vitest";
+import { policy } from "../src/config/policy.js";
 import { classifyExit } from "../src/fixer/classify.js";
 import {
   initialAllowance,
@@ -160,6 +161,66 @@ it("waits with heartbeats and resumes the identical confirmed-limit session", as
     ).toBe(15);
   });
 });
+it.each([1, 2])(
+  "retries a passed reset %i time(s) in the same Fixer session",
+  async (limits) => {
+    await setup(async (files, opts, deps) => {
+      const fixture = await readFile(
+        new URL("./fixtures/tirion/quota-reset-passed.json", import.meta.url),
+      );
+      const launches: number[] = [];
+      let session: string | undefined;
+      deps.night = true;
+      deps.execute = async ({ args, prompt: sent }) => {
+        const i = launches.length;
+        launches.push(deps.now());
+        const current = args[args.indexOf("--session-id") + 1];
+        expect(current).toBeTruthy();
+        session ??= current;
+        expect(current).toBe(session);
+        expect(args.includes("--resume-existing")).toBe(i > 0);
+        expect(sent.toString()).toBe(i ? "continue\n" : prompt.toString());
+        if (i >= limits) return report(0);
+        await writeFile(args[args.indexOf("--result-file") + 1]!, fixture);
+        return report(1);
+      };
+      const result = await runJob(
+        files,
+        opts,
+        await readJob(files),
+        prompt,
+        deps,
+      );
+      expect(result).toMatchObject({ status: "accepted", attempt: 1 });
+      expect(launches).toEqual(
+        Array.from(
+          { length: limits + 1 },
+          (_, i) => now + i * policy.fixer.quotaRetryMs,
+        ),
+      );
+      const log = await events(files);
+      expect(
+        log
+          .filter(({ event }) => event === "quota.wait")
+          .map(({ data }) => [data.reset_ms, data.guess]),
+      ).toEqual(Array.from({ length: limits }, () => [null, false]));
+      expect(log.filter(({ event }) => event === "quota.resume")).toHaveLength(
+        limits,
+      );
+      expect(
+        log
+          .filter(({ event }) => event === "fixer.exit")
+          .map(({ data }) => data.classification),
+      ).toEqual([...Array<string>(limits).fill("quota"), "success"]);
+      expect(
+        log.filter(
+          ({ event, data }) =>
+            event === "task.deferred" || data.unexpected === true,
+        ),
+      ).toEqual([]);
+    });
+  },
+);
 it("stops a recorded orphan before a crash resume, never reusing its launch folder", async () => {
   await setup(async (files, opts, deps) => {
     const tree = await (
@@ -200,6 +261,43 @@ it("stops a recorded orphan before a crash resume, never reusing its launch fold
     ).toBe("stopped");
   });
 });
+it("does not count an already logged launch again when killed before saving the job cursor", async () => {
+  await setup(async (files, opts, deps) => {
+    const launch = "06-fix/attempt-1/launch-1";
+    const exit = classifyExit({ exitCode: 0, nowMs: now, stderr: "" });
+    await save(files, "receipt.json", {
+      exit,
+      exitCode: 0,
+      activeMs: 75,
+      finishedAt: new Date(now).toISOString(),
+      cannotFix: false,
+    });
+    await files.store.append({
+      event: "fixer.exit",
+      actor: "fixer",
+      task_id: files.taskId,
+      step: "P6",
+      data: { launch },
+    });
+    deps.execute = async () => {
+      throw new Error("must only reuse receipt");
+    };
+    const receipt = await runJob(
+      files,
+      opts,
+      await readJob(files),
+      prompt,
+      deps,
+    );
+    expect(receipt.status).toBe("accepted");
+    const logged = (await events(files)).filter(
+      (row) => row.event === "fixer.exit",
+    );
+    expect(logged).toHaveLength(1);
+    expect((await readJob(files)).activeMs).toBe(75);
+  });
+});
+
 it("replays durable receipts without another launch and handles an exhausted lost worktree", async () => {
   await setup(async (files, opts, deps) => {
     const exit = classifyExit({ exitCode: 0, nowMs: now, stderr: "" });

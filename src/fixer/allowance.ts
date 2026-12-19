@@ -1,4 +1,4 @@
-import { policy } from "../config/policy.js";
+import { nightAllowance, policy } from "../config/policy.js";
 import type { FixerExit } from "./classify.js";
 
 export type NoFallback = { fallback: null };
@@ -34,6 +34,17 @@ export const initialAllowance = (
     applied: [],
   };
 };
+const weeklyCostWithMargin =
+  (nightAllowance.solWeeklyBasisPoints * nightAllowance.marginPercent) / 100;
+export function affordableTasks(weeklyLeft: number) {
+  return Math.max(
+    0,
+    Math.floor(
+      (weeklyLeft - nightAllowance.weeklyReserveBasisPoints) /
+        weeklyCostWithMargin,
+    ),
+  );
+}
 export function preflightAllowance(
   state: AllowanceState,
   { fallback }: NoFallback,
@@ -42,7 +53,7 @@ export function preflightAllowance(
   if (state.disabled === "auth") return "E09_SIGN_IN";
   if (
     state.disabled === "weekly" ||
-    (state.windows.week.used_basis_points ?? 0) + 63 > 9000
+    affordableTasks(10_000 - (state.windows.week.used_basis_points ?? 0)) === 0
   )
     return "E05_QUOTA";
   return "start";
@@ -70,8 +81,8 @@ export function recordAllowance(
     if (exit.window === "week") next.disabled = "weekly";
   } else if (exit.kind === "success") {
     for (const [name, cost] of [
-      ["5h", 100],
-      ["week", 50],
+      ["5h", nightAllowance.solFiveHourBasisPoints],
+      ["week", nightAllowance.solWeeklyBasisPoints],
     ] as const) {
       const window = next.windows[name];
       if (

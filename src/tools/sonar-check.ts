@@ -240,24 +240,56 @@ async function prFacts(
   });
 }
 
+function transient(error: unknown) {
+  if (error instanceof SonarHttpError)
+    return error.status === 429 || error.status >= 500;
+  return (
+    error instanceof TypeError ||
+    (error instanceof DOMException && error.name === "TimeoutError")
+  );
+}
+async function pollPr(
+  sonar: SonarService,
+  number: number,
+  head: string,
+  opened: number,
+  now: number,
+  retryUnavailable: boolean,
+) {
+  try {
+    const snapshot = prSnapshot(await sonar.prs(), number);
+    if (
+      snapshot?.revision === head &&
+      Date.parse(snapshot.time) >= opened &&
+      Date.parse(snapshot.time) <= now
+    )
+      return await prFacts(sonar, snapshot, number);
+    return null;
+  } catch (error) {
+    if (!retryUnavailable || !transient(error)) throw error;
+    return null;
+  }
+}
+
 export async function checkPullRequest(
   sonar: SonarService,
   number: number,
   head: string,
   opened: number,
   clock: Clock,
+  retryUnavailable = false,
 ): Promise<Sonar> {
   const deadline = opened + policy.analysisTimeoutMs;
   while (clock.now() < deadline) {
-    const snapshot = prSnapshot(await sonar.prs(), number);
-    if (
-      snapshot?.revision === head &&
-      Date.parse(snapshot.time) >= opened &&
-      Date.parse(snapshot.time) <= clock.now()
-    ) {
-      const result = await prFacts(sonar, snapshot, number);
-      if (result && clock.now() < deadline) return result;
-    }
+    const result = await pollPr(
+      sonar,
+      number,
+      head,
+      opened,
+      clock.now(),
+      retryUnavailable,
+    );
+    if (result && clock.now() < deadline) return result;
     const delay = Math.min(deadline - clock.now(), policy.analysisPollMs);
     if (delay > 0) await clock.sleep(delay);
   }

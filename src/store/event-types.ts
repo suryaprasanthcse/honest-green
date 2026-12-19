@@ -59,9 +59,33 @@ export type MainStart = {
   main_start_sha: string;
 };
 export type RunStartData = LaunchEvidence &
-  Partial<MainStart> & { mode?: "watch" | "merge" };
+  Partial<MainStart> & { mode?: "watch" | "merge"; planned_ms?: number };
 export type RunResumedData = LaunchEvidence & { gap_seconds: number };
 export type RunEndData = { main_end_sha: string };
+export type TimeCheckData = { local_time: string; github_date: string };
+export type HeartbeatData = {
+  task_id: string | null;
+  step: StepId | null;
+  since: string;
+  waiting_for: string | null;
+  free_memory_bytes: number;
+  free_disk_bytes: number;
+  available_cpus: number;
+  allowance: JsonObject;
+};
+export type TaskStartData = {
+  rule: string;
+  file: string;
+  line: number | null;
+  probe: boolean;
+};
+export type TaskDeferredData = {
+  reason: string;
+  reasons: string[];
+  unexpected?: boolean;
+  error?: string;
+};
+export type IdleData = { reason: string; until_ms: number };
 export type UnattendedWindowData = { window_id: string };
 export type UnattendedBeginData = UnattendedWindowData & {
   stdin_closed: boolean;

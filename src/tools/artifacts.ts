@@ -32,8 +32,7 @@ export function taskEvidence(files: RunFiles, remote = true) {
 }
 export async function eventHistory(files: Pick<RunFiles, "dir">) {
   const snapshot = await readEvents(`${files.dir}/events.jsonl`);
-  if (snapshot.problem || snapshot.tail.length)
-    throw new Error("Invalid WP6 event history");
+  if (snapshot.problem) throw new Error("Invalid WP6 event history");
   return snapshot.events;
 }
 

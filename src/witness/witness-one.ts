@@ -149,7 +149,7 @@ function separate(paths: string[]) {
   }
 }
 
-type WitnessOneDeps = {
+export type WitnessOneDeps = {
   validateSystem?: typeof validateSystemMounts;
   python?: typeof preparePython;
   runner?: (signal: AbortSignal) => ReturnType<typeof createRunner>;
@@ -166,8 +166,7 @@ async function runOne(
   separate([dir, clone, requested]);
   await mkdir(requested, { mode: 0o700, recursive: true });
   const work = await realpath(requested);
-  const excluded = [dir, clone, work];
-  separate(excluded);
+  separate([dir, clone, work]);
   const snapshot = await readEvents(join(dir, "events.jsonl"));
   const start = snapshot.events[0];
   if (!start || start.event !== "run.start" || !runIdPattern.test(start.run_id))
@@ -186,18 +185,45 @@ async function runOne(
       prefix: `tasks/${taskId}`,
       store,
     };
-    const saved = await inputs(files);
-    await (deps.validateSystem ?? validateSystemMounts)(excluded);
-    const python = deps.python ?? preparePython;
-    const pythons = {
-      "3.8": await python(options["--python38"], excluded),
-      "3.13": await python(options["--python313"], excluded),
-    };
-    const runner = deps.runner?.(signal) ?? createRunner(sandboxExec(signal));
-    return await runWitness({ files, clone, work, pythons, ...saved }, runner);
+    return await witnessTask(
+      files,
+      {
+        clone,
+        work,
+        python38: options["--python38"],
+        python313: options["--python313"],
+      },
+      signal,
+      deps,
+    );
   } finally {
     await store.close();
   }
+}
+
+export async function witnessTask(
+  files: RunFiles,
+  options: {
+    clone: string;
+    work: string;
+    python38: string;
+    python313: string;
+    excludedRoots?: string[];
+  },
+  signal: AbortSignal,
+  deps: WitnessOneDeps = {},
+) {
+  const { clone, work } = options;
+  const excluded = [files.dir, clone, work, ...(options.excludedRoots ?? [])];
+  const saved = await inputs(files);
+  await (deps.validateSystem ?? validateSystemMounts)(excluded);
+  const python = deps.python ?? preparePython;
+  const pythons = {
+    "3.8": await python(options.python38, excluded),
+    "3.13": await python(options.python313, excluded),
+  };
+  const runner = deps.runner?.(signal) ?? createRunner(sandboxExec(signal));
+  return runWitness({ files, clone, work, pythons, ...saved }, runner);
 }
 
 function diagnostic(error: unknown) {

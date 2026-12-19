@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
 import { policy } from "../config/policy.js";
-import { openRunStore } from "../store/run-store.js";
+import { openRunStore, type RunStore } from "../store/run-store.js";
 import { canonicalizePages } from "./canonicalize.js";
 import { collectEarlierVerdicts } from "./earlier-verdicts.js";
 import {
@@ -77,21 +77,36 @@ export async function intake(options: IntakeOptions): Promise<IntakeResult> {
     ...(options.knownValues ? { knownValues: options.knownValues } : {}),
   });
   try {
-    source ??= verifySource(await savedFolder(join(runDir, intakeFolder)));
-    const { total, analysisSha } = source;
-    const issues = canonicalizePages(
-      source.saved.pages.map((page) => page.value),
-      options.projectKey,
-    );
-    const output = saved
-      ? await reuseDeal(store, saved)
-      : await newDeal(store, options, runId, source, issues);
-    const deal = await publishDeal(store, runDir, output, issues, announced);
-    await savePauseState(store, await loadPauseState(runDir));
-    return { runId, issues, ...deal, total, analysisSha };
+    return await intakeInto(store, options, runId, announced, source, saved);
   } finally {
     await store.close();
   }
+}
+
+export async function intakeInto(
+  store: RunStore,
+  options: IntakeOptions,
+  runId: string,
+  announced: boolean,
+  source?: IntakeSource,
+  saved?: Awaited<ReturnType<typeof finishedP3>>,
+): Promise<IntakeResult> {
+  const { runDir } = options;
+  saved ??= await finishedP3(runDir, runId);
+  source ??= saved
+    ? verifySource(await savedFolder(join(runDir, intakeFolder)))
+    : await readIntakeSource(options);
+  const { total, analysisSha } = source;
+  const issues = canonicalizePages(
+    source.saved.pages.map((page) => page.value),
+    options.projectKey,
+  );
+  const output = saved
+    ? await reuseDeal(store, saved)
+    : await newDeal(store, options, runId, source, issues);
+  const deal = await publishDeal(store, runDir, output, issues, announced);
+  await savePauseState(store, await loadPauseState(runDir));
+  return { runId, issues, ...deal, total, analysisSha };
 }
 
 async function newDeal(

@@ -15,6 +15,7 @@ export default defineConfig({
         "src/witness/**": { lines: 95, branches: 90 },
         "src/gatekeeper/**": { lines: 95, branches: 90 },
         "src/tools/**": { lines: 95, branches: 90 },
+        "src/workflow/**": { lines: 95, branches: 90 },
       },
     },
   },

@@ -195,6 +195,10 @@ describe("WP6 judge and verifier", () => {
     ["merge", "H09", "REFUSED", "bad-gate"],
     ["watch", "H09", "REFUSED", "close-lie"],
     ["merge", "H09", "REFUSED", "early-base-moved"],
+    ["merge", "H09", "REFUSED", "night-base-retry"],
+    ["merge", "H09", "REFUSED", "night-cancel-create"],
+    ["merge", "H09", "REFUSED", "night-cancel-squash"],
+    ["merge", "H09", "MERGED", "night-confirm-deadline"],
     ["merge", "H09", "REFUSED", "late-base-moved"],
     ["merge", "H09", "REFUSED", "post-gate-stale"],
     ["watch", "H09", "REFUSED", "sonar-timeout"],
@@ -264,6 +268,7 @@ describe("WP6 judge and verifier", () => {
         hidden: false,
         comments: [] as Array<{ body: string }>,
       };
+      const shutdown = new AbortController();
       const argsValue = (args: string[], flag: string) =>
         args[args.indexOf(flag) + 1]!;
       const execute: Execute = async (_program, args) => {
@@ -274,10 +279,13 @@ describe("WP6 judge and verifier", () => {
         ) {
           remote.mainReads += 1;
           const duringMerge = remote.mainReads === 3;
+          if (duringMerge && scenario === "night-cancel-squash")
+            shutdown.abort(new Error("fixture shutdown"));
           if (duringMerge && scenario === "post-gate-stale")
             await writeFile(join(task, "07-patch.diff"), "stale after gate");
           const moved =
             scenario === "early-base-moved" ||
+            scenario === "night-base-retry" ||
             (duringMerge && scenario === "late-base-moved");
           value = {
             ...ref,
@@ -286,8 +294,11 @@ describe("WP6 judge and verifier", () => {
               sha: remote.merged || moved ? merge.sha : base,
             },
           };
-        } else if (args.includes("push")) value = {};
-        else if (args[1] === "list") {
+        } else if (args.includes("push")) {
+          if (scenario === "night-cancel-create")
+            shutdown.abort(new Error("fixture shutdown"));
+          value = {};
+        } else if (args[1] === "list") {
           value = remote.pr && !remote.hidden ? [recorded] : [];
           remote.hidden = false;
         } else if (args[1] === "view") {
@@ -384,6 +395,7 @@ describe("WP6 judge and verifier", () => {
         if (url.pathname.endsWith("/project_analyses/search")) {
           if (
             scenario === "main-timeout" ||
+            scenario === "night-confirm-deadline" ||
             (["confirmed-after-hold", "confirm-retry"].includes(scenario) &&
               now < Date.parse(when) + 20 * 60_000)
           )
@@ -424,6 +436,7 @@ describe("WP6 judge and verifier", () => {
               "confirmed-after-hold",
               "main-timeout",
               "confirm-retry",
+              "night-confirm-deadline",
             ].includes(scenario)
           )
             throw new Error("Unexpected sleep");
@@ -494,7 +507,33 @@ describe("WP6 judge and verifier", () => {
               repository,
               sonar,
               clock,
+              ...(scenario.startsWith("night-")
+                ? { night: true, stopBeforeMutation: shutdown.signal }
+                : {}),
+              ...(scenario === "night-base-retry" ? { retryBase: true } : {}),
+              ...(scenario === "night-confirm-deadline"
+                ? { deadlineMs: Date.parse(when) + 10 * 60_000 }
+                : {}),
             });
+          if (
+            [
+              "night-base-retry",
+              "night-cancel-create",
+              "night-cancel-squash",
+            ].includes(scenario)
+          ) {
+            const failures = new Map([
+              ["night-base-retry", "E07_BASE_MOVED"],
+              ["night-cancel-create", "fixture shutdown"],
+              ["night-cancel-squash", "unresolved"],
+            ]);
+            await expect(run()).rejects.toThrow(failures.get(scenario));
+            expect(remote.creates).toBe(
+              Number(scenario === "night-cancel-squash"),
+            );
+            expect(remote.merges).toBe(0);
+            return;
+          }
           if (scenario === "close-lie") {
             await expect(run()).rejects.toThrow("not closed");
             expect(remote.comments).toHaveLength(1);
@@ -552,6 +591,11 @@ describe("WP6 judge and verifier", () => {
             await expect(run()).rejects.toThrow("not yet visible");
           const result = await run();
           expect(result.verdict).toBe(verdict);
+          if (scenario === "night-confirm-deadline")
+            expect(result).toMatchObject({
+              confirm: "unconfirmed",
+              confirmation_reason: "night_deadline",
+            });
           if (scenario === "run-stopped") {
             expect(result.verdict).toBe("WOULD_MERGE");
             expect(remote.merges).toBe(0);

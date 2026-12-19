@@ -416,6 +416,49 @@ describe("WP6 service boundaries", () => {
     expect(execute).toHaveBeenCalledTimes(1);
   });
 
+  it("retries transient night-only Sonar failures but rejects bad authentication and corrupt snapshots", async () => {
+    const outages = [
+      new Response("", { status: 429 }),
+      new Response("", { status: 503 }),
+      new TypeError("fixture link down"),
+      new DOMException("fixture timeout", "TimeoutError"),
+    ];
+    const responses = new Map([
+      ["/api/project_pull_requests/list", "sonar-pr-list-arrow.json"],
+      ["/api/qualitygates/project_status", "sonar-gate-ok.json"],
+      ["/api/issues/search", "sonar-pr-issues-none.json"],
+    ]);
+    const sonar = createSonar(project, async (input) => {
+      const outage = outages.shift();
+      if (outage instanceof Error) throw outage;
+      if (outage) return outage;
+      return new Response(
+        await fixture(responses.get(new URL(String(input)).pathname)!),
+      );
+    });
+    const timer = clock();
+    const head = "87245ce9154b4c1402b8ef6279b2e6624f64e498";
+    await expect(
+      checkPullRequest(sonar, 1, head, at, timer, true),
+    ).resolves.toMatchObject({ gate_status: "OK", analysed_sha: head });
+    expect(timer.sleep).toHaveBeenCalledTimes(4);
+    const noAuth = createSonar(
+      project,
+      async () => new Response("", { status: 401 }),
+    );
+    await expect(
+      checkPullRequest(noAuth, 1, head, at, timer, true),
+    ).rejects.toThrow("request failed");
+    const wrongJson = createSonar(
+      project,
+      async () => new Response("not json"),
+    );
+    await expect(
+      checkPullRequest(wrongJson, 1, head, at, timer, true),
+    ).rejects.toThrow();
+    expect(timer.sleep).toHaveBeenCalledTimes(4);
+  });
+
   it("reads the real PR revision, timestamps, gate conditions, and new issue count", async () => {
     const named = new Map([
       ["/api/project_pull_requests/list", "sonar-pr-list-arrow.json"],

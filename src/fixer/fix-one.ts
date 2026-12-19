@@ -32,6 +32,7 @@ import { gitLocal, inside, type Git } from "./worktree.js";
 
 const settingsPath = new URL("../../config/fixer.json", import.meta.url);
 const templatePath = new URL("../../prompts/fix-v1.md", import.meta.url);
+export const readFixTemplate = () => readFile(templatePath, "utf8");
 export interface FixOneOptions {
   queue: string;
   task: string;
@@ -160,7 +161,10 @@ async function pinRun(
   return { identity: { name, email }, plannedEnd: record.planned_end_ms };
 }
 
-async function launchInfo(options: FixOneOptions, deps: FixOneDeps) {
+export async function launchInfo(
+  options: Pick<FixOneOptions, "tirionHome">,
+  deps: FixOneDeps,
+) {
   const env = tirionEnv(options.tirionHome, process.env);
   const program = deps.program ?? (await findTirion(env.PATH!));
   if (!isAbsolute(program))
@@ -207,7 +211,7 @@ export async function fixOne(input: FixOneOptions, deps: FixOneDeps = {}) {
       store,
     };
     const queued = await loadQueued(files, options.projectKey);
-    const template = await readFile(templatePath, "utf8");
+    const template = await readFixTemplate();
     const pinned = await pinRun(
       options,
       deps,

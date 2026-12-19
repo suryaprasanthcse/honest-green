@@ -3,6 +3,8 @@ import { statfs } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { isProcessIdentity } from "../store/process-identity.js";
+import { readEvents } from "../store/events.js";
+import type { JsonObject } from "../store/canonical-json.js";
 import {
   initialAllowance,
   preflightAllowance,
@@ -45,6 +47,7 @@ export type JobDeps = LaunchDeps & {
   sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
   stop?: typeof stopOrphan;
   plannedEnd: number;
+  night?: boolean;
 };
 export type FixReceipt = {
   status: Terminal;
@@ -82,8 +85,8 @@ export function lostWorktree(job: JobState): JobState {
   return { ...job, minimumAttempt: state.attempt, state };
 }
 
-async function allowance(files: RunFiles): Promise<AllowanceState> {
-  const saved = await loadJson(join(files.dir, "quota.json"));
+export async function readAllowance(dir: string): Promise<AllowanceState> {
+  const saved = await loadJson(join(dir, "quota.json"));
   if (saved === null) return initialAllowance();
   const record = objectValue(saved);
   if (
@@ -115,9 +118,27 @@ function log(
     data: objectValue(data) as import("../store/canonical-json.js").JsonObject,
   });
 }
+async function logLaunch(
+  files: RunFiles,
+  event: "fixer.exit" | "quota.wait" | "quota.resume" | "provider.auth_failed",
+  data: JsonObject & { launch: string },
+) {
+  const snapshot = await readEvents(join(files.dir, "events.jsonl"));
+  if (snapshot.problem) throw new Error("Invalid Fixer event history");
+  if (
+    snapshot.events.some(
+      (row) =>
+        row.event === event &&
+        row.task_id === files.taskId &&
+        row.data.launch === data.launch,
+    )
+  )
+    return;
+  await log(files, event, data);
+}
 async function heartbeat(files: RunFiles, waitingFor: string | null) {
   const disk = await statfs(files.dir);
-  const quota = await allowance(files);
+  const quota = await readAllowance(files.dir);
   await log(files, "heartbeat", {
     waiting_for: waitingFor,
     free_memory_bytes: freemem(),
@@ -136,7 +157,8 @@ function clock(files: RunFiles, deps: JobDeps, waitingFor: string | null) {
   return {
     now: deps.now,
     sleep: (ms: number) => sleep(ms, deps.signal),
-    heartbeat: () => heartbeat(files, waitingFor),
+    heartbeat: () =>
+      deps.night ? Promise.resolve() : heartbeat(files, waitingFor),
     ...(deps.signal ? { signal: deps.signal } : {}),
   };
 }
@@ -149,7 +171,7 @@ async function honorWait(
   const wait = job.state.wait;
   if (!wait) return true;
   const name = launchName(job.state);
-  const quota = await allowance(files);
+  const quota = await readAllowance(files.dir);
   const data = {
     launch: name,
     reason: wait.reason,
@@ -168,13 +190,13 @@ async function honorWait(
       reason: "connection_retry",
       wake_ms: wait.until,
     });
-  else await log(files, event, data);
+  else await logLaunch(files, event, data);
   const deadline = Math.min(wait.until, deps.plannedEnd);
   const resumed = await waitUntil(deadline, clock(files, deps, wait.reason));
   if (!resumed) throw new TaskInterrupted("Fixer interrupted during wait");
   if (deps.now() >= deps.plannedEnd) return false;
   if (event === "quota.wait")
-    await log(files, "quota.resume", {
+    await logLaunch(files, "quota.resume", {
       ...data,
       minutes_waited: Math.max(
         0,
@@ -195,7 +217,7 @@ async function recordExit(
 ): Promise<void> {
   const name = launchName(job.state);
   const now = Date.parse(receipt.finishedAt);
-  const prior = await allowance(files);
+  const prior = await readAllowance(files.dir);
   const updated = recordAllowance(
     prior,
     `${files.taskId}/${name}`,
@@ -203,7 +225,7 @@ async function recordExit(
     now,
   );
   if (updated !== prior) await files.store.writeArtifact("quota.json", updated);
-  await log(files, "fixer.exit", {
+  await logLaunch(files, "fixer.exit", {
     launch: name,
     exit_code: receipt.exitCode,
     classification: receipt.exit.kind,
@@ -213,7 +235,10 @@ async function recordExit(
     fixer_claim: receipt.claim ?? null,
   });
   if (receipt.exit.kind === "auth")
-    await log(files, "provider.auth_failed", { provider: "chatgpt" });
+    await logLaunch(files, "provider.auth_failed", {
+      launch: name,
+      provider: "chatgpt",
+    });
   job.activeMs += receipt.activeMs;
   job.state = advanceAttempt(job.state, receipt.exit, now, job.state.resume);
   await saveJob(files, job);
@@ -312,7 +337,7 @@ async function completed(
 ): Promise<FixReceipt> {
   const status = job.state.terminal;
   if (status === null) throw new Error("Fixer did not reach a terminal state");
-  if (status === "E05_QUOTA" || status === "E09_SIGN_IN")
+  if (!deps.night && (status === "E05_QUOTA" || status === "E09_SIGN_IN"))
     await log(files, "task.deferred", { reason: status });
   const receipt = await readReceipt(files, launchName(job.state));
   return {
@@ -338,7 +363,7 @@ export async function runJob(
       continue;
     }
     if (await recover(files, opts, job, deps)) continue;
-    job.state.terminal = preflight(await allowance(files), job, deps);
+    job.state.terminal = preflight(await readAllowance(files.dir), job, deps);
     if (job.state.terminal) break;
     if (!(await honorWait(files, job, deps))) {
       job.state.terminal = "E05_QUOTA";

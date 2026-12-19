@@ -43,6 +43,7 @@ export const gitLocal: Git = async (args, env) => {
       env: { ...isolated, ...env },
       encoding: "buffer",
       maxBuffer: 32_000_000,
+      timeout: 60_000,
     },
   );
   return result.stdout;

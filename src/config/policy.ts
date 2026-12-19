@@ -1,5 +1,12 @@
 import { canonicalJson, sha256 } from "../store/canonical-json.js";
 
+export const nightAllowance = {
+  weeklyReserveBasisPoints: 1000,
+  marginPercent: 125,
+  solFiveHourBasisPoints: 100,
+  solWeeklyBasisPoints: 50,
+} as const;
+
 export const policy = {
   version: "wp3-1",
   allowlist: {

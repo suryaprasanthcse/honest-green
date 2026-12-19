@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "exit_code": 1,
+  "exit_classification": "failure",
+  "outcome": { "status": "failed" },
+  "error": "error: quota exhausted; the stated reset (2026-12-19 13:00) has passed"
+}

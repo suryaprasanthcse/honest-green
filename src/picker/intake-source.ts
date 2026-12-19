@@ -58,7 +58,7 @@ export async function savedFolder(folder: string): Promise<Saved> {
     ...(githubMain ? { githubMain } : {}),
   };
 }
-function profileName(raw: unknown): string | null {
+export function profileName(raw: unknown): string | null {
   const obj = raw as {
     component?: { measures?: Array<{ metric?: string; value?: string }> };
   };

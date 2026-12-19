@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { doctor, type DoctorOptions } from "./doctor.js";
+import { doctorArgs, nightDoctor } from "./workflow/doctor.js";
 import {
   printSecretsScan,
   scanSecrets,
@@ -86,7 +87,7 @@ async function runIntake(
   }
 }
 
-const placeholders = new Set(["run", "resume", "bench", "plug-test", "report"]);
+const placeholders = new Set(["bench", "report"]);
 const localCommands = new Map<
   string | undefined,
   (
@@ -102,6 +103,25 @@ const localCommands = new Map<
   ["witness-one", (args, output) => witnessOneCommand(args, output)],
   ["gate-fuzz", (args, output) => gateFuzzCommand(args, output)],
   [
+    "plug-test",
+    async (args, output) =>
+      (await import("./workflow/plug.js")).plugCommand(args, output),
+  ],
+  [
+    "run",
+    async (args, output) =>
+      (await import("./workflow/command.js")).nightCommand("run", args, output),
+  ],
+  [
+    "resume",
+    async (args, output) =>
+      (await import("./workflow/command.js")).nightCommand(
+        "resume",
+        args,
+        output,
+      ),
+  ],
+  [
     "judge-one",
     async (args, output) => {
       const { judgeOneCommand } = await import("./tools/judge-one.js");
@@ -109,6 +129,25 @@ const localCommands = new Map<
     },
   ],
 ]);
+function runDoctor(
+  args: string[],
+  output: (line: string) => void,
+  dependencies: DispatchDependencies,
+) {
+  const parsed = doctorArgs(args);
+  if (!parsed) {
+    output("Usage: nightshift doctor [--online] [--config <file>]");
+    return 2;
+  }
+  if (dependencies.doctorCommand) return dependencies.doctorCommand(output);
+  if (dependencies.doctorOptions)
+    return doctor(dependencies.doctorOptions, output);
+  return nightDoctor(parsed, output).catch(() => {
+    output("Doctor could not complete the local checks");
+    return 1;
+  });
+}
+
 export function dispatch(
   args: string[],
   output: (line: string) => void = console.log,
@@ -120,12 +159,7 @@ export function dispatch(
   if (command === "intake") return runIntake(rest, output);
   const local = localCommands.get(command);
   if (local) return local(rest, output, dependencies);
-  if (command === "doctor") {
-    return (
-      dependencies.doctorCommand?.(output) ??
-      doctor(dependencies.doctorOptions, output)
-    );
-  }
+  if (command === "doctor") return runDoctor(rest, output, dependencies);
   if (command === "secrets-scan") {
     return (
       dependencies.secretsScanCommand?.(output) ??

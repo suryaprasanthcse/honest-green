@@ -110,12 +110,13 @@ export async function confirmMerge(
   priorHold = false,
   persist: Persist = noPersistence,
   knownIssueKeys?: ReadonlySet<string>,
+  taskDeadline = Infinity,
 ): Promise<Confirmation> {
   const merged = Date.parse(merge.merged_at);
   if (!Number.isFinite(merged) || merged > clock.now())
     throw new Error("Invalid GitHub merge time");
   const holdAt = merged + 15 * minute;
-  const end = merged + 45 * minute;
+  const end = Math.min(merged + 45 * minute, taskDeadline);
   let hold = priorHold;
   while (clock.now() <= end) {
     if (!hold && clock.now() >= holdAt) {
@@ -138,7 +139,11 @@ export async function confirmMerge(
     await clock.sleep(delay);
   }
   return finalize(
-    { analysis: null, confirm: "unconfirmed", reason: "main_analysis_timeout" },
+    {
+      analysis: null,
+      confirm: "unconfirmed",
+      reason: end === taskDeadline ? "night_deadline" : "main_analysis_timeout",
+    },
     hold,
     notice,
     persist,
