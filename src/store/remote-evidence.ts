@@ -1,4 +1,5 @@
 import { isObject } from "./canonical-json.js";
+import { cloudPrAnalysis } from "./sonar-pr-identity.js";
 import {
   isBranch,
   isCommitSha,
@@ -150,13 +151,17 @@ async function prAnalysis(
   const data = await read(`/api/project_pull_requests/list?${query}`);
   if (!Array.isArray(data.pullRequests))
     throw new Error("Invalid SonarQube PR analysis response");
-  const record: unknown = data.pullRequests.find(
-    (item: unknown) =>
-      isObject(item) &&
-      item.key === String(ref.prNumber) &&
-      item.analysisId === ref.id,
+  const matches: unknown[] = data.pullRequests.filter(
+    (item: unknown) => isObject(item) && item.key === String(ref.prNumber),
   );
-  if (!isObject(record) || !isObject(record.commit)) return null;
+  const [record] = matches;
+  if (matches.length !== 1 || !isObject(record) || !isObject(record.commit))
+    return null;
+  if (ref.id.startsWith("pr-snapshot:")) {
+    const snapshot = cloudPrAnalysis(record);
+    return snapshot?.id === ref.id ? snapshot : null;
+  }
+  if (record.analysisId !== ref.id) return null;
   return analysisRecord(
     record.analysisId,
     record.commit.sha,

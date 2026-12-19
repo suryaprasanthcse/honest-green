@@ -18,6 +18,7 @@ import {
 
 import { fixOneCommand, type FixOneDeps } from "./fixer/fix-one.js";
 import { witnessOneCommand } from "./witness/witness-one.js";
+import { gateFuzzCommand } from "./gatekeeper/fuzz.js";
 
 export type CommandRunner = (args: string[]) => number;
 export interface DispatchDependencies {
@@ -85,14 +86,7 @@ async function runIntake(
   }
 }
 
-const placeholders = new Set([
-  "run",
-  "resume",
-  "bench",
-  "gate-fuzz",
-  "plug-test",
-  "report",
-]);
+const placeholders = new Set(["run", "resume", "bench", "plug-test", "report"]);
 const localCommands = new Map<
   string | undefined,
   (
@@ -106,6 +100,14 @@ const localCommands = new Map<
     (args, output, deps) => fixOneCommand(args, output, deps.fixOneOptions),
   ],
   ["witness-one", (args, output) => witnessOneCommand(args, output)],
+  ["gate-fuzz", (args, output) => gateFuzzCommand(args, output)],
+  [
+    "judge-one",
+    async (args, output) => {
+      const { judgeOneCommand } = await import("./tools/judge-one.js");
+      return judgeOneCommand(args, output);
+    },
+  ],
 ]);
 export function dispatch(
   args: string[],
@@ -135,7 +137,7 @@ export function dispatch(
     return 2;
   }
   output(
-    "Usage: nightshift <doctor|intake|fix-one|witness-one|run|resume|verify-run|bench|gate-fuzz|plug-test|secrets-scan|report>",
+    "Usage: nightshift <doctor|intake|fix-one|witness-one|judge-one|run|resume|verify-run|bench|gate-fuzz|plug-test|secrets-scan|report>",
   );
   return 2;
 }

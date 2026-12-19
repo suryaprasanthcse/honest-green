@@ -8,3 +8,5 @@ runs/
 test/fixtures/sonar/
 test/fixtures/tirion/
 test/fixtures/witness/
+test/fixtures/services/
+test/fixtures/evidence/

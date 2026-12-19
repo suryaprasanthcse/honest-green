@@ -40,10 +40,9 @@ function parse([runId, ...flags]: string[]): Args | undefined {
 }
 
 function remote(cwd: string): VerificationEvidence {
-  const { GITHUB_TOKEN_FORK, SONAR_TOKEN } = loadSecrets(join(cwd, ".env"));
+  const { SONAR_TOKEN } = loadSecrets(join(cwd, ".env"));
   return createRemoteEvidence({
     fetch: globalThis.fetch,
-    ...(GITHUB_TOKEN_FORK ? { githubToken: GITHUB_TOKEN_FORK } : {}),
     ...(SONAR_TOKEN ? { sonarToken: SONAR_TOKEN } : {}),
   });
 }
