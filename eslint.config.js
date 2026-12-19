@@ -11,7 +11,12 @@ export default tseslint.config(
     rules: { "@typescript-eslint/no-explicit-any": "error" },
   },
   {
-    files: ["src/picker/**/*.ts", "src/config/policy.ts", "src/cli.ts"],
+    files: [
+      "src/picker/**/*.ts",
+      "src/fixer/**/*.ts",
+      "src/config/policy.ts",
+      "src/cli.ts",
+    ],
     rules: {
       complexity: ["error", 14],
       "no-nested-ternary": "error",

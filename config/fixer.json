@@ -1,0 +1,21 @@
+{
+  "provider": "chatgpt",
+  "fallback": null,
+  "providers": {
+    "chatgpt": {
+      "profile": "chatgpt",
+      "model": "gpt-6.2-sol",
+      "utility_model": "gpt-6-luna",
+      "effort": "low",
+      "quota": "windows"
+    },
+    "gemini": {
+      "profile": "gemini",
+      "model": "gemini-4-hydrogen",
+      "utility_model": "gemini-4-hydrogen",
+      "effort": "low",
+      "quota": "requests_per_day",
+      "rpd": 20
+    }
+  }
+}

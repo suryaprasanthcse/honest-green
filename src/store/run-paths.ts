@@ -8,12 +8,18 @@ const reserved = new Set([
   "events.recovered.txt",
   "night-shift.log",
 ]);
+const fixerRawPath =
+  /^tasks\/[a-f0-9]{12}\/(?:05-prompt\.md|07-patch\.diff|06-fix\/attempt-[12]\/launch-[1-9][0-9]*\/stderr\.log)$/u;
 export function artifactPath(dir: string, relative: string): string {
   const parts = relative.split("/");
   if (
     isAbsolute(relative) ||
     !parts.every((part) => /^[a-z0-9][a-z0-9_.-]*$/iu.test(part)) ||
-    !(relative.endsWith(".json") || relative.endsWith(".jsonl")) ||
+    !(
+      relative.endsWith(".json") ||
+      relative.endsWith(".jsonl") ||
+      fixerRawPath.test(relative)
+    ) ||
     reserved.has(parts[0]!)
   ) {
     throw new Error("Invalid run-relative JSON artifact path");

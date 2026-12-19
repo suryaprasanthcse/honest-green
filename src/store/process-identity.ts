@@ -41,7 +41,10 @@ export async function readProcessIdentity(
     ).trim();
     return { pid, startTicks, bootId, host: hostname() };
   } catch (error) {
-    if (hasCode(error, "ENOENT") && process.platform === "linux") {
+    if (
+      (hasCode(error, "ENOENT") || hasCode(error, "ESRCH")) &&
+      process.platform === "linux"
+    ) {
       // Distinguish a vanished PID from an unavailable procfs identity source.
       await readFile("/proc/sys/kernel/random/boot_id", "utf8");
       return null;

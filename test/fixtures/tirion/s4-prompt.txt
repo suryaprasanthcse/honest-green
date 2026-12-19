@@ -1,0 +1,46 @@
+Fix exactly one SonarQube issue in this Python repository.
+File you may edit: arrow/locales.py
+Rule: python:S1192 (string literals should not be duplicated)
+Issue: define a constant instead of duplicating the literal "{0} часа" 3 times: 1 use on line 1537, 2 uses on line 1691.
+Current code around those lines:
+--- around line 1537
+        },
+        "minute": "минуту",
+        "minutes": {
+            "singular": "{0} минуту",
+            "dual": "{0} минуты",
+            "plural": "{0} минут",
+        },
+        "hour": "час",
+        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": "{0} часов"},
+        "day": "день",
+        "days": {"singular": "{0} день", "dual": "{0} дня", "plural": "{0} дней"},
+        "week": "неделю",
+        "weeks": {
+            "singular": "{0} неделю",
+            "dual": "{0} недели",
+            "plural": "{0} недель",
+        },
+--- around line 1691
+        "seconds": "{0} няколко секунди",
+        "minute": "минута",
+        "minutes": {
+            "singular": "{0} минута",
+            "dual": "{0} минути",
+            "plural": "{0} минути",
+        },
+        "hour": "час",
+        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": "{0} часа"},
+        "day": "ден",
+        "days": {"singular": "{0} ден", "dual": "{0} дни", "plural": "{0} дни"},
+        "month": "месец",
+        "months": {
+            "singular": "{0} месец",
+            "dual": "{0} месеца",
+            "plural": "{0} месеца",
+        },
+--- end of code
+If the module already has a constant with exactly this text, use it. Otherwise add one constant next to the existing module-level constants, named for what the text means and for every language that uses it. Replace exactly these 3 uses, all of them, also when one line has more than one, and nothing else. When you are done, the quoted text must appear exactly once in the file: in the constant. The text must not change by a single character.
+Limits: edit only arrow/locales.py. No changes to tests or configuration. No NOSONAR, noqa or similar comment. Change at most 40 lines. No line you write may be longer than 88 characters; wrap it if needed. Reformat nothing else. The code must run on Python 3.8. Do not commit or push.
+When done, run this once: ~/hg-work/venv/py313/bin/python -m pytest -q -o addopts="" -p no:cacheprovider tests/test_locales.py
+If it cannot be fixed inside these limits, change nothing and answer CANNOT_FIX: and the reason.
