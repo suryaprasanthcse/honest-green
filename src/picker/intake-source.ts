@@ -3,12 +3,7 @@ import { join } from "node:path";
 import { policy } from "../config/policy.js";
 import { sha256 } from "../store/canonical-json.js";
 import type { RunStore } from "../store/run-store.js";
-import {
-  createSonarClient,
-  getJson,
-  type SonarClient,
-  type SonarResponse,
-} from "./sonar-client.js";
+import type { SonarClient, SonarResponse } from "./sonar-client.js";
 
 export const intakeFolder = "01-intake";
 export type SourceOptions = {
@@ -179,6 +174,7 @@ async function getGithubMain(
   )
     throw new Error("Fork must be owner/repository");
   const url = `https://api.github.com/repos/${parts.map(encodeURIComponent).join("/")}/commits/${policy.mainBranch}`;
+  const { getJson } = await import("./sonar-client.js");
   return getJson(
     () =>
       fetcher(url, {
@@ -226,6 +222,7 @@ export async function readIntakeSource(
   const sleep =
     options.sleep ??
     ((ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const { createSonarClient } = await import("./sonar-client.js");
   const client = createSonarClient({
     fetch: fetcher,
     sleep,

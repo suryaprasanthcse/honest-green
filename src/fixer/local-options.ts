@@ -64,6 +64,7 @@ export function configShow(
       stdio: ["ignore", "pipe", "ignore"],
     });
     let text = "";
+    let overflowed = false;
     const stop = () => {
       if (child.pid !== undefined) {
         try {
@@ -75,8 +76,10 @@ export function configShow(
     };
     const timer = setTimeout(stop, 10_000);
     child.stdout.setEncoding("utf8").on("data", (chunk: string) => {
-      if (text.length + chunk.length > 65_536) stop();
-      else text += chunk;
+      if (text.length + chunk.length > 65_536) {
+        overflowed = true;
+        stop();
+      } else text += chunk;
     });
     child.once("error", () => {
       clearTimeout(timer);
@@ -84,7 +87,7 @@ export function configShow(
     });
     child.once("close", (code) => {
       clearTimeout(timer);
-      if (code === 0) resolve(text);
+      if (code === 0 && !overflowed) resolve(text);
       else reject(new Error("Tirion config probe failed"));
     });
   });

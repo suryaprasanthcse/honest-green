@@ -10,7 +10,13 @@ for (let iteration = 1; iteration <= 20; iteration += 1) {
   console.log(`SIGKILL test ${iteration}/20`);
   const result = spawnSync(
     process.execPath,
-    [vitest, "run", "test/store-kill.test.ts", "test/fixer-kill.test.ts"],
+    [
+      vitest,
+      "run",
+      "test/store-kill.test.ts",
+      "test/fixer-kill.test.ts",
+      "test/wp6-kill.test.ts",
+    ],
     { stdio: "inherit" },
   );
   if (result.status !== 0) {
