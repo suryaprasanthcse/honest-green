@@ -14,6 +14,7 @@ export default tseslint.config(
     files: [
       "src/picker/**/*.ts",
       "src/fixer/**/*.ts",
+      "src/witness/**/*.ts",
       "src/config/policy.ts",
       "src/cli.ts",
     ],

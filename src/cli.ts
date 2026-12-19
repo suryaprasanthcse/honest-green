@@ -17,6 +17,7 @@ import {
 } from "./store/verify-command.js";
 
 import { fixOneCommand, type FixOneDeps } from "./fixer/fix-one.js";
+import { witnessOneCommand } from "./witness/witness-one.js";
 
 export type CommandRunner = (args: string[]) => number;
 export interface DispatchDependencies {
@@ -92,6 +93,20 @@ const placeholders = new Set([
   "plug-test",
   "report",
 ]);
+const localCommands = new Map<
+  string | undefined,
+  (
+    args: string[],
+    output: (line: string) => void,
+    deps: DispatchDependencies,
+  ) => Promise<number>
+>([
+  [
+    "fix-one",
+    (args, output, deps) => fixOneCommand(args, output, deps.fixOneOptions),
+  ],
+  ["witness-one", (args, output) => witnessOneCommand(args, output)],
+]);
 export function dispatch(
   args: string[],
   output: (line: string) => void = console.log,
@@ -101,8 +116,8 @@ export function dispatch(
   if (command === "verify-run")
     return verifyCommand(rest, output, dependencies.verifyOptions);
   if (command === "intake") return runIntake(rest, output);
-  if (command === "fix-one")
-    return fixOneCommand(rest, output, dependencies.fixOneOptions);
+  const local = localCommands.get(command);
+  if (local) return local(rest, output, dependencies);
   if (command === "doctor") {
     return (
       dependencies.doctorCommand?.(output) ??
@@ -120,7 +135,7 @@ export function dispatch(
     return 2;
   }
   output(
-    "Usage: nightshift <doctor|intake|fix-one|run|resume|verify-run|bench|gate-fuzz|plug-test|secrets-scan|report>",
+    "Usage: nightshift <doctor|intake|fix-one|witness-one|run|resume|verify-run|bench|gate-fuzz|plug-test|secrets-scan|report>",
   );
   return 2;
 }

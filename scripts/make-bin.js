@@ -1,4 +1,10 @@
-import { chmodSync, mkdirSync, rmSync, symlinkSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  mkdirSync,
+  rmSync,
+  symlinkSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 
@@ -9,3 +15,7 @@ mkdirSync(binDirectory, { recursive: true });
 rmSync(link, { force: true });
 symlinkSync("../../dist/cli.js", link);
 chmodSync(resolve(root, "dist", "cli.js"), 0o755);
+copyFileSync(
+  resolve(root, "src/witness/ast_facts.py"),
+  resolve(root, "dist/witness/ast_facts.py"),
+);

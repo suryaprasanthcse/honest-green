@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "format:check": "prettier --check \"**/*.{ts,js,json,md,yml,yaml}\" --ignore-path .prettierignore",
     "test": "vitest run --coverage",
+    "test:python": "/usr/bin/python3 -B -m unittest discover -s test -p witness_ast_facts_test.py",
     "test:kill": "node scripts/test-kill.js"
   },
   "dependencies": {

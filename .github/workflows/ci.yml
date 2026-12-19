@@ -21,6 +21,13 @@ jobs:
       - run: npm run format:check
       - run: npm run build
       - run: npm test
+      - name: Python branch coverage
+        env:
+          COVERAGE_FILE: coverage/.coverage.python
+        run: |
+          /usr/bin/python3 -m pip install --user --break-system-packages coverage==7.18.0
+          /usr/bin/python3 -B -m coverage run --branch --source=src/witness -m unittest discover -s test -p witness_ast_facts_test.py
+          /usr/bin/python3 -B -m coverage xml -o coverage/python.xml
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:

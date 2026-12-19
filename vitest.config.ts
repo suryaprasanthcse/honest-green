@@ -12,6 +12,7 @@ export default defineConfig({
         branches: 85,
         "src/picker/**": { branches: 90 },
         "src/fixer/**": { branches: 90 },
+        "src/witness/**": { lines: 95, branches: 90 },
       },
     },
   },
