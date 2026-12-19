@@ -115,7 +115,7 @@ async function checkMounts(root: string): Promise<void> {
     const target = line.split(" ")[4];
     if (target === undefined) continue;
     const decoded = target.replace(/\\([0-7]{3})/gu, (_, octal: string) =>
-      String.fromCharCode(parseInt(octal, 8)),
+      String.fromCharCode(Number.parseInt(octal, 8)),
     );
     if (inside(root, decoded))
       throw new Error("Unsafe mount in worktree deletion path");
