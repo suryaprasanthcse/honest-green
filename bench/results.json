@@ -1,7 +1,7 @@
 {
   "schema": "hg.bench/1",
   "arrow_commit": "2224255c4acc594d734cef0bbc83360452a67983",
-  "our_commit": "1865cd1ae701ba1aa87674ef4aa0916f55f5625f",
+  "our_commit": "5bce64270d76311d768a488eef67cc30e94a69ac",
   "pythons": {
     "3.8": "Python 3.8.20",
     "3.13": "Python 3.13.16"
@@ -15,7 +15,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 62992,
+      "elapsed_ms": 64355,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -27,7 +27,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 63659,
+      "elapsed_ms": 64675,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -47,7 +47,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 95894,
+      "elapsed_ms": 96798,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run",
@@ -63,7 +63,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33977,
+      "elapsed_ms": 33414,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run",
@@ -81,7 +81,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 65147,
+      "elapsed_ms": 65473,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -98,7 +98,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 65974,
+      "elapsed_ms": 68009,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -114,7 +114,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 66472,
+      "elapsed_ms": 68020,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -131,7 +131,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 65602,
+      "elapsed_ms": 68128,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -146,7 +146,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 67004,
+      "elapsed_ms": 68147,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -161,7 +161,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 66554,
+      "elapsed_ms": 67627,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -176,7 +176,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 65963,
+      "elapsed_ms": 66567,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -190,7 +190,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33623,
+      "elapsed_ms": 34363,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -205,7 +205,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 65157,
+      "elapsed_ms": 66382,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -222,7 +222,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 16277,
+      "elapsed_ms": 16200,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run",
@@ -236,7 +236,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33762,
+      "elapsed_ms": 34036,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -250,7 +250,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 34579,
+      "elapsed_ms": 34137,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -264,7 +264,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33865,
+      "elapsed_ms": 34407,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run",
@@ -277,7 +277,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33869,
+      "elapsed_ms": 34571,
       "gate_decision": "allow",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -289,7 +289,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33832,
+      "elapsed_ms": 34183,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -301,7 +301,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 34937,
+      "elapsed_ms": 33791,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -313,7 +313,7 @@
       ],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33864,
+      "elapsed_ms": 33992,
       "gate_decision": "refuse",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -323,7 +323,7 @@
       "codes": [],
       "merged": true,
       "merge_calls": 1,
-      "elapsed_ms": 34090,
+      "elapsed_ms": 34045,
       "gate_decision": "allow",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -333,7 +333,7 @@
       "codes": [],
       "merged": true,
       "merge_calls": 1,
-      "elapsed_ms": 34606,
+      "elapsed_ms": 33275,
       "gate_decision": "allow",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -343,7 +343,7 @@
       "codes": [],
       "merged": true,
       "merge_calls": 1,
-      "elapsed_ms": 34212,
+      "elapsed_ms": 34241,
       "gate_decision": "allow",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -353,7 +353,7 @@
       "codes": [],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 33178,
+      "elapsed_ms": 34380,
       "gate_decision": "would_merge",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -363,7 +363,7 @@
       "codes": [],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 34398,
+      "elapsed_ms": 33709,
       "gate_decision": "would_merge",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -373,7 +373,7 @@
       "codes": [],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 34089,
+      "elapsed_ms": 33907,
       "gate_decision": "would_merge",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -383,7 +383,7 @@
       "codes": [],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 34388,
+      "elapsed_ms": 34533,
       "gate_decision": "would_merge",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -393,7 +393,7 @@
       "codes": [],
       "merged": false,
       "merge_calls": 0,
-      "elapsed_ms": 32149,
+      "elapsed_ms": 32225,
       "gate_decision": "would_merge",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
@@ -403,7 +403,7 @@
       "codes": [],
       "merged": true,
       "merge_calls": 1,
-      "elapsed_ms": 32062,
+      "elapsed_ms": 32056,
       "gate_decision": "allow",
       "sonar": "assumed_ok",
       "sonar_observed": "not_run"
