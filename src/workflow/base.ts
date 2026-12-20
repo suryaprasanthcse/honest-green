@@ -14,6 +14,7 @@ import {
 import { isObject } from "../store/canonical-json.js";
 import { isCommitSha } from "../store/evidence-types.js";
 import { createSonar, mainSnapshot } from "../tools/sonar-check.js";
+import { history } from "./history.js";
 import { type NightPlan } from "./plan.js";
 import { boundedFetch, readMain } from "./services.js";
 import type { TaskServices } from "./task.js";
@@ -41,12 +42,21 @@ async function analysedMain(
   plan: NightPlan,
   svc: TaskServices,
   signal: AbortSignal,
+  fallbackRunDir?: string,
 ) {
   const fetch = boundedFetch(svc.fetch, signal);
   const main = await readMain(plan.config.fork, fetch);
   const sonar = createSonar(plan.config["project-key"], fetch, svc.sonarToken);
-  if (!mainSnapshot(await sonar.analyses(), main.sha)) return null;
-  return main.sha;
+  const analyses = await sonar.analyses();
+  if (mainSnapshot(analyses, main.sha)) return main.sha;
+  if (
+    fallbackRunDir &&
+    (await history(fallbackRunDir)).some(
+      ({ event }) => event === "merging.stopped",
+    )
+  )
+    return mainSnapshot(analyses)?.revision ?? null;
+  return null;
 }
 export async function baseFor(
   files: RunFiles,
@@ -60,7 +70,8 @@ export async function baseFor(
     return saved;
   }
   const base =
-    (await retryState(files))?.base ?? (await analysedMain(plan, svc, signal));
+    (await retryState(files))?.base ??
+    (await analysedMain(plan, svc, signal, files.dir));
   if (base)
     await files.store.writeArtifact(`${files.prefix}/${baseFile}`, base);
   return base;

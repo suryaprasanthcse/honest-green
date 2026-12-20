@@ -101,22 +101,27 @@ export async function openPullRequest(
   gh: Github,
   repository: string,
   stopBeforeMutation?: AbortSignal,
+  skipBaseCheck = false,
 ): Promise<Pr> {
   const retryBeforePr = !(await loadIntent(files));
   const intent = await intentFor(files, local, ctx);
+  const checkBase = async (retry = false) => {
+    if (!skipBaseCheck && (await gh.main()) !== intent.base_sha)
+      throw new BaseMoved(retry);
+  };
   const found = await gh.find(intent.branch);
   if (found) {
     if (found.state !== "OPEN")
       throw new Error("Recovered pull request is not open");
-    if ((await gh.main()) !== intent.base_sha) throw new BaseMoved();
+    await checkBase();
     return prOutput(found, intent);
   }
-  if ((await gh.main()) !== intent.base_sha) throw new BaseMoved(retryBeforePr);
+  await checkBase(retryBeforePr);
   // An existing write intent is synced again immediately before each mutation.
   await writeArtifact(files, intentName, intent);
   stopBeforeMutation?.throwIfAborted();
   await gh.push(intent.branch, intent.head_sha, repository);
-  if ((await gh.main()) !== intent.base_sha) throw new BaseMoved();
+  await checkBase();
   await writeArtifact(files, intentName, intent);
   stopBeforeMutation?.throwIfAborted();
   await gh.create(intent.branch, intent.title, intent.body);

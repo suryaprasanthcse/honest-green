@@ -196,6 +196,7 @@ describe("WP6 judge and verifier", () => {
     ["merge", "H09", "REFUSED", "bad-gate"],
     ["watch", "H09", "REFUSED", "close-lie"],
     ["merge", "H09", "REFUSED", "early-base-moved"],
+    ["watch", "H09", "REFUSED", "early-base-moved"],
     ["merge", "H09", "REFUSED", "night-base-retry"],
     ["merge", "H09", "REFUSED", "night-cancel-create"],
     ["merge", "H09", "REFUSED", "night-cancel-squash"],
@@ -212,6 +213,7 @@ describe("WP6 judge and verifier", () => {
     ["merge", "H09", "MERGED", "merge-retry"],
     ["watch", "H09", "WOULD_MERGE", "create-retry"],
     ["merge", "H09", "WOULD_MERGE", "run-stopped"],
+    ["merge", "H09", "WOULD_MERGE", "run-stopped-base-moved"],
     ["merge", "H09", "MERGED", "confirm-retry"],
     ["watch", "H09", "REFUSED", "close-lost-response"],
     ["merge", "H09", "MERGED", "merge-result-retry"],
@@ -288,6 +290,7 @@ describe("WP6 judge and verifier", () => {
             await writeFile(join(task, "07-patch.diff"), "stale after gate");
           const moved =
             scenario === "early-base-moved" ||
+            scenario === "run-stopped-base-moved" ||
             scenario === "night-base-retry" ||
             (duringMerge && scenario === "late-base-moved");
           value = {
@@ -500,7 +503,7 @@ describe("WP6 judge and verifier", () => {
               report_count: 0,
             },
           });
-          if (scenario === "run-stopped")
+          if (scenario.startsWith("run-stopped"))
             await store.append({
               event: "merging.stopped",
               actor: "merge",
@@ -606,6 +609,11 @@ describe("WP6 judge and verifier", () => {
           if (scenario === "run-stopped") {
             expect(result.verdict).toBe("WOULD_MERGE");
             expect(remote.merges).toBe(0);
+          }
+          if (scenario === "run-stopped-base-moved") {
+            expect(remote.creates).toBe(1);
+            expect(remote.merges).toBe(0);
+            expect(remote.mainReads).toBe(0);
           }
           if (scenario === "intake-missing-page") {
             expect(result.confirm).toBe("unconfirmed");

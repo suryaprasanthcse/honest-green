@@ -358,7 +358,7 @@ export function issueState(value: unknown, key: string, project: string) {
   return classifyIssue(row);
 }
 
-export function mainSnapshot(value: unknown, commit: string) {
+export function mainSnapshot(value: unknown, commit?: string) {
   const entries = rows(object(value).analyses);
   const keys = entries.map(({ key }) => decode(text, key));
   if (new Set(keys).size !== keys.length)
@@ -367,8 +367,8 @@ export function mainSnapshot(value: unknown, commit: string) {
   if (!latest) return null;
   const revision = decode(isCommitSha, latest.revision);
   const date = decode(timestamp, latest.date);
-  if (revision !== commit) return null;
-  if (entries.filter((entry) => entry.revision === commit).length !== 1)
+  if (commit !== undefined && revision !== commit) return null;
+  if (entries.filter((entry) => entry.revision === revision).length !== 1)
     throw new Error("Ambiguous main analysis revision");
   return { key: keys[0]!, revision, date };
 }
