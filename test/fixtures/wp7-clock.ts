@@ -21,6 +21,14 @@ export function manualClock(now: number) {
   };
   return {
     ...clock,
+    async asleep() {
+      const until = performance.now() + 15_000;
+      while (timers.size === 0) {
+        if (performance.now() >= until)
+          throw new Error("Timed out waiting for a manual-clock timer");
+        await new Promise<void>((resolve) => setImmediate(resolve));
+      }
+    },
     advance(ms: number) {
       now += ms;
       for (const alarm of timers) alarm();

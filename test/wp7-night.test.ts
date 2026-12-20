@@ -1131,6 +1131,7 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
         actor: "system",
         data: { reason: "pacing" },
       });
+      await clock.asleep();
       clock.advance(heartbeatMs);
       expect((await waitFor("heartbeat")).data).toMatchObject({
         task_id: null,
@@ -1148,6 +1149,7 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
         task_id: taskId,
         step: "P6",
       });
+      await clock.asleep();
       clock.advance(heartbeatMs);
       expect((await waitFor("heartbeat", 2)).data).toMatchObject({
         task_id: taskId,
@@ -1161,6 +1163,7 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
         task_id: taskId,
         step: "P6",
       });
+      await clock.asleep();
       clock.advance(hour - 2 * heartbeatMs);
       expect((await waitFor("heartbeat", 3)).data).toMatchObject({
         task_id: taskId,
@@ -1171,10 +1174,12 @@ it("reports idle, working and waiting heartbeats, retries GitHub time, and stops
       expect((await waitFor("error")).data.reason).toBe(
         "github_time_unavailable",
       );
+      await clock.asleep();
       clock.advance(heartbeatMs);
       expect((await waitFor("time.check")).data.github_date).toBe(
         new Date(startedMs).toUTCString(),
       );
+      await clock.asleep();
       clock.advance(31 * minute);
       expect((await waitFor("error", 2)).data.reason).toBe(
         "work_exceeded_grace_period",
