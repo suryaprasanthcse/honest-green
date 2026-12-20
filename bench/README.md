@@ -17,3 +17,5 @@ node dist/cli.js bench --clone <arrow clone> --work-root <empty folder> \
 ```
 
 The paths must not contain the word "bench": the checks must not be able to tell a test from a normal night task.
+
+The patches in `cases/` contain lines from arrow, which is licensed under Apache-2.0; see [ARROW-LICENSE](ARROW-LICENSE).
