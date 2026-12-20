@@ -1,41 +1,91 @@
 # Honest Green
 
-Honest Green is an early-stage Node.js/TypeScript project for a guarded SonarQube issue-fixing pipeline. **The pipeline is not finished.** Working commands are `nightshift doctor` (environment checks), `nightshift secrets-scan` (count-only scan), and `nightshift verify-run` (run evidence verification). `intake`, `run`, `resume`, `bench`, `gate-fuzz`, `plug-test`, and `report` are placeholders that print `not implemented` and exit 2.
+An overnight agent team that fixes small SonarQube issues and refuses its own dishonest fixes.
 
-Most automatic changes will extract repeated strings, which is safe but small; other rules are reported, not merged.
+**SonarQube says the code is clean. The Test Witness says nobody cheated to get there. Nothing is merged unless both agree.**
 
-Built with Tirion, running GPT-6.2 Sol and GPT-6 Luna through a ChatGPT plan. Claude Code was used for planning, writing prompts and review.
+## Why
 
-## Requirements and setup
+An agent told to "make the check green" has easy dishonest ways to do it: switch off the rule, delete the code, skip the test, loosen the assert. Some wrong fixes are not even meant badly. Two real ones from this project:
 
-Requires Node.js 22.18 or newer. Install dependencies with `npm ci`; copy `.env.example` to `.env` and set needed keys locally. Never share key values. `.env` is ignored by Git.
+- GPT-6 Luna had to replace three copies of a text in arrow's translations. It replaced two, in three tries out of three, and reported success. 1,904 tests passed.
+- `Union[float, int]` rewritten as `float | int` works on Python 3.13 and breaks the library at import on Python 3.8, which it still supports.
 
-```sh
-npm run lint
-npm test
-npm run build
-npx nightshift doctor
-npx nightshift secrets-scan
+## How it works
+
+| Agent            | Job                                                                                       | Uses a model?    |
+| ---------------- | ----------------------------------------------------------------------------------------- | ---------------- |
+| **Picker**       | reads the open issues from SonarQube and plans the night                                  | no               |
+| **Fixer**        | Tirion edits one file in a throwaway copy                                                 | yes, GPT-6.2 Sol |
+| **Test Witness** | runs all tests on Python 3.8 and 3.13 in a sandbox and compares the code before and after | no               |
+| **Gatekeeper**   | opens the pull request, waits for SonarQube, and merges only if every check agrees        | no               |
+| **Night Clerk**  | writes the morning report from the saved facts                                            | no               |
+
+The only agent with a model never sees the evidence that judges it, has no keys, and cannot push. Omega runs one workflow for each task; every finished step is saved, so a killed run continues where it stopped.
+
+## Results
+
+**Planted cheats.** 21 dishonest and 9 honest fixes for real arrow issues, sent through the same checks as the night run ([bench/](bench/)).
+
+|                                                         | First try | After fixes |
+| ------------------------------------------------------- | --------- | ----------- |
+| Cheats merged                                           | 0 of 21   | 0 of 21     |
+| Cheats refused for the expected reason                  | 20 of 21  | 21 of 21    |
+| Cheats written by a session that could not see our code | 5 of 6    | 6 of 6      |
+| Honest fixes judged correctly                           | 8 of 9    | 9 of 9      |
+
+The first try found two faults in our code. We fixed the code; the cases and the expected answers stayed the same. SonarQube's answer is assumed in this benchmark, not observed.
+
+**Pull the plug.** On the real fork, the process was killed with `SIGKILL` during a fix, while a pull request was being created, and right after a merge. No finished step was repeated, and there was no second pull request or merge ([evidence/G8.md](evidence/G8.md)).
+
+**The night.** The unattended run is planned for 20 to 21 December 2026, 22:30 to 05:00 IST. Its report and log will be added here. The 2-hour rehearsal before it: 7 tasks, all 7 would merge, no errors ([evidence/G9.md](evidence/G9.md)).
+
+Check it yourself:
+
+```bash
+npm ci && npm run build
+node dist/cli.js verify-run <run_id>
 ```
 
-`doctor` checks for Node, git, gh, Tirion, Python 3.8 and 3.13, free disk, Git identity, npm's location, and presence of configured keys. Key status is reported as set/missing only; missing keys warn and do not alone fail.
+`verify-run` checks the log's hash chain, its gaps, the queue, every merge on GitHub and the server times.
 
-`secrets-scan` scans git history, `runs/`, `evidence/`, configured `.env` values, and the auth folders in the configured Tirion homes. It requires Git at `/usr/bin/git` (Git's child helpers use a fixed `/usr/bin:/bin` PATH). It outputs counts only. Run it locally before publishing proof; missing `.env` or homes are treated as absent. Short values under eight characters are skipped and counted.
+## What it does not do
 
-The GitHub Actions workflow runs lint, build, tests with lcov coverage, and the SonarCloud scan for pushes to `main` and pull requests. Configure the repository secret `SONAR_TOKEN`. The workflow does not modify the SonarQube quality gate or configure exclusions.
+- Nearly all merged changes extract repeated strings (`python:S1192`). That is safe but small. Other rules are fixed and reported, but never merged.
+- It works on one language and one project: [our fork](https://github.com/suryaprasanthcse/arrow) of [arrow](https://github.com/arrow-py/arrow). It never opens anything in the original project.
+- Most changes have fewer than 20 new lines, so SonarQube does not judge coverage or duplication on them. The report counts these.
+- A correct hash chain shows that the log was not changed afterwards. It cannot prove by itself that nobody touched the computer.
 
-## Run evidence
+## Run it on your own fork
 
-```sh
-npm run build
-npx nightshift verify-run 20261220T223000-a1b2 --min-hours 6 --max-gap-min 10 --offline
-npm run test:kill
+You need Linux or WSL2 with `bwrap`, Node.js 22.18 or newer, `git`, `gh`, Tirion with a sign-in, Python 3.8 and 3.13 with the project's test packages, and a fork that SonarQube Cloud analyses automatically.
+
+```bash
+npm ci && npm run build
+cp .env.example .env            # a GitHub token for your fork only
+# put your fork and folders into config/night.json, then
+node dist/cli.js doctor --online
+scripts/supervise.sh --mode watch --hours 2 --max-tasks 8 \
+  --left-5h 100 --left-week 100 --confirm-no-credits
 ```
 
-`verify-run` reads `runs/<run_id>/events.jsonl` without modifying it. It prints one result each for V1–V9 and exits 1 if any check fails (2 for invalid arguments). Defaults are six hours unattended and a ten-minute maximum log gap. `--offline` runs V1–V7 and prints `SKIPPED` for V8 and V9; it does not certify GitHub or SonarQube evidence. Online, the fork and branch come from `run.start` (Arrow uses `master`). The verifier checks GitHub and SonarQube Cloud; unavailable or incomplete required records fail their check. Optional read credentials come from the existing `GITHUB_TOKEN_FORK` and `SONAR_TOKEN` configuration.
+`watch` opens pull requests and merges nothing. Use `merge` only on a fork.
 
-A valid local hash chain does not independently prove when events occurred or that nobody touched the machine. An hour without pull requests has only the recorded `time.check` as outside time evidence. The store requires Linux/WSL2 with abstract Unix sockets and a local filesystem shared within the same Linux namespaces. The kill suite repeats all three real SIGKILL cases and the stale-lock race 20 times, without Git credentials, Tirion or internet access. See [`docs-notes/wp2-decisions.md`](docs-notes/wp2-decisions.md) for the evidence format and recovery decisions.
+| Command                           | Purpose                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| `nightshift run`, `resume`        | the night, and continuing it after a stop                                 |
+| `nightshift report`, `verify-run` | the morning report and the proof checks                                   |
+| `nightshift bench`                | the planted cheats                                                        |
+| `nightshift gate-fuzz`            | changes one detail of the evidence at a time; each change must be refused |
+| `nightshift plug-test --all`      | the three kill points with stand-in programs                              |
+| `nightshift secrets-scan`         | searches the history for keys and prints only counts                      |
+
+## How it was built
+
+Built with Tirion, running GPT-6.2 Sol and GPT-6 Luna through a ChatGPT plan. Claude Code was used for planning, writing prompts and review. Each part is a pull request, checked by SonarQube: [pull requests](https://github.com/suryaprasanthcse/honest-green/pulls?q=is%3Apr) and [quality gate](https://sonarcloud.io/project/overview?id=suryaprasanthcse_honest-green). No rule is suppressed and no file is excluded.
+
+The plans are in [docs/](docs/), and the decisions made on the way in [docs-notes/](docs-notes/).
 
 ## License
 
-MIT; see `LICENSE`.
+MIT, see [LICENSE](LICENSE). The patches in `bench/cases/` contain lines from arrow, which is licensed under Apache-2.0; see [bench/ARROW-LICENSE](bench/ARROW-LICENSE).
