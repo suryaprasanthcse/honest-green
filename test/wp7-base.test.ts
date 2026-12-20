@@ -16,6 +16,75 @@ import { type NightPlan } from "../src/workflow/plan.js";
 import { nightClock } from "../src/workflow/services.js";
 import type { TaskServices } from "../src/workflow/task.js";
 
+it("selects the newest analysed base only after merging stops, without relaxing retries", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "wp7-stopped-base-"));
+  const runId = "20261220T223000-abcd";
+  const taskId = "123456789abc";
+  const prefix = `tasks/${taskId}`;
+  const store = await openRunStore({
+    runDir: dir,
+    runId,
+    launch: { stdin_closed: true },
+  });
+  const files = { dir, prefix, runId, taskId, store };
+  const plan = {
+    config: {
+      fork: "fixture-owner/arrow",
+      "project-key": "fixture-owner_arrow",
+    },
+  } as NightPlan;
+  const main = "a".repeat(40);
+  const newest = "b".repeat(40);
+  const older = "c".repeat(40);
+  const date = "2026-12-19T10:00:00+0000";
+  let analyses = [
+    { key: "newest", revision: newest, date },
+    { key: "older", revision: older, date: "2026-12-19T09:00:00+0000" },
+  ];
+  const signal = new AbortController().signal;
+  const svc: TaskServices = {
+    clock: nightClock,
+    signal,
+    fetch: async (url) =>
+      new URL(String(url)).hostname === "api.github.com"
+        ? Response.json(
+            { sha: main },
+            { headers: { date: "Sat, 19 Dec 2026 10:00:00 GMT" } },
+          )
+        : Response.json({ analyses }),
+  };
+  const select = (id = taskId) =>
+    baseFor({ ...files, taskId: id, prefix: `tasks/${id}` }, plan, svc, signal);
+  try {
+    expect(await select()).toBeNull();
+    await store.append({
+      actor: "merge",
+      event: "merging.stopped",
+      data: { reason: "main_analysis_timeout" },
+    });
+    expect.soft(await select()).toBe(newest);
+    expect(
+      await pinRetry(
+        { ...files, prefix: "tasks/abcdef012345", taskId: "abcdef012345" },
+        plan,
+        svc,
+        signal,
+      ),
+    ).toBe(false);
+    analyses.unshift({
+      key: "main",
+      revision: main,
+      date: "2026-12-19T11:00:00+0000",
+    });
+    expect(await select("abcdef012345")).toBe(main);
+    analyses = [];
+    expect(await select("abcdef012346")).toBeNull();
+  } finally {
+    await store.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 it("archives a moved-base attempt once, never follows a retry symlink, and fetches only the pinned fork", async () => {
   const root = await mkdtemp(join(tmpdir(), "wp7-base-"));
   const runId = "20261220T223000-abcd";

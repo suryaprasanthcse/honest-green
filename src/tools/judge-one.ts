@@ -127,11 +127,12 @@ async function gate(files: RunFiles, ctx: GatePolicy, result: GateResult) {
 }
 
 type Local = ReturnType<typeof readLocal>;
+type RemoteDeps = JudgeDeps & { skipBaseCheck?: boolean };
 async function remoteSteps(
   files: RunFiles,
   ctx: GatePolicy,
   gh: Github,
-  deps: JudgeDeps,
+  deps: RemoteDeps,
   local: ReturnType<typeof readLocalForDiagnostics>,
   initial: GateResult,
 ) {
@@ -152,6 +153,7 @@ async function remoteSteps(
           gh,
           deps.repository,
           deps.stopBeforeMutation,
+          deps.skipBaseCheck,
         ),
     );
     const opened = Date.parse(pr.created_at);
@@ -329,7 +331,7 @@ async function checkMutation(files: RunFiles, deps: JudgeDeps, intent: string) {
 async function finishMerge(
   files: RunFiles,
   ctx: GatePolicy,
-  deps: JudgeDeps,
+  deps: RemoteDeps,
   gh: Github,
   initial: GateResult,
   local: ReturnType<typeof readLocalForDiagnostics> | null,
@@ -375,7 +377,7 @@ async function finishMerge(
 async function finish(
   files: RunFiles,
   ctx: GatePolicy,
-  deps: JudgeDeps,
+  deps: RemoteDeps,
   gh: Github,
   initial: GateResult,
   local: Local | null,
@@ -507,11 +509,10 @@ export async function judgeTask(
   const history = await judgeHistory(files, ctx, deps);
   const verdict = await savedVerdict(files, ctx, history);
   if (verdict) return verdict;
-  const effective =
+  const skipBaseCheck =
     history.some((e) => e.event === "merging.stopped") &&
-    !(await readArtifact(files, "12-merge.intent.json"))
-      ? { ...ctx, mode: "watch" as const }
-      : ctx;
+    !(await readArtifact(files, "12-merge.intent.json"));
+  const effective = skipBaseCheck ? { ...ctx, mode: "watch" as const } : ctx;
   const evidence = await taskEvidence(files, false);
   const initial = localDecision(evidence, effective);
   const local = localFacts(evidence, effective);
@@ -525,7 +526,8 @@ export async function judgeTask(
       ...(deps.git ? { git: deps.git } : {}),
       ...(deps.token ? { token: deps.token } : {}),
     },
-    (gh) => finish(files, effective, deps, gh, initial, local),
+    (gh) =>
+      finish(files, effective, { ...deps, skipBaseCheck }, gh, initial, local),
   );
 }
 

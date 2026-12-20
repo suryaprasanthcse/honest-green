@@ -1,4 +1,5 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -25,6 +26,12 @@ import { runNight, type RunDeps } from "../src/workflow/run.js";
 import { executeTask, runTaskWorkflow } from "../src/workflow/task.js";
 import { openRunStore } from "../src/store/run-store.js";
 import { readFile } from "node:fs/promises";
+import { fixtureResponse, h09Policy } from "../src/gatekeeper/fuzz.js";
+import { confirmMerge } from "../src/tools/confirm.js";
+import { judgeTask } from "../src/tools/judge-one.js";
+import { createSonar } from "../src/tools/sonar-check.js";
+import { baseFor } from "../src/workflow/base.js";
+import type { TaskServices } from "../src/workflow/task.js";
 
 const startedMs = Date.parse("2026-12-20T17:00:00Z");
 vi.setConfig({ testTimeout: 90_000 });
@@ -113,7 +120,7 @@ function makeClock(launchSignal: AbortSignal, dir: string) {
   };
 }
 type SimClock = ReturnType<typeof makeClock>;
-function simServices(clock: SimClock) {
+function simServices(clock: Pick<SimClock, "now">) {
   const pulls = new Map<number, PullRequestRecord>();
   const analyses = new Map<string, AnalysisRecord>();
   const commits: CommitRecord[] = [];
@@ -844,11 +851,12 @@ async function withEmptyNight(
     clock: ReturnType<typeof manualClock>;
     dir: string;
   }) => Promise<void>,
+  overrides: Partial<NightPlan> = {},
 ) {
   const root = await mkdtemp(join(tmpdir(), "wp7-ending-"));
-  const plan = { ...planFor(root), durationMs: 31 * minute };
+  const plan = { ...planFor(root), durationMs: 31 * minute, ...overrides };
   const launch = { stdin: true, signal: new AbortController().signal };
-  const clock = manualClock(startedMs);
+  const clock = manualClock(plan.startedMs);
   const deps: RunDeps = {
     clock: {
       now: clock.now,
@@ -877,11 +885,187 @@ async function withEmptyNight(
     disk: async () => 20 * 1024 ** 3,
   };
   try {
-    await test({ plan, deps, launch, clock, dir: join(root, id) });
+    await test({ plan, deps, launch, clock, dir: join(root, plan.id) });
   } finally {
     await rm(root, { recursive: true, force: true });
   }
 }
+
+const stoppedNightPrTime = "2026-12-19T10:00:00Z";
+const stoppedNightMergeTime = Date.parse(stoppedNightPrTime) - 45 * minute;
+
+async function judgeStoppedNightTask(
+  files: RunFiles,
+  sonar: TaskServices["fetch"],
+  clock: TaskServices["clock"],
+  mergeSha: string,
+) {
+  const repository = join(files.dir, "objects.git");
+  const taskDir = join(files.dir, files.prefix);
+  await cp(
+    fileURLToPath(new URL("./fixtures/evidence/H09/", import.meta.url)),
+    taskDir,
+    { recursive: true },
+  );
+  await mkdir(join(repository, "objects"), { recursive: true });
+  const script = `#!${process.execPath}\nimport ${JSON.stringify(new URL("./fixtures/wp6-gh.mjs", import.meta.url).href)};\n`;
+  const gh = join(files.dir, "gh");
+  await writeFile(gh, script, { mode: 0o700 });
+  const state = join(files.dir, "github.json");
+  await writeFile(
+    state,
+    JSON.stringify({
+      creates: 0,
+      merges: 0,
+      pushes: 0,
+      calls: [],
+      commit: { sha: mergeSha },
+    }),
+  );
+  const verdict = await judgeTask(files, h09Policy, {
+    repository,
+    gh,
+    git: gh,
+    token: () => "fixture-credential-42",
+    sonar: createSonar(h09Policy.project, sonar),
+    clock: { now: clock.now, sleep: (ms) => clock.sleep(ms) },
+    night: true,
+  });
+  expect(verdict.verdict).toBe("WOULD_MERGE");
+  expect(JSON.parse(await readFile(state, "utf8"))).toMatchObject({
+    creates: 1,
+    merges: 0,
+    calls: ["list", "push", "create", "list"],
+  });
+}
+
+it("continues a merge night on the last analysed base when P13 times out", async () => {
+  await withEmptyNight(
+    async ({ plan, deps, launch, dir, clock }) => {
+      Object.assign(plan.config, {
+        fork: h09Policy.fork,
+        "project-key": h09Policy.project,
+      });
+      const oldBase: string = JSON.parse(
+        await fixtureResponse("gh-ref-master.json"),
+      ).object.sha;
+      const analyses = JSON.parse(await fixtureResponse("sonar-analyses.json"));
+      analyses.analyses[0].revision = oldBase;
+      const prs = JSON.parse(await fixtureResponse("sonar-pr-list-arrow.json"));
+      const patch = JSON.parse(
+        await readFile(
+          new URL("./fixtures/evidence/H09/07-patch.json", import.meta.url),
+          "utf8",
+        ),
+      ).output;
+      Object.assign(prs.pullRequests[0], {
+        branch: `hg/${plan.id.slice(-4)}/${h09Policy.taskId}`,
+        analysisDate: stoppedNightPrTime.replace("Z", "+0000"),
+        commit: { ...prs.pullRequests[0].commit, sha: patch.head_sha },
+      });
+      const services = simServices(clock);
+      const tasks = [queue[0]!, { ...queue[3]!, task_id: h09Policy.taskId }];
+      const main = () => services.pulls.get(1)?.mergeSha ?? oldBase;
+      deps.fetch = async (input) => {
+        const url = new URL(String(input));
+        if (url.hostname === "api.github.com")
+          return Response.json(
+            { sha: main() },
+            { headers: { date: new Date(clock.now()).toUTCString() } },
+          );
+        if (
+          url.pathname.endsWith("/search") &&
+          url.pathname.includes("project_analyses")
+        )
+          return Response.json(analyses);
+        if (url.pathname.endsWith("/list")) return Response.json(prs);
+        return new Response(
+          await fixtureResponse(
+            url.pathname.endsWith("/project_status")
+              ? "sonar-gate-ok.json"
+              : "sonar-pr-issues-none.json",
+          ),
+        );
+      };
+      deps.recheck = async () => {};
+      deps.intake = async (store) => {
+        await store.append({
+          actor: "picker",
+          event: "queue.ready",
+          data: { task_ids: tasks.map((task) => task.task_id) },
+        });
+        return {
+          runId: plan.id,
+          queue: tasks,
+          total: 2,
+          issues: [],
+          rejected: [],
+          analysisSha: oldBase,
+        };
+      };
+      deps.task = async (files, night, svc) => {
+        expect(await baseFor(files, night, svc, svc.signal)).toBe(oldBase);
+        if (files.taskId === h09Policy.taskId) {
+          await judgeStoppedNightTask(files, svc.fetch, svc.clock, main());
+          return;
+        }
+        await services.open(files, 1);
+        await services.merge(files, 1);
+        await confirmMerge(
+          {
+            pr_number: 1,
+            merge_sha: main(),
+            merged_at: new Date(clock.now()).toISOString(),
+          },
+          tasks[0]!.issue_key,
+          createSonar(plan.config["project-key"], svc.fetch),
+          { now: svc.clock.now, sleep: (ms) => svc.clock.sleep(ms) },
+          async (event, reason) => {
+            await files.store.append({
+              actor: "merge",
+              event,
+              step: "P13",
+              task_id: files.taskId,
+              data: { reason, merge_sha: main() },
+            });
+          },
+        );
+        await files.store.append({
+          actor: "clerk",
+          event: "task.verdict",
+          task_id: files.taskId,
+          data: { verdict: "MERGED", merge_sha: main() },
+        });
+      };
+      await runNight(plan, launch, deps);
+      const events = await history(dir);
+      const merges = events.filter(({ event }) => event === "merge.done");
+      expect(merges).toHaveLength(1);
+      const stops = events.filter(({ event }) => event === "merging.stopped");
+      expect(stops).toMatchObject([
+        {
+          task_id: tasks[0]!.task_id,
+          data: { reason: "main_analysis_timeout" },
+        },
+      ]);
+      expect(Date.parse(stops[0]!.ts) - Date.parse(merges[0]!.ts)).toBe(
+        45 * minute,
+      );
+      expect(
+        events.filter(({ event }) => event === "task.verdict"),
+      ).toMatchObject([
+        { data: { verdict: "MERGED" } },
+        { task_id: h09Policy.taskId, data: { verdict: "WOULD_MERGE" } },
+      ]);
+    },
+    {
+      id: h09Policy.runId,
+      startedMs: stoppedNightMergeTime,
+      durationMs: 90 * minute,
+      maxTasks: 2,
+    },
+  );
+});
 
 it("skips idle Sonar rechecks for an explicitly pinned source", async () => {
   await withEmptyNight(async ({ plan, launch, deps, dir }) => {
