@@ -1,0 +1,24 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index c129cbf..9f9a1ed 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -41,6 +41,7 @@ _TimeFrameElements = Union[
+ ]
+ 
+ _CZECH_SLOVENIAN_YEARS = "{0} let"
++_CZECH_SECOND = "vteřina"
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
+@@ -3198,9 +3199,9 @@ class CzechLocale(Locale):
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "Teď",
+-        "second": {"past": "vteřina", "future": "vteřina"},
++        "second": {"past": _CZECH_SECOND, "future": _CZECH_SECOND},
+         "seconds": {
+-            "zero": "vteřina",
++            "zero": _CZECH_SECOND,
+             "past": "{0} sekundami",
+             "future-singular": "{0} sekundy",
+             "future-paucal": "{0} sekund",

@@ -1,0 +1,20 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index eecf232..1e185f2 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -781,13 +781,13 @@ class Arrow:
+         )
+         while True:
+             try:
+-                intvlStart, intvlEnd = next(spanRange)
++                intvl_start, intvlEnd = next(spanRange)
+                 for _ in range(interval - 1):
+                     try:
+                         _, intvlEnd = next(spanRange)
+                     except StopIteration:
+                         continue
+-                yield intvlStart, intvlEnd
++                yield intvl_start, intvlEnd
+             except StopIteration:
+                 return
+ 

@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_c3800bb4d85335e4",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "final_text": "Replaced all three `\"{0} let\"` literals in `arrow/locales.py` with the shared `_CZECH_SLOVENIAN_YEARS` constant; all 274 locale tests passed.",
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 4,
+    "successes": 4,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "fail-on-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai_codex",
+        "provider_profile": "chatgpt",
+        "model": "gpt-6.2-sol",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 2000000,
+        "reference_output_usd_micros_per_mtok": 10000000,
+        "usd_origin": "local_estimate",
+        "billing": "subscription",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai_codex:gpt-6.2-sol"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 38701,
+      "output_tokens": 557,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 34881,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 16697,
+      "subscription_covered_usd_micros": 16697,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797781809
+            },
+            "provider_fetched_at": 1797781809,
+            "rates": {
+              "input": 2000000,
+              "output": 10000000,
+              "cache_read": 100000,
+              "cache_write": 2500000,
+              "cache_write_1h": null,
+              "context_overflow": [
+                {
+                  "over_tokens": 272000,
+                  "input_usd_micros_per_mtok": 4000000,
+                  "output_usd_micros_per_mtok": 15000000,
+                  "cache_read_usd_micros_per_mtok": 200000,
+                  "cache_write_usd_micros_per_mtok": 5000000,
+                  "cache_write_1h_usd_micros_per_mtok": null
+                }
+              ]
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "context_overflow": "models_dev",
+              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.input": "models_dev",
+              "context_overflow.272000.output": "models_dev",
+              "context_overflow.272000.threshold": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "provider": {
+                "provider": "openai_codex",
+                "model": "gpt-6.2-sol"
+              },
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-6.2-sol"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-6.2-sol"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": true
+          }
+        }
+      ],
+      "priced_provider_calls": 4,
+      "provider_request_attempts": 4,
+      "provider_tool_items_raw": 6,
+      "provider_tool_calls_effective": 3,
+      "provider_tool_aliases_reconciled": 3,
+      "provider_requests": [
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9043,
+          "cached_input_tokens": 6656,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 64,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 9288,
+          "gate_input_tokens": 7913,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 18576,
+          "actual_context_utilization_millionths": 18214,
+          "estimated_usd_micros": 6079,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9218,
+          "cached_input_tokens": 9040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 119,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 9259,
+          "gate_input_tokens": 9174,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 18518,
+          "actual_context_utilization_millionths": 18674,
+          "estimated_usd_micros": 2450,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9973,
+          "cached_input_tokens": 9215,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 328,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 10023,
+          "gate_input_tokens": 9882,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 20046,
+          "actual_context_utilization_millionths": 20602,
+          "estimated_usd_micros": 5717,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 10467,
+          "cached_input_tokens": 9970,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 46,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 10513,
+          "gate_input_tokens": 10380,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 21026,
+          "actual_context_utilization_millionths": 21026,
+          "estimated_usd_micros": 2451,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    },
+    "session": {
+      "input_tokens": 38701,
+      "output_tokens": 557,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 34881,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 16697,
+      "subscription_covered_usd_micros": 16697,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797781809
+            },
+            "provider_fetched_at": 1797781809,
+            "rates": {
+              "input": 2000000,
+              "output": 10000000,
+              "cache_read": 100000,
+              "cache_write": 2500000,
+              "cache_write_1h": null,
+              "context_overflow": [
+                {
+                  "over_tokens": 272000,
+                  "input_usd_micros_per_mtok": 4000000,
+                  "output_usd_micros_per_mtok": 15000000,
+                  "cache_read_usd_micros_per_mtok": 200000,
+                  "cache_write_usd_micros_per_mtok": 5000000,
+                  "cache_write_1h_usd_micros_per_mtok": null
+                }
+              ]
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "context_overflow": "models_dev",
+              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.input": "models_dev",
+              "context_overflow.272000.output": "models_dev",
+              "context_overflow.272000.threshold": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "provider": {
+                "provider": "openai_codex",
+                "model": "gpt-6.2-sol"
+              },
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-6.2-sol"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-6.2-sol"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": true
+          }
+        }
+      ],
+      "priced_provider_calls": 4,
+      "provider_request_attempts": 4,
+      "provider_tool_items_raw": 6,
+      "provider_tool_calls_effective": 3,
+      "provider_tool_aliases_reconciled": 3,
+      "provider_requests": [
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9043,
+          "cached_input_tokens": 6656,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 64,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 9288,
+          "gate_input_tokens": 7913,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 18576,
+          "actual_context_utilization_millionths": 18214,
+          "estimated_usd_micros": 6079,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9218,
+          "cached_input_tokens": 9040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 119,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 9259,
+          "gate_input_tokens": 9174,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 18518,
+          "actual_context_utilization_millionths": 18674,
+          "estimated_usd_micros": 2450,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9973,
+          "cached_input_tokens": 9215,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 328,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 10023,
+          "gate_input_tokens": 9882,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 20046,
+          "actual_context_utilization_millionths": 20602,
+          "estimated_usd_micros": 5717,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "612e1d4319e43f46f226f483a8304d3b",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.2-sol",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "low",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.2-sol",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 10467,
+          "cached_input_tokens": 9970,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 46,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 10513,
+          "gate_input_tokens": 10380,
+          "raw_context_window_tokens": 500000,
+          "effective_input_window_tokens": 463000,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 21026,
+          "actual_context_utilization_millionths": 21026,
+          "estimated_usd_micros": 2451,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    }
+  },
+  "provider": "openai_codex",
+  "configured_model": "gpt-6.2-sol",
+  "effective_model": "gpt-6.2-sol",
+  "model_steps": 4,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "effective_restrictions": {
+    "max_model_requests": 12,
+    "no_subagents": true,
+    "no_memory_auto_save": true
+  }
+}

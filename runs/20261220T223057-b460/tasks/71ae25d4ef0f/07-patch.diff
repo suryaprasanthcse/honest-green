@@ -1,0 +1,17 @@
+diff --git a/arrow/formatter.py b/arrow/formatter.py
+index 1da7e8e..d62cee0 100644
+--- a/arrow/formatter.py
++++ b/arrow/formatter.py
+@@ -14,10 +14,10 @@ FORMAT_RFC850: Final[str] = "dddd, DD-MMM-YY HH:mm:ss ZZZ"
+ FORMAT_RFC1036: Final[str] = "ddd, DD MMM YY HH:mm:ss Z"
+ FORMAT_RFC1123: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
+ FORMAT_RFC2822: Final[str] = FORMAT_RFC1123
+-FORMAT_RFC3339: Final[str] = "YYYY-MM-DD HH:mm:ssZZ"
++FORMAT_RFC3339: Final[str] = FORMAT_ATOM
+ FORMAT_RFC3339_STRICT: Final[str] = "YYYY-MM-DDTHH:mm:ssZZ"
+ FORMAT_RSS: Final[str] = FORMAT_RFC1123
+-FORMAT_W3C: Final[str] = "YYYY-MM-DD HH:mm:ssZZ"
++FORMAT_W3C: Final[str] = FORMAT_ATOM
+ 
+ 
+ class DateTimeFormatter:

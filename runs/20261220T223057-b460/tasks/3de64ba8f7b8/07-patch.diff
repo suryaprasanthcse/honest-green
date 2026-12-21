@@ -1,0 +1,39 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 452d742..593ffb2 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -48,6 +48,7 @@ _HINDI_MARATHI_THURSDAY = "गुरुवार"
+ _HINDI_MARATHI_NEPALI_FRIDAY = "शुक्रवार"
+ _HINDI_MARATHI_NEPALI_FRIDAY_ABBREVIATION = "शुक्र"
+ _HINDI_MARATHI_NEPALI_SATURDAY = "शनिवार"
++_ICELANDIC_SLOVAK_HUNGARIAN_OCTOBER = "október"
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
+@@ -2954,7 +2955,7 @@ class IcelandicLocale(Locale):
+         "júlí",
+         "ágúst",
+         "september",
+-        "október",
++        _ICELANDIC_SLOVAK_HUNGARIAN_OCTOBER,
+         "nóvember",
+         "desember",
+     ]
+@@ -3410,7 +3411,7 @@ class SlovakLocale(Locale):
+         "júl",
+         "august",
+         "september",
+-        "október",
++        _ICELANDIC_SLOVAK_HUNGARIAN_OCTOBER,
+         "november",
+         "december",
+     ]
+@@ -3917,7 +3918,7 @@ class HungarianLocale(Locale):
+         "július",
+         "augusztus",
+         "szeptember",
+-        "október",
++        _ICELANDIC_SLOVAK_HUNGARIAN_OCTOBER,
+         "november",
+         "december",
+     ]

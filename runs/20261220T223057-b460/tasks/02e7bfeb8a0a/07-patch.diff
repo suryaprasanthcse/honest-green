@@ -1,0 +1,39 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index c8c6fdb..2a2065b 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -46,6 +46,7 @@ _MACEDONIAN_LATIN_SERBIAN_MONTHS = "{0} meseci"
+ _RUSSIAN_MACEDONIAN_WEEKS = "{0} недели"
+ _RUSSIAN_BULGARIAN_HOURS = "{0} часа"
+ _CZECH_SECOND = "vteřina"
++_RUSSIAN_BULGARIAN_UKRAINIAN_SECOND = "секунда"
+ _HINDI_MARATHI_NEPALI_MONDAY = "सोमवार"
+ _HINDI_MARATHI_NEPALI_WEDNESDAY = "बुधवार"
+ _HINDI_MARATHI_THURSDAY = "गुरुवार"
+@@ -1535,7 +1536,7 @@ class RussianLocale(SlavicBaseLocale):
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "сейчас",
+-        "second": "секунда",
++        "second": _RUSSIAN_BULGARIAN_UKRAINIAN_SECOND,
+         "seconds": {
+             "singular": "{0} секунду",
+             "dual": "{0} секунды",
+@@ -1697,7 +1698,7 @@ class BulgarianLocale(SlavicBaseLocale):
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "сега",
+-        "second": "секунда",
++        "second": _RUSSIAN_BULGARIAN_UKRAINIAN_SECOND,
+         "seconds": "{0} няколко секунди",
+         "minute": "минута",
+         "minutes": {
+@@ -1779,7 +1780,7 @@ class UkrainianLocale(SlavicBaseLocale):
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+         "now": "зараз",
+-        "second": "секунда",
++        "second": _RUSSIAN_BULGARIAN_UKRAINIAN_SECOND,
+         "seconds": "{0} кілька секунд",
+         "minute": "хвилину",
+         "minutes": {
