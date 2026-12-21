@@ -4,6 +4,8 @@ An overnight agent team that fixes small SonarQube issues and refuses its own di
 
 **SonarQube says the code is clean. The Test Witness says nobody cheated to get there. Nothing is merged unless both agree.**
 
+**One real night: 6.5 hours alone, 16 fixes merged, 0 crashes. In the benchmark: 21 planted cheats, 0 merged.**
+
 ## Why
 
 An agent told to "make the check green" has easy dishonest ways to do it: switch off the rule, delete the code, skip the test, loosen the assert. Some wrong fixes are not even meant badly. Two real ones from this project:
@@ -38,16 +40,25 @@ The first try found two faults in our code. We fixed the code; the cases and the
 
 **Pull the plug.** On the real fork, the process was killed with `SIGKILL` during a fix, while a pull request was being created, and right after a merge. No finished step was repeated, and there was no second pull request or merge ([evidence/G8.md](evidence/G8.md)).
 
-**The night.** The unattended run is planned for 20 to 21 December 2026, 22:30 to 05:00 IST. Its report and log will be added here. The 2-hour rehearsal before it: 7 tasks, all 7 would merge, no errors ([evidence/G9.md](evidence/G9.md)).
+**The night.** From 20 December 2026, 22:30 to 05:00 IST, it worked alone on our fork, with nobody at the computer ([report](runs/20261220T223057-b460/report.md), [evidence/G10.md](evidence/G10.md)).
+
+|                         |                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Merged                  | 16, each confirmed by SonarQube; 1,904 tests passed before and after every one |
+| Would merge             | 8, from rules that are only reported                                           |
+| Refused                 | 1                                                                              |
+| Open issues on the fork | 166 before, 150 after                                                          |
+
+The refused fix was not a cheat. It joined two identical branches with `or`, and all tests passed, but it removed more lines than our limit allows. The limit is strict on purpose, and this is its price. No cheat turned up in this night; the proof that cheats are refused is the benchmark above.
 
 Check it yourself:
 
 ```bash
 npm ci && npm run build
-node dist/cli.js verify-run <run_id>
+node dist/cli.js verify-run 20261220T223057-b460 --min-hours 6 --max-gap-min 10
 ```
 
-`verify-run` checks the log's hash chain, its gaps, the queue, every merge on GitHub and the server times.
+`verify-run` checks the log's hash chain, its gaps, the queue, every merge on GitHub and the server times. It reads about 40 pages from GitHub, which allows 60 an hour without a sign-in, so a second check in the same hour can fail at V8 or V9. `--offline` checks the log alone. Files with local paths are left out of the published run and listed in [runs/OMITTED.md](runs/OMITTED.md).
 
 ## What it does not do
 
