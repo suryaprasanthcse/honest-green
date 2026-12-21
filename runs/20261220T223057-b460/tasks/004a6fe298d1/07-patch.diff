@@ -1,0 +1,15 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index eecf232..584a713 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -715,9 +715,7 @@ class Arrow:
+                 ceil = end
+                 if bounds[1] == ")":
+                     ceil += relativedelta(microseconds=-1)
+-            if floor == end:
+-                break
+-            elif floor + relativedelta(microseconds=-1) == end:
++            if floor == end or floor + relativedelta(microseconds=-1) == end:
+                 break
+             yield floor, ceil
+ 

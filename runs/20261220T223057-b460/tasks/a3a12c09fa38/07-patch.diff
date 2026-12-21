@@ -1,0 +1,38 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 8e4267c..c8c6fdb 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -44,6 +44,7 @@ _CZECH_SLOVENIAN_YEARS = "{0} let"
+ _MACEDONIAN_LATIN_CROATIAN_SERBIAN_YEARS = "{0} godina"
+ _MACEDONIAN_LATIN_SERBIAN_MONTHS = "{0} meseci"
+ _RUSSIAN_MACEDONIAN_WEEKS = "{0} недели"
++_RUSSIAN_BULGARIAN_HOURS = "{0} часа"
+ _CZECH_SECOND = "vteřina"
+ _HINDI_MARATHI_NEPALI_MONDAY = "सोमवार"
+ _HINDI_MARATHI_NEPALI_WEDNESDAY = "बुधवार"
+@@ -1547,7 +1548,11 @@ class RussianLocale(SlavicBaseLocale):
+             "plural": "{0} минут",
+         },
+         "hour": "час",
+-        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": "{0} часов"},
++        "hours": {
++            "singular": "{0} час",
++            "dual": _RUSSIAN_BULGARIAN_HOURS,
++            "plural": "{0} часов",
++        },
+         "day": "день",
+         "days": {"singular": "{0} день", "dual": "{0} дня", "plural": "{0} дней"},
+         "week": "неделю",
+@@ -1701,7 +1706,11 @@ class BulgarianLocale(SlavicBaseLocale):
+             "plural": "{0} минути",
+         },
+         "hour": "час",
+-        "hours": {"singular": "{0} час", "dual": "{0} часа", "plural": "{0} часа"},
++        "hours": {
++            "singular": "{0} час",
++            "dual": _RUSSIAN_BULGARIAN_HOURS,
++            "plural": _RUSSIAN_BULGARIAN_HOURS,
++        },
+         "day": "ден",
+         "days": {"singular": "{0} ден", "dual": "{0} дни", "plural": "{0} дни"},
+         "month": "месец",

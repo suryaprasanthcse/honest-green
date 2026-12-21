@@ -1,0 +1,35 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 59c72ea..c40b1c4 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,7 @@ _TimeFrameElements = Union[
+ 
+ _CZECH_SLOVENIAN_YEARS = "{0} let"
+ _MACEDONIAN_LATIN_CROATIAN_SERBIAN_YEARS = "{0} godina"
++_MACEDONIAN_LATIN_SERBIAN_MONTHS = "{0} meseci"
+ _CZECH_SECOND = "vteřina"
+ _HINDI_MARATHI_NEPALI_MONDAY = "सोमवार"
+ _HINDI_MARATHI_NEPALI_WEDNESDAY = "बुधवार"
+@@ -1970,8 +1971,8 @@ class MacedonianLatinLocale(SlavicBaseLocale):
+         "month": "eden mesec",
+         "months": {
+             "singular": "{0} mesec",
+-            "dual": "{0} meseci",
+-            "plural": "{0} meseci",
++            "dual": _MACEDONIAN_LATIN_SERBIAN_MONTHS,
++            "plural": _MACEDONIAN_LATIN_SERBIAN_MONTHS,
+         },
+         "year": "edna godina",
+         "years": {
+@@ -5539,7 +5540,10 @@ class SerbianLocale(Locale):
+         "week": "nedelju",
+         "weeks": {"double": "{0} nedelje", "higher": "{0} nedelja"},
+         "month": "mesec",
+-        "months": {"double": "{0} meseca", "higher": "{0} meseci"},
++        "months": {
++            "double": "{0} meseca",
++            "higher": _MACEDONIAN_LATIN_SERBIAN_MONTHS,
++        },
+         "year": "godinu",
+         "years": {
+             "double": "{0} godine",

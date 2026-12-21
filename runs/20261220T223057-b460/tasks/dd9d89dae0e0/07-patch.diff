@@ -1,0 +1,16 @@
+diff --git a/arrow/parser.py b/arrow/parser.py
+index fc3774b..07abad7 100644
+--- a/arrow/parser.py
++++ b/arrow/parser.py
+@@ -309,9 +309,9 @@ class DateTimeParser:
+ 
+         if has_time:
+             if has_space_divider:
+-                date_string, time_string = datetime_string.split(" ", 1)
++                _, time_string = datetime_string.split(" ", 1)
+             else:
+-                date_string, time_string = datetime_string.split("T", 1)
++                _, time_string = datetime_string.split("T", 1)
+ 
+             time_parts = re.split(
+                 r"[\+\-Z]", time_string, maxsplit=1, flags=re.IGNORECASE

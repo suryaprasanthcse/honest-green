@@ -1,0 +1,66 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 9f9a1ed..f68dda5 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,7 @@ _TimeFrameElements = Union[
+ 
+ _CZECH_SLOVENIAN_YEARS = "{0} let"
+ _CZECH_SECOND = "vteřina"
++_HINDI_MARATHI_NEPALI_FRIDAY_ABBREVIATION = "शुक्र"
+ 
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
+@@ -3191,7 +3192,16 @@ class HindiLocale(Locale):
+         "शनिवार",
+         "रविवार",
+     ]
+-    day_abbreviations = ["", "सोम", "मंगल", "बुध", "गुरुवार", "शुक्र", "शनि", "रवि"]
++    day_abbreviations = [
++        "",
++        "सोम",
++        "मंगल",
++        "बुध",
++        "गुरुवार",
++        _HINDI_MARATHI_NEPALI_FRIDAY_ABBREVIATION,
++        "शनि",
++        "रवि",
++    ]
+ 
+ 
+ class CzechLocale(Locale):
+@@ -3715,7 +3725,16 @@ class MarathiLocale(Locale):
+         "शनिवार",
+         "रविवार",
+     ]
+-    day_abbreviations = ["", "सोम", "मंगळ", "बुध", "गुरु", "शुक्र", "शनि", "रवि"]
++    day_abbreviations = [
++        "",
++        "सोम",
++        "मंगळ",
++        "बुध",
++        "गुरु",
++        _HINDI_MARATHI_NEPALI_FRIDAY_ABBREVIATION,
++        "शनि",
++        "रवि",
++    ]
+ 
+ 
+ class CatalanLocale(Locale):
+@@ -4648,7 +4667,16 @@ class NepaliLocale(Locale):
+         "आइतवार",
+     ]
+ 
+-    day_abbreviations = ["", "सोम", "मंगल", "बुध", "बिहि", "शुक्र", "शनि", "आइत"]
++    day_abbreviations = [
++        "",
++        "सोम",
++        "मंगल",
++        "बुध",
++        "बिहि",
++        _HINDI_MARATHI_NEPALI_FRIDAY_ABBREVIATION,
++        "शनि",
++        "आइत",
++    ]
+ 
+ 
+ class EstonianLocale(Locale):

@@ -1,0 +1,32 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index c40b1c4..8e4267c 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -43,6 +43,7 @@ _TimeFrameElements = Union[
+ _CZECH_SLOVENIAN_YEARS = "{0} let"
+ _MACEDONIAN_LATIN_CROATIAN_SERBIAN_YEARS = "{0} godina"
+ _MACEDONIAN_LATIN_SERBIAN_MONTHS = "{0} meseci"
++_RUSSIAN_MACEDONIAN_WEEKS = "{0} недели"
+ _CZECH_SECOND = "vteřina"
+ _HINDI_MARATHI_NEPALI_MONDAY = "सोमवार"
+ _HINDI_MARATHI_NEPALI_WEDNESDAY = "बुधवार"
+@@ -1552,7 +1553,7 @@ class RussianLocale(SlavicBaseLocale):
+         "week": "неделю",
+         "weeks": {
+             "singular": "{0} неделю",
+-            "dual": "{0} недели",
++            "dual": _RUSSIAN_MACEDONIAN_WEEKS,
+             "plural": "{0} недель",
+         },
+         "month": "месяц",
+@@ -1866,8 +1867,8 @@ class MacedonianLocale(SlavicBaseLocale):
+         "week": "една недела",
+         "weeks": {
+             "singular": "{0} недела",
+-            "dual": "{0} недели",
+-            "plural": "{0} недели",
++            "dual": _RUSSIAN_MACEDONIAN_WEEKS,
++            "plural": _RUSSIAN_MACEDONIAN_WEEKS,
+         },
+         "month": "еден месец",
+         "months": {

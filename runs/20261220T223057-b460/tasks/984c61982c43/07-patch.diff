@@ -1,0 +1,13 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index eecf232..38f056e 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1444,7 +1444,7 @@ class Arrow:
+                 unit_visited[time_unit_to_change] = True
+ 
+         # Assert error if string does not modify any units
+-        if not any([True for k, v in unit_visited.items() if v]):
++        if not any(unit_visited.values()):
+             raise ValueError(
+                 "Input string not valid. Note: Some locales do not support the week granularity in Arrow. "
+                 "If you are attempting to use the week granularity on an unsupported locale, this could be the cause of this error."

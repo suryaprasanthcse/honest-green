@@ -1,0 +1,2223 @@
+{
+  "runId": "20261220T223057-b460",
+  "date": "2026-12-20T22:30:57.792+05:30",
+  "fork": "suryaprasanthcse/arrow",
+  "mode": "merge",
+  "finished": true,
+  "brokenLog": false,
+  "unattended": {
+    "start": "2026-12-20T22:30:57.792+05:30",
+    "end": "2026-12-21T05:00:57.740+05:30",
+    "durationMs": 23399948,
+    "stopReason": "planned_end"
+  },
+  "counts": {
+    "merged": 16,
+    "wouldMerge": 8,
+    "refused": 1,
+    "deferred": 0,
+    "unaccounted": 0,
+    "notStarted": 28,
+    "unknown": 0
+  },
+  "tasks": [
+    {
+      "id": "71ae25d4ef0f",
+      "issue": {
+        "key": "AaKJMcmC8mZULj0QSRyf",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 10,
+        "file": "arrow/formatter.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-20T22:33:57.952+05:30",
+      "verdictSequence": 36,
+      "start": 10,
+      "mergedAt": "2026-12-20T17:03:13Z",
+      "commit": "818fdd9d77bd9ad28d21f6d4279d53aa109b44aa",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/16",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T17:02:20.016Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "1b0dcc148bc3",
+      "issue": {
+        "key": "AaKJMcmM8mZULj0QSRyr",
+        "rule": "python:S117",
+        "name": "Local variable naming",
+        "line": 784,
+        "file": "arrow/arrow.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-20T22:48:03.381+05:30",
+      "verdictSequence": 64,
+      "start": 41,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/17",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T17:17:14.070Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "3f6664349431",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxm",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3243,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-20T23:03:31.280+05:30",
+      "verdictSequence": 95,
+      "start": 69,
+      "mergedAt": "2026-12-20T17:32:47Z",
+      "commit": "851392dce44189166f4856201c5b1528f1bcfb6d",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/18",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T17:31:54.570Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "855cd57b429c",
+      "issue": {
+        "key": "AaKJMcmM8mZULj0QSRys",
+        "rule": "python:S117",
+        "name": "Local variable naming",
+        "line": 784,
+        "file": "arrow/arrow.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-20T23:18:01.785+05:30",
+      "verdictSequence": 123,
+      "start": 100,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/19",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T17:47:12.793Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "9b09e2daa119",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxX",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3201,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-20T23:33:34.898+05:30",
+      "verdictSequence": 155,
+      "start": 129,
+      "mergedAt": "2026-12-20T18:02:50Z",
+      "commit": "b391f74b4d41778d83f5b6d9112f8ef4b31bebec",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/20",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T18:01:55.837Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "d30febed4e4e",
+      "issue": {
+        "key": "AaKJMcmM8mZULj0QSRyt",
+        "rule": "python:S117",
+        "name": "Local variable naming",
+        "line": 779,
+        "file": "arrow/arrow.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-20T23:48:03.481+05:30",
+      "verdictSequence": 183,
+      "start": 160,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/21",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T18:17:13.330Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "4fbf0e5b5e22",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxM",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3194,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T00:03:35.240+05:30",
+      "verdictSequence": 214,
+      "start": 188,
+      "mergedAt": "2026-12-20T18:32:49Z",
+      "commit": "0761ae507d345ea7a54f136fdecd5d7cf2f91b57",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/22",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T18:31:56.172Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "984c61982c43",
+      "issue": {
+        "key": "AaKJMcmM8mZULj0QSRyy",
+        "rule": "python:S7492",
+        "name": "Unpack this comprehension",
+        "line": 1447,
+        "file": "arrow/arrow.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-21T00:18:22.358+05:30",
+      "verdictSequence": 242,
+      "start": 219,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/23",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T18:47:32.575Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "b4afca63feb3",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxr",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3192,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T00:33:33.538+05:30",
+      "verdictSequence": 274,
+      "start": 248,
+      "mergedAt": "2026-12-20T19:02:49Z",
+      "commit": "9e8d6f66b3a6211d5599b91ce1b452e3c5df1d5a",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/24",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T19:01:55.743Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "18dfbb2befc5",
+      "issue": {
+        "key": "AaKJMcl-8mZULj0QSRya",
+        "rule": "python:S125",
+        "name": "Commented-out code",
+        "line": 165,
+        "file": "arrow/constants.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-21T00:48:04.052+05:30",
+      "verdictSequence": 302,
+      "start": 279,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/25",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T19:17:14.392Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "a4be0092fe30",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxf",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3192,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T01:03:33.031+05:30",
+      "verdictSequence": 333,
+      "start": 307,
+      "mergedAt": "2026-12-20T19:32:48Z",
+      "commit": "4c9f5757a072ee9c8cc63fd745e58d6d3ce4b31d",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/26",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T19:31:53.330Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "dd9d89dae0e0",
+      "issue": {
+        "key": "AaKJMcmp8mZULj0QSRy9",
+        "rule": "python:S1481",
+        "name": "Unused local variable",
+        "line": 312,
+        "file": "arrow/parser.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-21T01:18:05.823+05:30",
+      "verdictSequence": 361,
+      "start": 338,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/27",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T19:47:16.174Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "fece61bcc01b",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxu",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3192,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T01:33:33.420+05:30",
+      "verdictSequence": 393,
+      "start": 367,
+      "mergedAt": "2026-12-20T20:02:48Z",
+      "commit": "ecbccb1f956d214c55e238114a2a8d2e2c5c3bc2",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/28",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T20:01:54.868Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "ff9cf97511db",
+      "issue": {
+        "key": "AaKJMcmp8mZULj0QSRy6",
+        "rule": "python:S6397",
+        "name": "Character class with one character",
+        "line": 175,
+        "file": "arrow/parser.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-21T01:48:36.215+05:30",
+      "verdictSequence": 421,
+      "start": 398,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/29",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T20:17:46.768Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "fd2b56a59a78",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxk",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3192,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T02:03:29.224+05:30",
+      "verdictSequence": 452,
+      "start": 426,
+      "mergedAt": "2026-12-20T20:32:44Z",
+      "commit": "39166805d6f7822560afb51993dd07cc0470c94e",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/30",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T20:31:50.648Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "97bff5bcec64",
+      "issue": {
+        "key": "AaKJMcmp8mZULj0QSRy7",
+        "rule": "python:S6397",
+        "name": "Character class with one character",
+        "line": 175,
+        "file": "arrow/parser.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "wouldMerge",
+      "time": "2026-12-21T02:17:59.780+05:30",
+      "verdictSequence": 480,
+      "start": 457,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/31",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T20:47:30.514Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "7558e7b1e6a6",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxT",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3191,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T02:33:30.046+05:30",
+      "verdictSequence": 512,
+      "start": 486,
+      "mergedAt": "2026-12-20T21:02:45Z",
+      "commit": "3b0f79ca9cbd6d375d5a222e21d6c505ca3b7434",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/32",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T21:01:51.544Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "004a6fe298d1",
+      "issue": {
+        "key": "AaKJMcmM8mZULj0QSRyq",
+        "rule": "python:S1871",
+        "name": "Two branches with the same body",
+        "line": 721,
+        "file": "arrow/arrow.py",
+        "reportOnly": true
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "refused",
+      "time": "2026-12-21T02:47:30.787+05:30",
+      "verdictSequence": 536,
+      "start": 517,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [
+        "R11_CODE_DELETED",
+        "R15_EVIDENCE_STALE"
+      ],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": "2026-12-20T21:17:30.636Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "3de64ba8f7b8",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxd",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2957,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T03:03:35.118+05:30",
+      "verdictSequence": 567,
+      "start": 541,
+      "mergedAt": "2026-12-20T21:32:49Z",
+      "commit": "21869d0bb8a0aed1944d75f4c833e6d4d0a5b50c",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/33",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T21:31:55.449Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "5891d5f90eb8",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxq",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1977,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T03:18:57.349+05:30",
+      "verdictSequence": 598,
+      "start": 572,
+      "mergedAt": "2026-12-20T21:48:11Z",
+      "commit": "250d1f88324d59d2811c76bbafe18b04ed3fb36f",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/34",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T21:47:17.352Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "4fd67f9d37db",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxv",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1973,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T03:34:43.362+05:30",
+      "verdictSequence": 630,
+      "start": 604,
+      "mergedAt": "2026-12-20T22:03:57Z",
+      "commit": "c8c81f8ba3b38f9fe6f462a1c0e26fe0f12e4652",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/35",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T22:02:20.834Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "f09b634c6957",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxQ",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1555,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T03:48:56.728+05:30",
+      "verdictSequence": 661,
+      "start": 635,
+      "mergedAt": "2026-12-20T22:18:11Z",
+      "commit": "214d1ef32438e227f755fadad31be82e0d1065a8",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/36",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T22:17:17.447Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "a3a12c09fa38",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxi",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1550,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T04:04:02.046+05:30",
+      "verdictSequence": 692,
+      "start": 666,
+      "mergedAt": "2026-12-20T22:33:16Z",
+      "commit": "98c770003ee052bc20802d48a2de0ea06727a66b",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/37",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T22:32:22.164Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "02e7bfeb8a0a",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxa",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1538,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T04:18:59.633+05:30",
+      "verdictSequence": 723,
+      "start": 697,
+      "mergedAt": "2026-12-20T22:48:15Z",
+      "commit": "7ff31708e0a549d8068f2a93be5127b605c3e5e2",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/38",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T22:47:21.182Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "9575f0d71354",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxJ",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1470,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      },
+      "outcome": "merged",
+      "time": "2026-12-21T04:33:56.586+05:30",
+      "verdictSequence": 755,
+      "start": 729,
+      "mergedAt": "2026-12-20T23:03:11Z",
+      "commit": "ee3972a6b23910d18f1683ac5bc512d9bc7beceb",
+      "confirmation": "confirmed",
+      "confirmationReason": "FIXED",
+      "pr": "https://github.com/suryaprasanthcse/arrow/pull/39",
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": "OK",
+        "metrics": [
+          "new_reliability_rating",
+          "new_security_rating",
+          "new_maintainability_rating",
+          "new_duplicated_lines_density",
+          "new_security_hotspots_reviewed"
+        ]
+      },
+      "witness": {
+        "time": "2026-12-20T23:02:15.832Z",
+        "before": 1904,
+        "after": 1904,
+        "flaky": []
+      },
+      "published": true
+    },
+    {
+      "id": "02028e8db552",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxU",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1444,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "0426fa49ddaa",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxG",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2716,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "060051557fea",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxH",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 807,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "0ab381e3c698",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxO",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1945,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "16e221e47165",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxS",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 416,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "253c7bc2d4bf",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxb",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2711,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "307fc02152f6",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxj",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1439,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "389aee24a65a",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxY",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2705,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "3d1c427a3c61",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxc",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 796,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "3f14726a1349",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxp",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2710,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "56d7312c6e88",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxZ",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2713,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "5d2f783effdb",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxN",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2706,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "712ae192b1a6",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxK",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1950,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "847a8c93a113",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxR",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 802,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "85bde6962125",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxs",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3154,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "94802a8a0d27",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxV",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 491,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "9da812ecc8da",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxh",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1438,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "b63e2115d797",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxI",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1703,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "b9b9e7ae438b",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxL",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 814,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "bd6ced396d26",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxl",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 3158,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "bd8d83941441",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxt",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 4906,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "c7d8c6378a91",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxw",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1687,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "ca2c07d681b2",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxx",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2708,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "d2a38efe2ac6",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxg",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1940,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "d35a6f380620",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxo",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1430,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "d94ce9df4266",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxn",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 2715,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "db35bb82c55b",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxP",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 1617,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    },
+    {
+      "id": "f8a4e78a5f62",
+      "issue": {
+        "key": "AaKJMcjh8mZULj0QSRxe",
+        "rule": "python:S1192",
+        "name": "Repeated string literal",
+        "line": 304,
+        "file": "arrow/locales.py",
+        "reportOnly": false
+      },
+      "model": {
+        "provider": null,
+        "name": null
+      },
+      "outcome": "notStarted",
+      "time": null,
+      "verdictSequence": null,
+      "start": 9007199254740991,
+      "mergedAt": null,
+      "commit": null,
+      "confirmation": null,
+      "confirmationReason": null,
+      "pr": null,
+      "reasons": [],
+      "claim": null,
+      "sonar": {
+        "gate": null,
+        "metrics": null
+      },
+      "witness": {
+        "time": null,
+        "before": null,
+        "after": null,
+        "flaky": []
+      },
+      "published": false
+    }
+  ],
+  "mergingStoppedAt": null,
+  "problems": [],
+  "weakSpots": {
+    "changes": 25,
+    "measured": 24,
+    "missingConditions": 24,
+    "withoutTimestampHours": 0
+  },
+  "budget": {
+    "models": [
+      {
+        "provider": "chatgpt",
+        "name": "gpt-6.2-sol"
+      }
+    ],
+    "fiveHour": {
+      "start": {
+        "percent": 1,
+        "source": "typed"
+      },
+      "end": {
+        "percent": 26,
+        "source": "estimated"
+      }
+    },
+    "week": {
+      "start": {
+        "percent": 2,
+        "source": "typed"
+      },
+      "end": {
+        "percent": 14.5,
+        "source": "estimated"
+      }
+    },
+    "idleMs": 19591221,
+    "allowanceWaitMs": 0,
+    "mergeHoldMs": 0
+  },
+  "verification": [
+    {
+      "id": "V1",
+      "status": "PASS",
+      "detail": "hash chain"
+    },
+    {
+      "id": "V2",
+      "status": "PASS",
+      "detail": "sequence and clock order"
+    },
+    {
+      "id": "V3",
+      "status": "PASS",
+      "detail": "unattended duration"
+    },
+    {
+      "id": "V4",
+      "status": "PASS",
+      "detail": "maximum log gap"
+    },
+    {
+      "id": "V5",
+      "status": "PASS",
+      "detail": "closed stdin and supervised restarts"
+    },
+    {
+      "id": "V6",
+      "status": "PASS",
+      "detail": "unique step completions"
+    },
+    {
+      "id": "V7",
+      "status": "PASS",
+      "detail": "queue accounting"
+    },
+    {
+      "id": "V8",
+      "status": "PASS",
+      "detail": "fork merge census"
+    },
+    {
+      "id": "V9",
+      "status": "PASS",
+      "detail": "server times and PR anchors"
+    }
+  ],
+  "verificationCommand": {
+    "offline": false,
+    "minHours": 6,
+    "plannedHours": 6.5
+  }
+}

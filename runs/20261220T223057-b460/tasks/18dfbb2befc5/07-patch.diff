@@ -1,0 +1,12 @@
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 532e959..514e875 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -162,7 +162,6 @@ DEHUMANIZE_LOCALES = {
+     "ka-ge",
+     "kk",
+     "kk-kz",
+-    # "lo",
+     # "lo-la",
+     "am",
+     "am-et",

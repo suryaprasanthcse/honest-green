@@ -1,0 +1,23 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index eecf232..e0d2e16 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -776,15 +776,15 @@ class Arrow:
+         if interval < 1:
+             raise ValueError("interval has to be a positive integer")
+ 
+-        spanRange = iter(
++        span_range_iter = iter(
+             cls.span_range(frame, start, end, tz, bounds=bounds, exact=exact)
+         )
+         while True:
+             try:
+-                intvlStart, intvlEnd = next(spanRange)
++                intvlStart, intvlEnd = next(span_range_iter)
+                 for _ in range(interval - 1):
+                     try:
+-                        _, intvlEnd = next(spanRange)
++                        _, intvlEnd = next(span_range_iter)
+                     except StopIteration:
+                         continue
+                 yield intvlStart, intvlEnd

@@ -1,0 +1,35 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 757df48..c129cbf 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -40,6 +40,8 @@ _TimeFrameElements = Union[
+     str, Sequence[str], Mapping[str, str], Mapping[str, Sequence[str]]
+ ]
+ 
++_CZECH_SLOVENIAN_YEARS = "{0} let"
++
+ _locale_map: Dict[str, Type["Locale"]] = {}
+ 
+ 
+@@ -3240,10 +3242,10 @@ class CzechLocale(Locale):
+         },
+         "year": {"past": "rokem", "future": "rok"},
+         "years": {
+-            "zero": "{0} let",
++            "zero": _CZECH_SLOVENIAN_YEARS,
+             "past": "{0} lety",
+             "future-singular": "{0} roky",
+-            "future-paucal": "{0} let",
++            "future-paucal": _CZECH_SLOVENIAN_YEARS,
+         },
+     }
+ 
+@@ -4453,7 +4455,7 @@ class SlovenianLocale(Locale):
+         "month": "mesec",
+         "months": "{0} mesecev",
+         "year": "leto",
+-        "years": "{0} let",
++        "years": _CZECH_SLOVENIAN_YEARS,
+     }
+ 
+     meridians = {"am": "", "pm": "", "AM": "", "PM": ""}

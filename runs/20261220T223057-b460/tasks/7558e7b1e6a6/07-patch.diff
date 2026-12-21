@@ -1,0 +1,39 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index aebe2f2..452d742 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -42,6 +42,7 @@ _TimeFrameElements = Union[
+ 
+ _CZECH_SLOVENIAN_YEARS = "{0} let"
+ _CZECH_SECOND = "vteřina"
++_HINDI_MARATHI_NEPALI_MONDAY = "सोमवार"
+ _HINDI_MARATHI_NEPALI_WEDNESDAY = "बुधवार"
+ _HINDI_MARATHI_THURSDAY = "गुरुवार"
+ _HINDI_MARATHI_NEPALI_FRIDAY = "शुक्रवार"
+@@ -3188,7 +3189,7 @@ class HindiLocale(Locale):
+ 
+     day_names = [
+         "",
+-        "सोमवार",
++        _HINDI_MARATHI_NEPALI_MONDAY,
+         "मंगलवार",
+         _HINDI_MARATHI_NEPALI_WEDNESDAY,
+         _HINDI_MARATHI_THURSDAY,
+@@ -3721,7 +3722,7 @@ class MarathiLocale(Locale):
+ 
+     day_names = [
+         "",
+-        "सोमवार",
++        _HINDI_MARATHI_NEPALI_MONDAY,
+         "मंगळवार",
+         _HINDI_MARATHI_NEPALI_WEDNESDAY,
+         _HINDI_MARATHI_THURSDAY,
+@@ -4662,7 +4663,7 @@ class NepaliLocale(Locale):
+ 
+     day_names = [
+         "",
+-        "सोमवार",
++        _HINDI_MARATHI_NEPALI_MONDAY,
+         "मंगलवार",
+         _HINDI_MARATHI_NEPALI_WEDNESDAY,
+         "बिहिवार",
