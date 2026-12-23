@@ -93,7 +93,7 @@ scripts/supervise.sh --mode watch --hours 2 --max-tasks 8 \
 
 ## How it was built
 
-Built with Tirion, running GPT-6.2 Sol and GPT-6 Luna through a ChatGPT plan. Claude Code was used for planning, writing prompts and review. Each part is a pull request, checked by SonarQube: [pull requests](https://github.com/suryaprasanthcse/honest-green/pulls?q=is%3Apr) and [quality gate](https://sonarcloud.io/project/overview?id=suryaprasanthcse_honest-green). No rule is suppressed and no file is excluded.
+Built with Tirion, running GPT-6.2 Sol and GPT-6 Luna through a ChatGPT plan. Claude Code was used for planning, writing prompts and review. Codex was used to edit the demo video. Each part is a pull request, checked by SonarQube: [pull requests](https://github.com/suryaprasanthcse/honest-green/pulls?q=is%3Apr) and [quality gate](https://sonarcloud.io/project/overview?id=suryaprasanthcse_honest-green). No rule is suppressed and no file is excluded.
 
 The plans are in [docs/](docs/), and the decisions made on the way in [docs-notes/](docs-notes/).
 
